@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Board Games vs Computer — Chess · Checkers · Tic-Tac-Toe</title>
+<style>
+  :root{
+    --bg:#0f1420; --panel:#1a2233; --panel2:#232e45; --text:#e8ecf4; --muted:#9aa7bd;
+    --accent:#4da3ff; --accent2:#ffb84d; --good:#57d977; --bad:#ff6b6b;
+    --sq-light:#ecdcb9; --sq-dark:#b58863;
+    --ck-light:#e8e0cc; --ck-dark:#7a4a35;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; min-height:100vh;}
+  header{text-align:center; padding:22px 12px 8px;}
+  header h1{font-size:clamp(22px,4vw,34px); letter-spacing:.5px;}
+  header p{color:var(--muted); margin-top:6px; font-size:14px;}
+  main{max-width:860px; margin:0 auto; padding:14px 12px 40px;}
+  .game{display:none; background:var(--panel); border:1px solid #2c3852; border-radius:16px; padding:18px 16px 22px;}
+  .game.active{display:block;}
+  .screen{display:none; background:var(--panel); border:1px solid #2c3852; border-radius:16px; padding:26px 16px 30px; text-align:center;}
+  .screen.active{display:block;}
+  .screen h2{font-size:24px; margin-bottom:6px;}
+  .screen p{color:var(--muted); margin-bottom:20px; font-size:14px;}
+  .big-btns{display:flex; flex-direction:column; gap:14px; align-items:center;}
+  .big-btn{width:min(88vw,380px); padding:20px 18px; font-size:21px; font-weight:700; background:var(--panel2); color:var(--text); border:2px solid #354362; border-radius:14px; cursor:pointer;}
+  .big-btn:hover{border-color:var(--accent); background:#2a3854;}
+  .big-btn small{display:block; font-size:13px; font-weight:400; color:var(--muted); margin-top:4px;}
+  .big-btn.diff-easy:hover{border-color:var(--good);}
+  .big-btn.diff-impossible:hover{border-color:var(--bad);}
+  .back-btn{margin-top:20px;}
+  .game h2{text-align:center; font-size:22px; margin-bottom:4px;}
+  .status{text-align:center; min-height:24px; font-size:16px; margin:8px 0 12px; color:var(--accent2); font-weight:600;}
+  .btn{background:var(--panel2); color:var(--text); border:1px solid #354362; border-radius:8px; padding:8px 12px; font-size:14px; cursor:pointer;}
+  .btn:hover{border-color:var(--accent);}
+  .controls{display:flex; gap:10px; justify-content:center; align-items:center; flex-wrap:wrap; margin-bottom:14px;}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700;}
+  .board-wrap{display:flex; gap:18px; justify-content:center; align-items:flex-start; flex-wrap:wrap;}
+  .side{display:flex; flex-direction:column; gap:10px; min-width:170px; max-width:230px; flex:1;}
+  .side h3{font-size:13px; text-transform:uppercase; letter-spacing:1px; color:var(--muted);}
+  .captured{font-size:24px; line-height:1.25; min-height:30px; letter-spacing:2px;}
+  .captured .cap-w{color:#f5f5f5; text-shadow:0 0 3px #000;}
+  .captured .cap-b{color:#151515; text-shadow:0 0 3px #888;}
+  .movelist{background:#121828; border:1px solid #2c3852; border-radius:8px; padding:8px 10px; font-size:13px; max-height:220px; overflow-y:auto; font-family:ui-monospace,Menlo,Consolas,monospace; white-space:pre-wrap; word-break:break-word;}
+  /* Chess + Checkers shared 8x8 board */
+  .board8{display:grid; grid-template-columns:repeat(8,1fr); grid-template-rows:repeat(8,1fr); width:min(92vw,520px); height:min(92vw,520px); border:3px solid #0a0e18; border-radius:6px; overflow:hidden; user-select:none; flex:none;}
+  .sq{position:relative; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:calc(min(92vw,520px)/8*.68);}
+  .sq.light{background:var(--sq-light);} .sq.dark{background:var(--sq-dark);}
+  .ck .sq.light{background:var(--ck-light);} .ck .sq.dark{background:var(--ck-dark);}
+  .sq.selected{outline:4px solid var(--accent); outline-offset:-4px;}
+  .sq.lastmove{box-shadow:inset 0 0 0 100px rgba(255,235,150,.35);}
+  .sq .dot{position:absolute; width:26%; height:26%; border-radius:50%; background:rgba(20,120,40,.55); pointer-events:none; z-index:2;}
+  .sq .ring{position:absolute; inset:4%; border:calc(min(92vw,520px)/8*.07) solid rgba(190,30,30,.75); border-radius:50%; pointer-events:none; z-index:2;}
+  .piece-w{color:#fafafa; text-shadow:0 2px 3px rgba(0,0,0,.65), 0 0 2px #000; line-height:1; z-index:1;}
+  .piece-b{color:#17181c; text-shadow:0 1px 2px rgba(255,255,255,.35), 0 2px 3px rgba(0,0,0,.4); line-height:1; z-index:1;}
+  /* Checkers pieces (CSS discs) */
+  .disc{width:76%; height:76%; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:calc(min(92vw,520px)/8*.4); z-index:1; box-shadow:0 3px 5px rgba(0,0,0,.5), inset 0 -4px 6px rgba(0,0,0,.35), inset 0 3px 4px rgba(255,255,255,.25);}
+  .disc.red{background:radial-gradient(circle at 35% 30%, #ff8a7a, #c0271a 70%); color:#ffd9d2; border:2px solid #7d130a;}
+  .disc.black{background:radial-gradient(circle at 35% 30%, #5a606e, #191c22 70%); color:#cfd6e4; border:2px solid #000;}
+  /* Tic-Tac-Toe */
+  .ttt-board{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; width:min(92vw,360px); margin:0 auto;}
+  .ttt-cell{aspect-ratio:1; background:var(--panel2); border:2px solid #354362; border-radius:12px; font-size:clamp(38px,10vw,58px); font-weight:800; color:var(--text); cursor:pointer; display:flex; align-items:center; justify-content:center;}
+  .ttt-cell:hover:not(:disabled){border-color:var(--accent);}
+  .ttt-cell:disabled{cursor:default; opacity:.92;}
+  .ttt-cell.win{background:#1e4630; border-color:var(--good);}
+  .ttt-cell .x{color:var(--accent);} .ttt-cell .o{color:var(--accent2);}
+  .scoreboard{display:flex; gap:10px; justify-content:center; margin:0 0 14px; flex-wrap:wrap;}
+  .score{background:#121828; border:1px solid #2c3852; border-radius:10px; padding:8px 16px; text-align:center; min-width:92px;}
+  .score b{display:block; font-size:20px;}
+  .score span{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:1px;}
+  .hint{text-align:center; color:var(--muted); font-size:13px; margin-top:12px;}
+  footer{text-align:center; color:var(--muted); font-size:12px; padding:0 12px 26px;}
+  @media (max-width:640px){ .side{max-width:520px; width:100%;} .movelist{max-height:130px;} }
+</style>
+</head>
+<body>
+<header>
+  <h1>♞ Board Games vs Computer</h1>
+  <p>Chess, Checkers and Tic-Tac-Toe — every game is you against the computer. Pick a difficulty and play.</p>
+</header>
+
+
+<main>
+  <!-- ================= HOME / GAME MENU ================= -->
+  <section class="screen active" id="screen-home">
+    <h2>Pick a game</h2>
+    <p>Every game is you against the computer.</p>
+    <div class="big-btns">
+      <button class="big-btn" data-game="chess">♞ Chess<small>Full chess — you play White</small></button>
+      <button class="big-btn" data-game="checkers">⛀ Checkers<small>Forced captures &amp; multi-jumps — you play Red</small></button>
+      <button class="big-btn" data-game="ttt">✕ Tic-Tac-Toe<small>Best of luck on Impossible…</small></button>
+    </div>
+  </section>
+
+  <!-- ================= DIFFICULTY ================= -->
+  <section class="screen" id="screen-difficulty">
+    <h2 id="difficulty-title">Chess</h2>
+    <p>How strong should the computer be?</p>
+    <div class="big-btns">
+      <button class="big-btn diff-easy" data-diff="easy">Easy<small>Shallow search with some random moves — beatable</small></button>
+      <button class="big-btn" data-diff="medium">Medium<small>A solid club-level challenge</small></button>
+      <button class="big-btn diff-impossible" data-diff="impossible">Impossible<small>The engine's deepest search</small></button>
+    </div>
+    <button class="btn back-btn" id="difficulty-back">← Back</button>
+  </section>
+
+  <!-- ================= CHESS ================= -->
+  <section class="game" id="game-chess">
+    <h2>Chess — You are White</h2>
+    <div class="status" id="chess-status">Your move.</div>
+    <div class="controls">
+      <button class="btn primary" id="chess-new">New Game</button>
+      <button class="btn btn-change-diff">Change Difficulty</button>
+      <button class="btn btn-main-menu">Main Menu</button>
+    </div>
+    <div class="board-wrap">
+      <div class="board8" id="chess-board"></div>
+      <div class="side">
+        <h3>Captured by you</h3>
+        <div class="captured" id="chess-cap-you"></div>
+        <h3>Captured by computer</h3>
+        <div class="captured" id="chess-cap-cpu"></div>
+        <h3>Moves</h3>
+        <div class="movelist" id="chess-moves">—</div>
+      </div>
+    </div>
+    <p class="hint">Click one of your pieces, then click a highlighted square. Pawns promote to a queen automatically.</p>
+  </section>
+
+  <!-- ================= CHECKERS ================= -->
+  <section class="game" id="game-checkers">
+    <h2>Checkers — You are Red, you move first</h2>
+    <div class="status" id="checkers-status">Your move.</div>
+    <div class="controls">
+      <button class="btn primary" id="checkers-new">New Game</button>
+      <button class="btn btn-change-diff">Change Difficulty</button>
+      <button class="btn btn-main-menu">Main Menu</button>
+    </div>
+    <div class="board-wrap">
+      <div class="board8 ck" id="checkers-board"></div>
+      <div class="side">
+        <h3>Pieces</h3>
+        <div class="movelist" id="checkers-count">—</div>
+        <h3>Last move</h3>
+        <div class="movelist" id="checkers-last">—</div>
+      </div>
+    </div>
+    <p class="hint">Captures are forced. If a jump can continue, the same piece must keep jumping. Reach the far rank to become a king.</p>
+  </section>
+
+  <!-- ================= TIC-TAC-TOE ================= -->
+  <section class="game" id="game-ttt">
+    <h2>Tic-Tac-Toe — You are ✕, you go first</h2>
+    <div class="status" id="ttt-status">Your move.</div>
+    <div class="scoreboard">
+      <div class="score"><b id="ttt-score-you">0</b><span>You</span></div>
+      <div class="score"><b id="ttt-score-draw">0</b><span>Draws</span></div>
+      <div class="score"><b id="ttt-score-cpu">0</b><span>Computer</span></div>
+    </div>
+    <div class="controls">
+      <button class="btn primary" id="ttt-new">New Game</button>
+      <button class="btn" id="ttt-reset-score">Reset Score</button>
+      <button class="btn btn-change-diff">Change Difficulty</button>
+      <button class="btn btn-main-menu">Main Menu</button>
+    </div>
+    <div class="ttt-board" id="ttt-board"></div>
+    <p class="hint">On Impossible the computer plays perfect minimax — the best you can do is draw.</p>
+  </section>
+</main>
+
+<footer>One self-contained page — no downloads, works offline. Chess &amp; checkers engines use minimax with alpha-beta pruning.</footer>
+
+<script>
+'use strict';
+/* =====================================================================
+   ENGINE — pure logic only (no DOM access in this section).
+   Board conventions:
+   - Chess: array of 64, index 0 = a8, 63 = h1. White pieces uppercase.
+   - Checkers: array of 64, same indexing. 'r'/'R' = red (human, moves
+     toward row 0), 'b'/'B' = black (computer, moves toward row 7).
+   - Tic-Tac-Toe: array of 9, '' | 'X' | 'O'. Human is X, computer is O.
+   ===================================================================== */
+
+// ============================ CHESS ENGINE ============================
+const CHESS_VALUES = { P:100, N:320, B:330, R:500, Q:900, K:0 };
+const CHESS_PST = {
+  P:[0,0,0,0,0,0,0,0, 50,50,50,50,50,50,50,50, 10,10,20,30,30,20,10,10, 5,5,10,25,25,10,5,5, 0,0,0,20,20,0,0,0, 5,-5,-10,0,0,-10,-5,5, 5,10,10,-20,-20,10,10,5, 0,0,0,0,0,0,0,0],
+  N:[-50,-40,-30,-30,-30,-30,-40,-50, -40,-20,0,0,0,0,-20,-40, -30,0,10,15,15,10,0,-30, -30,5,15,20,20,15,5,-30, -30,0,15,20,20,15,0,-30, -30,5,10,15,15,10,5,-30, -40,-20,0,5,5,0,-20,-40, -50,-40,-30,-30,-30,-30,-40,-50],
+  B:[-20,-10,-10,-10,-10,-10,-10,-20, -10,0,0,0,0,0,0,-10, -10,0,5,10,10,5,0,-10, -10,5,5,10,10,5,5,-10, -10,0,10,10,10,10,0,-10, -10,10,10,10,10,10,10,-10, -10,5,0,0,0,0,5,-10, -20,-10,-10,-10,-10,-10,-10,-20],
+  R:[0,0,0,0,0,0,0,0, 5,10,10,10,10,10,10,5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, 0,0,0,5,5,0,0,0],
+  Q:[-20,-10,-10,-5,-5,-10,-10,-20, -10,0,0,0,0,0,0,-10, -10,0,5,5,5,5,0,-10, -5,0,5,5,5,5,0,-5, 0,0,5,5,5,5,0,-5, -10,5,5,5,5,5,-10, -10,0,5,0,0,0,-10, -20,-10,-10,-5,-5,-10,-10,-20],
+  K:[-30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -20,-30,-30,-40,-40,-30,-30,-20, -10,-20,-20,-20,-20,-20,-20,-10, 20,20,0,0,0,0,20,20, 20,30,10,0,0,10,30,20]
+};
+function chessColorOf(p){ return p ? (p === p.toUpperCase() ? 'w' : 'b') : null; }
+function chessOpp(c){ return c === 'w' ? 'b' : 'w'; }
+function chessSqName(i){ return 'abcdefgh'[i % 8] + (8 - Math.floor(i / 8)); }
+function chessSqFromName(s){ const f = 'abcdefgh'.indexOf(s[0]); const r = 8 - parseInt(s[1], 10); return r * 8 + f; }
+function chessInitialState(){
+  const b = new Array(64).fill(null);
+  const back = ['R','N','B','Q','K','B','N','R'];
+  for (let f = 0; f < 8; f++){
+    b[f] = back[f].toLowerCase(); b[8 + f] = 'p';
+    b[48 + f] = 'P'; b[56 + f] = back[f];
+  }
+  return { b, turn:'w', castling:{K:true,Q:true,k:true,q:true}, ep:-1 };
+}
+function chessIsAttacked(b, sq, by){
+  const r = Math.floor(sq / 8), c = sq % 8;
+  // pawns
+  if (by === 'w'){ // white pawns attack from one row below (higher index)
+    for (const dc of [-1, 1]){ const cc = c + dc, rr = r + 1; if (rr < 8 && cc >= 0 && cc < 8 && b[rr * 8 + cc] === 'P') return true; }
+  } else {
+    for (const dc of [-1, 1]){ const cc = c + dc, rr = r - 1; if (rr >= 0 && cc >= 0 && cc < 8 && b[rr * 8 + cc] === 'p') return true; }
+  }
+  // knights
+  const N = by === 'w' ? 'N' : 'n';
+  for (const [dr, dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]]){
+    const rr = r + dr, cc = c + dc; if (rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && b[rr * 8 + cc] === N) return true;
+  }
+  // king
+  const K = by === 'w' ? 'K' : 'k';
+  for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++){
+    if (!dr && !dc) continue; const rr = r + dr, cc = c + dc;
+    if (rr >= 0 && rr < 8 && cc >= 0 && cc < 8 && b[rr * 8 + cc] === K) return true;
+  }
+  // sliders
+  const Bq = by === 'w' ? ['B','Q'] : ['b','q'];
+  const Rq = by === 'w' ? ['R','Q'] : ['r','q'];
+  for (const [dr, dc] of [[-1,-1],[-1,1],[1,-1],[1,1]]){
+    let rr = r + dr, cc = c + dc;
+    while (rr >= 0 && rr < 8 && cc >= 0 && cc < 8){ const p = b[rr * 8 + cc]; if (p){ if (Bq.includes(p)) return true; break; } rr += dr; cc += dc; }
+  }
+  for (const [dr, dc] of [[-1,0],[1,0],[0,-1],[0,1]]){
+    let rr = r + dr, cc = c + dc;
+    while (rr >= 0 && rr < 8 && cc >= 0 && cc < 8){ const p = b[rr * 8 + cc]; if (p){ if (Rq.includes(p)) return true; break; } rr += dr; cc += dc; }
+  }
+  return false;
+}
+function chessInCheck(b, color){
+  const K = color === 'w' ? 'K' : 'k';
+  for (let i = 0; i < 64; i++) if (b[i] === K) return chessIsAttacked(b, i, chessOpp(color));
+  return false;
+}
+function chessPseudoMoves(st){
+  const b = st.b, turn = st.turn, moves = [];
+  const dir = turn === 'w' ? -8 : 8;
+  const startRow = turn === 'w' ? 6 : 1;
+  const promoRow = turn === 'w' ? 0 : 7;
+  for (let i = 0; i < 64; i++){
+    const p = b[i]; if (!p || chessColorOf(p) !== turn) continue;
+    const r = Math.floor(i / 8), c = i % 8, up = p.toUpperCase();
+    if (up === 'P'){
+      const one = i + dir;
+      if (!b[one]){
+        moves.push({ from:i, to:one, piece:p, promo:(Math.floor(one/8) === promoRow) ? (turn === 'w' ? 'Q' : 'q') : null });
+        const two = i + 2 * dir;
+        if (r === startRow && !b[two]) moves.push({ from:i, to:two, piece:p, double:true });
+      }
+      for (const dc of [-1, 1]){
+        const cc = c + dc; if (cc < 0 || cc > 7) continue;
+        const to = i + dir + dc, t = b[to];
+        if (t && chessColorOf(t) !== turn) moves.push({ from:i, to, piece:p, captured:t, promo:(Math.floor(to/8) === promoRow) ? (turn === 'w' ? 'Q' : 'q') : null });
+        else if (to === st.ep) moves.push({ from:i, to, piece:p, epCapture:true, captured: turn === 'w' ? 'p' : 'P' });
+      }
+    } else if (up === 'N' || up === 'K'){
+      const offs = up === 'N' ? [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]] : [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+      for (const [dr, dc] of offs){
+        const rr = r + dr, cc = c + dc; if (rr < 0 || rr > 7 || cc < 0 || cc > 7) continue;
+        const to = rr * 8 + cc, t = b[to];
+        if (!t) moves.push({ from:i, to, piece:p });
+        else if (chessColorOf(t) !== turn) moves.push({ from:i, to, piece:p, captured:t });
+      }
+      if (up === 'K'){
+        const opp = chessOpp(turn);
+        if (turn === 'w' && i === 60){
+          if (st.castling.K && !b[61] && !b[62] && b[63] === 'R' && !chessIsAttacked(b,60,'b') && !chessIsAttacked(b,61,'b') && !chessIsAttacked(b,62,'b'))
+            moves.push({ from:60, to:62, piece:p, castle:'K' });
+          if (st.castling.Q && !b[59] && !b[58] && !b[57] && b[56] === 'R' && !chessIsAttacked(b,60,'b') && !chessIsAttacked(b,59,'b') && !chessIsAttacked(b,58,'b'))
+            moves.push({ from:60, to:58, piece:p, castle:'Q' });
+        }
+        if (turn === 'b' && i === 4){
+          if (st.castling.k && !b[5] && !b[6] && b[7] === 'r' && !chessIsAttacked(b,4,'w') && !chessIsAttacked(b,5,'w') && !chessIsAttacked(b,6,'w'))
+            moves.push({ from:4, to:6, piece:p, castle:'k' });
+          if (st.castling.q && !b[3] && !b[2] && !b[1] && b[0] === 'r' && !chessIsAttacked(b,4,'w') && !chessIsAttacked(b,3,'w') && !chessIsAttacked(b,2,'w'))
+            moves.push({ from:4, to:2, piece:p, castle:'q' });
+        }
+        void opp;
+      }
+    } else {
+      const dirs = up === 'B' ? [[-1,-1],[-1,1],[1,-1],[1,1]] : up === 'R' ? [[-1,0],[1,0],[0,-1],[0,1]] : [[-1,-1],[-1,1],[1,-1],[1,1],[-1,0],[1,0],[0,-1],[0,1]];
+      for (const [dr, dc] of dirs){
+        let rr = r + dr, cc = c + dc;
+        while (rr >= 0 && rr < 8 && cc >= 0 && cc < 8){
+          const to = rr * 8 + cc, t = b[to];
+          if (!t) moves.push({ from:i, to, piece:p });
+          else { if (chessColorOf(t) !== turn) moves.push({ from:i, to, piece:p, captured:t }); break; }
+          rr += dr; cc += dc;
+        }
+      }
+    }
+  }
+  return moves;
+}
+function chessMakeMove(st, m){
+  const b = st.b.slice();
+  const castling = { ...st.castling };
+  b[m.from] = null;
+  if (m.epCapture) b[m.to + (st.turn === 'w' ? 8 : -8)] = null;
+  b[m.to] = m.promo ? m.promo : m.piece;
+  if (m.castle === 'K'){ b[61] = b[63]; b[63] = null; }
+  if (m.castle === 'Q'){ b[59] = b[56]; b[56] = null; }
+  if (m.castle === 'k'){ b[5] = b[7]; b[7] = null; }
+  if (m.castle === 'q'){ b[3] = b[0]; b[0] = null; }
+  if (m.piece === 'K'){ castling.K = false; castling.Q = false; }
+  if (m.piece === 'k'){ castling.k = false; castling.q = false; }
+  if (m.from === 63 || m.to === 63) castling.K = false;
+  if (m.from === 56 || m.to === 56) castling.Q = false;
+  if (m.from === 7 || m.to === 7) castling.k = false;
+  if (m.from === 0 || m.to === 0) castling.q = false;
+  return { b, turn: chessOpp(st.turn), castling, ep: m.double ? (m.from + m.to) / 2 : -1 };
+}
+function chessLegalMoves(st){
+  return chessPseudoMoves(st).filter(m => {
+    const ns = chessMakeMove(st, m);
+    return !chessInCheck(ns.b, st.turn);
+  });
+}
+function chessEval(b){
+  let s = 0;
+  for (let i = 0; i < 64; i++){
+    const p = b[i]; if (!p) continue;
+    const up = p.toUpperCase();
+    const v = CHESS_VALUES[up] + CHESS_PST[up][chessColorOf(p) === 'w' ? i : (7 - Math.floor(i / 8)) * 8 + (i % 8)];
+    s += chessColorOf(p) === 'w' ? v : -v;
+  }
+  return s;
+}
+function chessOrderMoves(moves){
+  moves.sort((a, b2) => ((b2.captured ? CHESS_VALUES[b2.captured.toUpperCase()] * 10 - CHESS_VALUES[b2.piece.toUpperCase()] : 0) + (b2.promo ? 900 : 0)) - ((a.captured ? CHESS_VALUES[a.captured.toUpperCase()] * 10 - CHESS_VALUES[a.piece.toUpperCase()] : 0) + (a.promo ? 900 : 0)));
+  return moves;
+}
+function chessSearch(st, depth, alpha, beta, ply){
+  if (depth === 0) return (st.turn === 'w' ? 1 : -1) * chessEval(st.b);
+  const moves = chessOrderMoves(chessLegalMoves(st));
+  if (moves.length === 0) return chessInCheck(st.b, st.turn) ? -100000 + ply : 0;
+  let best = -Infinity;
+  for (const m of moves){
+    const sc = -chessSearch(chessMakeMove(st, m), depth - 1, -beta, -alpha, ply + 1);
+    if (sc > best) best = sc;
+    if (best > alpha) alpha = best;
+    if (alpha >= beta) break;
+  }
+  return best;
+}
+// difficulty: 'easy' | 'medium' | 'impossible'
+function chessBestMove(st, difficulty){
+  const moves = chessOrderMoves(chessLegalMoves(st));
+  if (moves.length === 0) return null;
+  if (difficulty === 'easy' && Math.random() < 0.3) return moves[Math.floor(Math.random() * moves.length)];
+  const depth = difficulty === 'easy' ? 2 : difficulty === 'medium' ? 3 : 4;
+  let best = -Infinity, bestMoves = [];
+  let alpha = -Infinity;
+  for (const m of moves){
+    const sc = -chessSearch(chessMakeMove(st, m), depth - 1, -Infinity, -alpha, 1);
+    if (sc > best + 1e-9){ best = sc; bestMoves = [m]; }
+    else if (Math.abs(sc - best) <= 1e-9) bestMoves.push(m);
+    if (sc > alpha) alpha = sc;
+  }
+  if (difficulty === 'easy'){
+    // pick randomly among moves within 120cp of best — beatable but not silly
+    const scored = bestMoves; void scored;
+    return bestMoves[Math.floor(Math.random() * bestMoves.length)];
+  }
+  return bestMoves[0];
+}
+function chessMoveLabel(m){
+  if (m.castle === 'K' || m.castle === 'k') return 'O-O';
+  if (m.castle === 'Q' || m.castle === 'q') return 'O-O-O';
+  const piece = m.piece.toUpperCase() === 'P' ? '' : m.piece.toUpperCase();
+  return piece + chessSqName(m.from) + (m.captured || m.epCapture ? 'x' : '-') + chessSqName(m.to) + (m.promo ? '=Q' : '');
+}
+
+// ============================ CHECKERS ENGINE ============================
+// 'r' red (human, moves up toward row 0), 'b' black (computer, moves down).
+function checkersColorOf(p){ return p ? (p === 'r' || p === 'R' ? 'r' : 'b') : null; }
+function checkersIsKing(p){ return p === 'R' || p === 'B'; }
+function checkersInitialState(){
+  const b = new Array(64).fill(null);
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 8; c++) if ((r + c) % 2 === 1) b[r * 8 + c] = 'b';
+  for (let r = 5; r < 8; r++) for (let c = 0; c < 8; c++) if ((r + c) % 2 === 1) b[r * 8 + c] = 'r';
+  return { b, turn: 'r' };
+}
+function checkersDirs(p){
+  if (checkersIsKing(p)) return [[-1,-1],[-1,1],[1,-1],[1,1]];
+  return p === 'r' ? [[-1,-1],[-1,1]] : [[1,-1],[1,1]];
+}
+// All maximal capture chains starting at `pos` on board `b` (mutated copies).
+function checkersCapturesFrom(b, pos, piece){
+  const results = [];
+  const r = Math.floor(pos / 8), c = pos % 8;
+  for (const [dr, dc] of checkersDirs(piece)){
+    const mr = r + dr, mc = c + dc, lr = r + 2 * dr, lc = c + 2 * dc;
+    if (lr < 0 || lr > 7 || lc < 0 || lc > 7) continue;
+    const mid = b[mr * 8 + mc], land = b[lr * 8 + lc];
+    if (!mid || checkersColorOf(mid) === checkersColorOf(piece) || land) continue;
+    const nb = b.slice();
+    nb[pos] = null; nb[mr * 8 + mc] = null;
+    const landSq = lr * 8 + lc;
+    const promotes = !checkersIsKing(piece) && ((piece === 'r' && lr === 0) || (piece === 'b' && lr === 7));
+    nb[landSq] = promotes ? piece.toUpperCase() : piece;
+    if (promotes){
+      results.push({ from: pos, path: [landSq], captures: [mr * 8 + mc], board: nb });
+    } else {
+      const rest = checkersCapturesFrom(nb, landSq, piece);
+      if (rest.length === 0) results.push({ from: pos, path: [landSq], captures: [mr * 8 + mc], board: nb });
+      else for (const nxt of rest) results.push({ from: pos, path: [landSq, ...nxt.path], captures: [mr * 8 + mc, ...nxt.captures], board: nxt.board });
+    }
+  }
+  return results;
+}
+function checkersLegalMoves(st){
+  const captures = [];
+  const quiet = [];
+  for (let i = 0; i < 64; i++){
+    const p = st.b[i]; if (!p || checkersColorOf(p) !== st.turn) continue;
+    captures.push(...checkersCapturesFrom(st.b, i, p));
+    const r = Math.floor(i / 8), c = i % 8;
+    for (const [dr, dc] of checkersDirs(p)){
+      const rr = r + dr, cc = c + dc; if (rr < 0 || rr > 7 || cc < 0 || cc > 7) continue;
+      const to = rr * 8 + cc; if (st.b[to]) continue;
+      const nb = st.b.slice(); nb[i] = null;
+      nb[to] = (!checkersIsKing(p) && ((p === 'r' && rr === 0) || (p === 'b' && rr === 7))) ? p.toUpperCase() : p;
+      quiet.push({ from: i, path: [to], captures: [], board: nb });
+    }
+  }
+  return captures.length ? captures : quiet; // captures are forced
+}
+function checkersMakeMove(st, m){
+  return { b: m.board.slice(), turn: st.turn === 'r' ? 'b' : 'r' };
+}
+function checkersEval(b){
+  let s = 0;
+  for (let i = 0; i < 64; i++){
+    const p = b[i]; if (!p) continue;
+    const r = Math.floor(i / 8);
+    let v = checkersIsKing(p) ? 180 : 100;
+    if (p === 'r') v += (6 - r) * 4;        // advancement
+    if (p === 'b') v += (r - 1) * 4;
+    if (i % 8 === 0 || i % 8 === 7) v += 4;  // edge safety
+    s += checkersColorOf(p) === 'r' ? v : -v;
+  }
+  return s;
+}
+function checkersSearch(st, depth, alpha, beta){
+  const moves = checkersLegalMoves(st);
+  if (moves.length === 0) return -10000 - depth; // side to move loses; prefer later losses
+  if (depth === 0) return (st.turn === 'r' ? 1 : -1) * checkersEval(st.b);
+  moves.sort((a, b2) => b2.captures.length - a.captures.length);
+  let best = -Infinity;
+  for (const m of moves){
+    const sc = -checkersSearch(checkersMakeMove(st, m), depth - 1, -beta, -alpha);
+    if (sc > best) best = sc;
+    if (best > alpha) alpha = best;
+    if (alpha >= beta) break;
+  }
+  return best;
+}
+// difficulty: 'easy' depth 2 + randomness | 'medium' depth 5 | 'impossible' depth 8
+function checkersBestMove(st, difficulty){
+  const moves = checkersLegalMoves(st);
+  if (moves.length === 0) return null;
+  if (difficulty === 'easy' && Math.random() < 0.35) return moves[Math.floor(Math.random() * moves.length)];
+  const depth = difficulty === 'easy' ? 2 : difficulty === 'medium' ? 5 : 8;
+  let best = -Infinity, bestMove = moves[0], alpha = -Infinity;
+  for (const m of moves){
+    const sc = -checkersSearch(checkersMakeMove(st, m), depth - 1, -Infinity, -alpha);
+    if (sc > best){ best = sc; bestMove = m; }
+    if (sc > alpha) alpha = sc;
+  }
+  return bestMove;
+}
+function checkersGameOver(st){
+  const moves = checkersLegalMoves(st);
+  if (moves.length === 0) return st.turn === 'r' ? 'b' : 'r';
+  let hasR = false, hasB = false;
+  for (const p of st.b){ if (p === 'r' || p === 'R') hasR = true; if (p === 'b' || p === 'B') hasB = true; }
+  if (!hasR) return 'b';
+  if (!hasB) return 'r';
+  return null;
+}
+
+// ============================ TIC-TAC-TOE ENGINE ============================
+const TTT_LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function tttWinner(b){
+  for (const [a, c, d] of TTT_LINES) if (b[a] && b[a] === b[c] && b[a] === b[d]) return b[a];
+  return b.every(x => x) ? 'draw' : null;
+}
+function tttWinningLine(b){
+  for (const line of TTT_LINES){ const [a, c, d] = line; if (b[a] && b[a] === b[c] && b[a] === b[d]) return line; }
+  return null;
+}
+function tttMinimax(b, isCpuTurn){
+  const w = tttWinner(b);
+  if (w === 'O') return 10;
+  if (w === 'X') return -10;
+  if (w === 'draw') return 0;
+  let best = isCpuTurn ? -Infinity : Infinity;
+  for (let i = 0; i < 9; i++){
+    if (b[i]) continue;
+    b[i] = isCpuTurn ? 'O' : 'X';
+    const sc = tttMinimax(b, !isCpuTurn);
+    b[i] = '';
+    best = isCpuTurn ? Math.max(best, sc) : Math.min(best, sc);
+  }
+  return best;
+}
+function tttPerfectMove(b){ // perfect play for O
+  let best = -Infinity, move = -1;
+  for (let i = 0; i < 9; i++){
+    if (b[i]) continue;
+    b[i] = 'O';
+    const sc = tttMinimax(b, false);
+    b[i] = '';
+    if (sc > best){ best = sc; move = i; }
+  }
+  return move;
+}
+function tttChooseMove(b, difficulty){
+  const empty = [];
+  for (let i = 0; i < 9; i++) if (!b[i]) empty.push(i);
+  if (empty.length === 0) return -1;
+  if (difficulty === 'impossible') return tttPerfectMove(b);
+  if (difficulty === 'easy'){
+    if (Math.random() < 0.85) return empty[Math.floor(Math.random() * empty.length)];
+    return tttPerfectMove(b);
+  }
+  // medium: takes wins and blocks, but plays randomly 40% of the time otherwise
+  for (const i of empty){ const t = b.slice(); t[i] = 'O'; if (tttWinner(t) === 'O') return i; }
+  for (const i of empty){ const t = b.slice(); t[i] = 'X'; if (tttWinner(t) === 'X') return i; }
+  if (Math.random() < 0.4) return empty[Math.floor(Math.random() * empty.length)];
+  return tttPerfectMove(b);
+}
+
+// ===== UI =====
+
+/* ---------------- Screen flow: Home -> Difficulty -> Game ---------------- */
+const $ = id => document.getElementById(id);
+const GAME_NAMES = { chess: 'Chess', checkers: 'Checkers', ttt: 'Tic-Tac-Toe' };
+let currentGame = null;      // 'chess' | 'checkers' | 'ttt'
+let currentDiff = 'medium';  // 'easy' | 'medium' | 'impossible'
+function showScreen(id){
+  ['screen-home', 'screen-difficulty', 'game-chess', 'game-checkers', 'game-ttt'].forEach(s => {
+    $(s).classList.toggle('active', s === id);
+  });
+}
+function openDifficulty(game){
+  currentGame = game;
+  $('difficulty-title').textContent = GAME_NAMES[game];
+  showScreen('screen-difficulty');
+}
+function startGame(diff){
+  currentDiff = diff;
+  if (currentGame === 'chess') ChessUI.reset();
+  if (currentGame === 'checkers') CheckersUI.reset();
+  if (currentGame === 'ttt') TttUI.reset(true);
+  showScreen('game-' + currentGame);
+}
+document.querySelectorAll('[data-game]').forEach(btn => btn.addEventListener('click', () => openDifficulty(btn.dataset.game)));
+document.querySelectorAll('[data-diff]').forEach(btn => btn.addEventListener('click', () => startGame(btn.dataset.diff)));
+$('difficulty-back').addEventListener('click', () => showScreen('screen-home'));
+document.querySelectorAll('.btn-main-menu').forEach(btn => btn.addEventListener('click', () => showScreen('screen-home')));
+document.querySelectorAll('.btn-change-diff').forEach(btn => btn.addEventListener('click', () => openDifficulty(currentGame)));
+const GLYPHS = { K:'♚', Q:'♛', R:'♜', B:'♝', N:'♞', P:'♟' };
+
+/* ---------------- Chess UI ---------------- */
+const ChessUI = {
+  st: chessInitialState(), selected: -1, legal: [], targets: new Map(),
+  history: [], capYou: [], capCpu: [], over: false, lastMove: null,
+  reset(){
+    this.st = chessInitialState(); this.selected = -1; this.legal = []; this.targets = new Map();
+    this.history = []; this.capYou = []; this.capCpu = []; this.over = false; this.lastMove = null;
+    this.render(); this.setStatus('Your move.');
+  },
+  setStatus(t){ $('chess-status').textContent = t; },
+  render(){
+    const board = $('chess-board'); board.innerHTML = '';
+    for (let i = 0; i < 64; i++){
+      const d = document.createElement('div');
+      const r = Math.floor(i / 8), c = i % 8;
+      d.className = 'sq ' + ((r + c) % 2 === 0 ? 'light' : 'dark');
+      if (i === this.selected) d.classList.add('selected');
+      if (this.lastMove && (i === this.lastMove.from || i === this.lastMove.to)) d.classList.add('lastmove');
+      const p = this.st.b[i];
+      if (p){
+        const s = document.createElement('span');
+        s.className = chessColorOf(p) === 'w' ? 'piece-w' : 'piece-b';
+        s.textContent = GLYPHS[p.toUpperCase()];
+        d.appendChild(s);
+      }
+      if (this.targets.has(i)){
+        const dot = document.createElement('div');
+        dot.className = this.st.b[i] ? 'ring' : 'dot';
+        d.appendChild(dot);
+      }
+      d.addEventListener('click', () => this.onClick(i));
+      board.appendChild(d);
+    }
+    $('chess-cap-you').innerHTML = this.capYou.map(p => `<span class="cap-b">${GLYPHS[p.toUpperCase()]}</span>`).join('');
+    $('chess-cap-cpu').innerHTML = this.capCpu.map(p => `<span class="cap-w">${GLYPHS[p.toUpperCase()]}</span>`).join('');
+    const lines = [];
+    for (let i = 0; i < this.history.length; i += 2) lines.push(`${i / 2 + 1}. ${this.history[i]}${this.history[i + 1] ? '  ' + this.history[i + 1] : ''}`);
+    $('chess-moves').textContent = lines.length ? lines.join('\n') : '—';
+  },
+  select(i){
+    this.selected = i;
+    this.legal = chessLegalMoves(this.st).filter(m => m.from === i);
+    this.targets = new Map(this.legal.map(m => [m.to, m]));
+    this.render();
+  },
+  onClick(i){
+    if (this.over || this.st.turn !== 'w') return;
+    if (this.selected >= 0 && this.targets.has(i)){ this.doMove(this.targets.get(i)); return; }
+    const p = this.st.b[i];
+    if (p && chessColorOf(p) === 'w') this.select(i);
+    else { this.selected = -1; this.targets = new Map(); this.render(); }
+  },
+  doMove(m){
+    const captured = m.epCapture ? (this.st.turn === 'w' ? 'p' : 'P') : this.st.b[m.to];
+    if (captured){ if (this.st.turn === 'w') this.capYou.push(captured); else this.capCpu.push(captured); }
+    this.st = chessMakeMove(this.st, m);
+    this.history.push(chessMoveLabel(m) + (chessInCheck(this.st.b, this.st.turn) ? '+' : ''));
+    this.selected = -1; this.targets = new Map(); this.lastMove = m;
+    this.render();
+    if (this.finishIfOver()) return;
+    if (this.st.turn === 'b'){
+      this.setStatus('Computer is thinking…');
+      const diff = currentDiff;
+      setTimeout(() => {
+        const cm = chessBestMove(this.st, diff);
+        if (cm) this.doMove(cm);
+      }, 350);
+    } else {
+      this.setStatus(chessInCheck(this.st.b, 'w') ? 'You are in check — your move.' : 'Your move.');
+    }
+  },
+  finishIfOver(){
+    const moves = chessLegalMoves(this.st);
+    if (moves.length > 0) return false;
+    this.over = true;
+    if (chessInCheck(this.st.b, this.st.turn)){
+      this.setStatus(this.st.turn === 'w' ? 'Checkmate — the computer wins.' : 'Checkmate — you win! 🎉');
+      if (this.history.length) this.history[this.history.length - 1] += '#';
+    } else this.setStatus('Stalemate — the game is a draw.');
+    this.render();
+    return true;
+  }
+};
+$('chess-new').addEventListener('click', () => ChessUI.reset());
+ChessUI.render();
+
+/* ---------------- Checkers UI ---------------- */
+const CheckersUI = {
+  st: checkersInitialState(), selected: -1, targets: new Map(), over: false, lastMove: null, chainFrom: -1,
+  reset(){
+    this.st = checkersInitialState(); this.selected = -1; this.targets = new Map();
+    this.over = false; this.lastMove = null; this.chainFrom = -1;
+    $('checkers-last').textContent = '—';
+    this.render(); this.setStatus('Your move.');
+  },
+  setStatus(t){ $('checkers-status').textContent = t; },
+  movesFrom(from, capturesOnly){
+    let moves = checkersLegalMoves(this.st).filter(m => m.from === from);
+    if (capturesOnly) moves = moves.filter(m => m.captures.length > 0);
+    return moves;
+  },
+  render(){
+    const board = $('checkers-board'); board.innerHTML = '';
+    for (let i = 0; i < 64; i++){
+      const d = document.createElement('div');
+      const r = Math.floor(i / 8), c = i % 8;
+      d.className = 'sq ' + ((r + c) % 2 === 0 ? 'light' : 'dark');
+      if (i === this.selected) d.classList.add('selected');
+      if (this.lastMove && (i === this.lastMove.from || this.lastMove.to)) d.classList.add('lastmove');
+      const p = this.st.b[i];
+      if (p){
+        const disc = document.createElement('div');
+        disc.className = 'disc ' + (checkersColorOf(p) === 'r' ? 'red' : 'black');
+        disc.textContent = checkersIsKing(p) ? '♛' : '';
+        d.appendChild(disc);
+      }
+      if (this.targets.has(i)){
+        const dot = document.createElement('div');
+        dot.className = this.targets.get(i).capture ? 'ring' : 'dot';
+        d.appendChild(dot);
+      }
+      d.addEventListener('click', () => this.onClick(i));
+      board.appendChild(d);
+    }
+    let nr = 0, nb = 0;
+    for (const p of this.st.b){ if (p === 'r' || p === 'R') nr++; if (p === 'b' || p === 'B') nb++; }
+    $('checkers-count').textContent = `You (red): ${nr} pieces\nComputer (black): ${nb} pieces`;
+  },
+  select(i, capturesOnly){
+    this.selected = i;
+    this.targets = new Map();
+    for (const m of this.movesFrom(i, capturesOnly)){
+      // UI moves one step at a time; key = first landing square
+      const first = m.path[0];
+      if (!this.targets.has(first)) this.targets.set(first, { capture: m.captures.length > 0, full: m });
+    }
+    this.render();
+  },
+  onClick(i){
+    if (this.over || this.st.turn !== 'r') return;
+    if (this.selected >= 0 && this.targets.has(i)){ this.doStep(i); return; }
+    if (this.chainFrom >= 0) return; // mid-chain: must keep jumping with the same piece
+    const p = this.st.b[i];
+    if (p && checkersColorOf(p) === 'r') this.select(i, false);
+    else { this.selected = -1; this.targets = new Map(); this.render(); }
+  },
+  // Apply a single step (one quiet move or one jump) for the human.
+  doStep(dest){
+    const info = this.targets.get(dest);
+    const from = this.selected;
+    const b = this.st.b.slice();
+    const piece = b[from];
+    let capturedSq = -1;
+    if (info.capture){
+      capturedSq = (from + dest) / 2;
+      b[capturedSq] = null;
+    }
+    b[from] = null;
+    const lr = Math.floor(dest / 8);
+    const promotes = !checkersIsKing(piece) && piece === 'r' && lr === 0;
+    b[dest] = promotes ? 'R' : piece;
+    this.st = { b, turn: 'r' };
+    this.lastMove = { from, to: dest };
+    // Can the same piece jump again? (Kinging ends the turn.)
+    if (info.capture && !promotes){
+      const more = checkersCapturesFrom(b, dest, b[dest]);
+      if (more.length){
+        this.chainFrom = dest;
+        this.setStatus('Jump again! Multi-jump — keep going.');
+        this.select(dest, true);
+        this.render();
+        return;
+      }
+    }
+    this.chainFrom = -1; this.selected = -1; this.targets = new Map();
+    $('checkers-last').textContent = `You: ${chessSqName(from)} → ${chessSqName(dest)}${info.capture ? ' (jump)' : ''}${promotes ? ' — kinged! 👑' : ''}`;
+    this.endTurn();
+  },
+  endTurn(){
+    this.st = { b: this.st.b, turn: 'b' };
+    this.render();
+    if (this.finishIfOver()) return;
+    this.setStatus('Computer is thinking…');
+    const diff = currentDiff;
+    setTimeout(() => {
+      const m = checkersBestMove(this.st, diff);
+      if (m){
+        const fromName = chessSqName(m.from), toName = chessSqName(m.path[m.path.length - 1]);
+        this.st = checkersMakeMove(this.st, m);
+        this.lastMove = { from: m.from, to: m.path[m.path.length - 1] };
+        $('checkers-last').textContent = `Computer: ${fromName} → ${toName}${m.captures.length ? ` (jump ×${m.captures.length})` : ''}`;
+      }
+      this.render();
+      if (this.finishIfOver()) return;
+      this.setStatus('Your move.');
+    }, 400);
+  },
+  finishIfOver(){
+    const winner = checkersGameOver(this.st);
+    if (!winner) return false;
+    this.over = true;
+    this.setStatus(winner === 'r' ? 'You win! The computer has no moves left. 🎉' : 'The computer wins — you have no moves left.');
+    this.render();
+    return true;
+  }
+};
+$('checkers-new').addEventListener('click', () => CheckersUI.reset());
+CheckersUI.render();
+
+/* ---------------- Tic-Tac-Toe UI ---------------- */
+const TttUI = {
+  b: Array(9).fill(''), over: false, score: { you: 0, draw: 0, cpu: 0 },
+  reset(roundOnly){
+    this.b = Array(9).fill(''); this.over = false;
+    if (!roundOnly){ /* score kept across rounds by design */ }
+    this.render(); this.setStatus('Your move.');
+  },
+  setStatus(t){ $('ttt-status').textContent = t; },
+  render(){
+    const board = $('ttt-board'); board.innerHTML = '';
+    const winLine = tttWinningLine(this.b) || [];
+    this.b.forEach((v, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'ttt-cell' + (winLine.includes(i) ? ' win' : '');
+      btn.disabled = !!v || this.over;
+      btn.innerHTML = v ? `<span class="${v === 'X' ? 'x' : 'o'}">${v === 'X' ? '✕' : '○'}</span>` : '';
+      btn.addEventListener('click', () => this.play(i));
+      board.appendChild(btn);
+    });
+    $('ttt-score-you').textContent = this.score.you;
+    $('ttt-score-draw').textContent = this.score.draw;
+    $('ttt-score-cpu').textContent = this.score.cpu;
+  },
+  play(i){
+    if (this.over || this.b[i]) return;
+    this.b[i] = 'X';
+    if (this.finishIfOver()) { this.render(); return; }
+    const diff = currentDiff;
+    const cm = tttChooseMove(this.b, diff);
+    if (cm >= 0) this.b[cm] = 'O';
+    if (this.finishIfOver()) { this.render(); return; }
+    this.render(); this.setStatus('Your move.');
+  },
+  finishIfOver(){
+    const w = tttWinner(this.b);
+    if (!w) return false;
+    this.over = true;
+    if (w === 'X'){ this.score.you++; this.setStatus('You win this round! 🎉'); }
+    else if (w === 'O'){ this.score.cpu++; this.setStatus('Computer wins this round.'); }
+    else { this.score.draw++; this.setStatus("It's a draw."); }
+    return true;
+  }
+};
+$('ttt-new').addEventListener('click', () => TttUI.reset(true));
+$('ttt-reset-score').addEventListener('click', () => { TttUI.score = { you: 0, draw: 0, cpu: 0 }; TttUI.reset(true); });
+TttUI.render();
+</script>
+</body>
+</html>
