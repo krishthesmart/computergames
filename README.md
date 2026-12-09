@@ -1,6 +1,8 @@
 # Game Hub — 546 Games on One Page
 
-Everything lives in the single `index.html` — no downloads, no dependencies, works offline: **37 hub games** (board games vs the computer, local 2-player duels, arcade classics, puzzles), **9 WebGL 3D games**, and the **500-game Mega Pack**. The 3D Games and Mega Pack used to be separate pages (`unity.html`, `megapack.html`); they are now merged into `index.html`, so the one page is the whole site.
+Everything lives in the single `index.html` — no downloads, no dependencies: **37 hub games** (board games vs the computer, local 2-player duels, arcade classics, puzzles), **9 WebGL 3D games**, and the **500-game Mega Pack**. The 3D Games and Mega Pack used to be separate pages (`unity.html`, `megapack.html`); they are now merged into `index.html`, so the one page is the whole site.
+
+The hub is organized **Poki-style**: every game is a tile with an original code-drawn picture and the game's name under it, grouped under the usual headings, with a **search box** at the top that filters tiles as you type. The 3D Games menu and the Mega Pack category screen use the same tile style. Everything except online multiplayer (below) works fully offline.
 
 ## How to run
 
@@ -16,9 +18,20 @@ Everything lives in the single `index.html` — no downloads, no dependencies, w
 - **Reversi** *(new)* — flip discs to trap your opponent's colour. Legal-move hints, automatic pass when you have no moves, most discs wins. Easy / Medium / Impossible vs the computer, plus a **2 Players** mode.
 - **Sudoku** *(new)* — generated puzzles with a guaranteed unique solution. Easy / Medium / Impossible = more / fewer given numbers. Wrong entries are highlighted and counted; timer included.
 
+## Online Multiplayer — play a friend on a different device
+
+Ten games can be played **online against a friend on another device**, over WebRTC (PeerJS, library included in the page — the free public PeerJS broker at `0.peerjs.com` introduces the two browsers, then the game traffic goes directly device-to-device; no account, no server of ours):
+
+- **Turn-based:** Tic-Tac-Toe, Connect Four, Chess, Checkers, Reversi, Battleship, Dots and Boxes — moves are sent as messages, checked by the same engines the local game uses, and the host sends a full-state resync when the game starts (and on request).
+- **Real-time:** Tank Duel, Tron Light Cycles, Snake Duel — the host runs the simulation and streams the state about 15–60 times a second; the guest sends its key inputs and draws the host's state.
+
+**How it works:** open one of those games and choose **🌐 Play Online**. One player taps **Create Room** and gets a short 5-character room code; the other taps **Join Room** and types the code. The game starts automatically when both are connected, with a status bar showing who is Player 1 / Player 2 and a **Leave** button. The host is always Player 1 (White / first to move). If a code is wrong you'll see "Room not found — check the code". Battleship placement stays private — each device only ever sends shots, and answers them honestly against its own hidden board.
+
+**Requirements & caveats:** both devices need internet access (the only feature on the page that does — every local game still works fully offline). WebRTC usually connects directly, and PeerJS's default setup includes its public STUN/TURN relays, but some very strict networks (some school/work/captive Wi-Fi) can still block it — there is no fallback server. There is no reconnect: if a connection drops, the game tells you and you start a fresh room. Only one guest per room.
+
 ## 2 Players / Multiplayer — local, same device
 
-No servers and no online play: two people share this device — same keyboard, or pass-and-play taking turns.
+Two people can also share this device — same keyboard, or pass-and-play taking turns.
 
 - **Tank Duel** — two tanks in a walled arena. Player 1: A/D turn, W/S drive, Space fires. Player 2: arrow keys + Enter. Health bars, first to win 3 rounds.
 - **Tron Light Cycles** — WASD vs arrow keys. Trails are deadly; win the round by outlasting your rival. First to 5 rounds.
@@ -85,7 +98,7 @@ For Sudoku, Easy / Medium / Impossible instead mean more / fewer starting number
 
 ## Simplifications & notes
 
-- Multiplayer is **local only** (same keyboard / pass-and-play) — the page is static, there is no online play.
+- Local multiplayer is same-device only; cross-device play uses the online mode above (WebRTC via the free public PeerJS broker — no TURN server of our own, so very strict networks may fail to connect; no reconnect if a connection drops mid-game).
 - Chess promotion is always to a queen (no underpromotion picker). The move list uses long notation (e.g. `Ng1-f3`), not full SAN disambiguation.
 - Checkers uses short-range kings (American rules), and kinging ends a jump chain, per the standard rules.
 - Maze Chase is one fixed maze with no power pellets/fright mode; Space Shooter's invaders don't shoot back.
