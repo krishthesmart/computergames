@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>3D Games — WebGL</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background:#0b0e1a; color:#e8ecf8; font-family:'Segoe UI',system-ui,sans-serif; min-height:100vh; }
+  header { text-align:center; padding:22px 10px 6px; }
+  header h1 { font-size:34px; letter-spacing:1px; color:#7ee2ff; }
+  header p { color:#9aa7c7; font-size:14px; margin-top:4px; }
+  .hub { max-width:860px; margin:18px auto; padding:0 14px 30px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; }
+  .gbtn { background:#161d36; border:2px solid #2b3a66; border-radius:12px; color:#e8ecf8;
+          padding:18px 14px; font-size:19px; cursor:pointer; text-align:left; transition:.15s; }
+  .gbtn:hover { border-color:#7ee2ff; background:#1b2547; transform:translateY(-2px); }
+  .gbtn small { display:block; color:#9aa7c7; font-size:13px; margin-top:5px; line-height:1.35; }
+  #gameScreen { display:none; max-width:960px; margin:0 auto; padding:10px 14px 26px; }
+  #gameScreen h2 { text-align:center; color:#7ee2ff; margin:6px 0 2px; }
+  #status { text-align:center; font-size:18px; min-height:26px; margin:4px 0; }
+  #help { text-align:center; color:#9aa7c7; font-size:13.5px; margin:2px auto 8px; max-width:760px; line-height:1.45; }
+  .bar { display:flex; gap:10px; justify-content:center; margin:10px 0; flex-wrap:wrap; }
+  .bar button { background:#232f57; color:#fff; border:1px solid #3d5291; border-radius:8px;
+                padding:9px 18px; font-size:15px; cursor:pointer; }
+  .bar button:hover { background:#2e3d6e; }
+  .wrap { position:relative; margin:0 auto; max-width:900px; }
+  canvas { width:100%; display:block; background:#05070f; border:2px solid #2b3a66; border-radius:10px; touch-action:none; }
+  #crosshair { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:#fff;
+               font-size:22px; pointer-events:none; display:none; text-shadow:0 0 4px #000; }
+  .touchrow { display:none; gap:8px; justify-content:center; margin-top:10px; flex-wrap:wrap; }
+  .touchrow button { background:#232f57; color:#fff; border:1px solid #3d5291; border-radius:8px;
+                     padding:12px 16px; font-size:16px; cursor:pointer; min-width:64px; }
+  @media (pointer:coarse) { .touchrow { display:flex; } }
+</style>
+</head>
+<body>
+<header id="hubHeader">
+  <h1>3D Games</h1>
+  <p>Built with WebGL — the tech Unity web games run on</p>
+</header>
+
+<div class="hub" id="hub">
+  <div class="grid" id="hubGrid"></div>
+</div>
+
+<div id="gameScreen">
+  <h2 id="gTitle"></h2>
+  <div id="status"></div>
+  <div id="help"></div>
+  <div class="wrap">
+    <canvas id="gl" width="900" height="560"></canvas>
+    <div id="crosshair">+</div>
+  </div>
+  <div class="touchrow" id="touchRow"></div>
+  <div class="bar">
+    <button id="btnRestart">↻ Restart</button>
+    <button id="btnMenu">Main Menu</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+// ===================== SHARED PURE HELPERS =====================
+function RNG(seed){ let a = seed>>>0 || 1; return function(){ a|=0; a=(a+0x6D2B79F5)|0; let t=Math.imul(a^(a>>>15),1|a); t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296; }; }
+function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+function dist2(ax,ay,bx,by){ const dx=ax-bx, dy=ay-by; return dx*dx+dy*dy; }
+
+// ===================== MAZE GENERATION (shared: FPS Maze + tests) =====================
+// Tile grid, 1 = wall, 0 = open. Odd dimensions. Start (1,1), exit (w-2,h-2).
+function genMazeTiles(w,h,seed){
+  const rnd = RNG(seed);
+  const g = [];
+  for(let y=0;y<h;y++){ g.push(new Array(w).fill(1)); }
+  const stack=[[1,1]]; g[1][1]=0;
+  const dirs=[[2,0],[-2,0],[0,2],[0,-2]];
+  while(stack.length){
+    const [cx,cy]=stack[stack.length-1];
+    const opts=[];
+    for(const [dx,dy] of dirs){ const nx=cx+dx, ny=cy+dy;
+      if(nx>0&&nx<w-1&&ny>0&&ny<h-1&&g[ny][nx]===1) opts.push([nx,ny,cx+dx/2,cy+dy/2]); }
+    if(!opts.length){ stack.pop(); continue; }
+    const [nx,ny,wx,wy]=opts[Math.floor(rnd()*opts.length)];
+    g[ny][nx]=0; g[wy][wx]=0; stack.push([nx,ny]);
+  }
+  g[h-2][w-2]=0;
+  return g;
+}
+function mazeSolvable(g){
+  const h=g.length, w=g[0].length;
+  const seen=new Set(['1,1']); const q=[[1,1]];
+  while(q.length){ const [x,y]=q.shift();
+    if(x===w-2&&y===h-2) return true;
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const nx=x+dx, ny=y+dy;
+      if(nx>=0&&nx<w&&ny>=0&&ny<h&&g[ny][nx]===0&&!seen.has(nx+','+ny)){ seen.add(nx+','+ny); q.push([nx,ny]); } } }
+  return false;
+}
+
+// ===================== 1. 3D ENDLESS RUNNER (pure logic) =====================
+function runnerNew(seed){
+  return { lane:0, x:0, y:0, vy:0, jumping:false, dist:0, speed:14, obstacles:[], spawn:0,
+           score:0, best:0, dead:false, rnd:RNG(seed||1234) };
+}
+function runnerStep(s, dt, input){
+  if(s.dead) return s;
+  if(input.left)  { s.lane=Math.max(-1,s.lane-1); input.left=false; }
+  if(input.right) { s.lane=Math.min( 1,s.lane+1); input.right=false; }
+  s.x += (s.lane*2.2 - s.x) * Math.min(1, dt*14);
+  if(input.jump && !s.jumping){ s.vy=8.6; s.jumping=true; input.jump=false; }
+  if(s.jumping){ s.vy -= 22*dt; s.y += s.vy*dt; if(s.y<=0){ s.y=0; s.vy=0; s.jumping=false; } }
+  s.speed = 14 + s.dist*0.012;
+  s.dist += s.speed*dt; s.score = Math.floor(s.dist);
+  s.spawn -= dt;
+  if(s.spawn<=0){ s.spawn = Math.max(0.34, 0.9 - s.dist*0.0006);
+    s.obstacles.push({ lane:Math.floor(s.rnd()*3)-1, z:110 }); }
+  for(const o of s.obstacles) o.z -= s.speed*dt;
+  s.obstacles = s.obstacles.filter(o=>o.z>-8);
+  for(const o of s.obstacles){
+    if(Math.abs(o.z) < 1.6 && o.lane===s.lane && s.y < 1.05){ s.dead=true; }
+  }
+  return s;
+}
+
+// ===================== 2. 3D RACER (pure logic) =====================
+function racerNew(seed){
+  return { x:0, speed:0, dist:0, curve:0, curveT:0, traffic:[], spawn:1.2, crashes:0,
+           score:0, rnd:RNG(seed||77), over:false };
+}
+function racerStep(s, dt, input){
+  if(input.accel) s.speed = Math.min(62, s.speed + 26*dt);
+  else if(input.brake) s.speed = Math.max(0, s.speed - 44*dt);
+  else s.speed = Math.max(0, s.speed - 4*dt);
+  if(input.left)  s.x -= dt*1.7*(0.4+s.speed/62);
+  if(input.right) s.x += dt*1.7*(0.4+s.speed/62);
+  s.curveT -= dt;
+  if(s.curveT<=0){ s.curveT = 4 + s.rnd()*4; s.curve = (s.rnd()*2-1)*0.55; }
+  s.x -= s.curve * (s.speed/62) * dt * 0.9;               // curve pushes the car
+  s.x = clamp(s.x, -1.25, 1.25);
+  s.dist += s.speed*dt; s.score = Math.floor(s.dist);
+  s.spawn -= dt * (0.4 + s.speed/40);
+  if(s.spawn<=0 && s.speed>5){ s.spawn = 1.1 + s.rnd()*1.4;
+    s.traffic.push({ x:(s.rnd()*2-1)*0.95, z:240, speed:16+s.rnd()*10 }); }
+  for(const t of s.traffic) t.z -= (s.speed - t.speed)*dt;
+  for(const t of s.traffic){
+    if(Math.abs(t.z) < 3.4 && Math.abs(t.x - s.x) < 0.34){
+      s.speed *= 0.35; s.crashes++; t.z = -20;              // crash: big slow-down
+    }
+  }
+  s.traffic = s.traffic.filter(t=>t.z>-30 && t.z<320);
+  return s;
+}
+
+// ===================== 3. RING FLYER (pure logic) =====================
+function flyerNew(seed){
+  const s = { x:0, y:0, vx:0, vy:0, rings:[], score:0, missed:0, time:0, over:false, rnd:RNG(seed||99) };
+  for(let i=0;i<6;i++) flyerAddRing(s, 60 + i*46);
+  return s;
+}
+function flyerAddRing(s, z){
+  s.rings.push({ x:(s.rnd()*2-1)*7, y:(s.rnd()*2-1)*4.2, z:z, passed:false });
+}
+function flyerStep(s, dt, input){
+  if(s.over) return s;
+  s.time += dt;
+  const ax = (input.right?1:0) - (input.left?1:0);
+  const ay = (input.up?1:0) - (input.down?1:0);
+  s.vx = clamp(s.vx + ax*26*dt, -13, 13); s.vy = clamp(s.vy + ay*26*dt, -11, 11);
+  if(!ax) s.vx *= Math.pow(0.12, dt); if(!ay) s.vy *= Math.pow(0.12, dt);
+  if(input.mx !== undefined && input.mx !== null){ s.vx = clamp(input.mx*16, -14, 14); }
+  if(input.my !== undefined && input.my !== null){ s.vy = clamp(-input.my*13, -12, 12); }
+  s.x = clamp(s.x + s.vx*dt, -10.5, 10.5); s.y = clamp(s.y + s.vy*dt, -6.5, 6.5);
+  const speed = 30;
+  for(const r of s.rings){ r.z -= speed*dt;
+    if(!r.passed && r.z <= 0){ r.passed = true;
+      if(dist2(s.x, s.y, r.x, r.y) <= 2.6*2.6) s.score++; else { s.missed++; } } }
+  const last = s.rings[s.rings.length-1];
+  s.rings = s.rings.filter(r=>r.z>-14);
+  while(s.rings.length < 6) flyerAddRing(s, (last? Math.max(last.z,0):60) + 46);
+  if(s.missed >= 5) s.over = true;
+  return s;
+}
+
+// ===================== 4. FPS MAZE (pure logic) =====================
+function mazeNew(seed, w, h){
+  w = w||17; h = h||17;
+  return { tiles:genMazeTiles(w,h,seed||5), w:w, h:h, px:1.5, py:1.5, angle:0,
+           time:0, won:false, seed:seed||5 };
+}
+function mazeStep(s, dt, input){
+  if(s.won) return s;
+  s.time += dt;
+  const turn = 2.6;
+  if(input.left)  s.angle -= turn*dt;
+  if(input.right) s.angle += turn*dt;
+  let mx=0, my=0; const sp=3.4*dt;
+  const fx=Math.cos(s.angle), fy=Math.sin(s.angle);
+  if(input.up){ mx+=fx*sp; my+=fy*sp; }
+  if(input.down){ mx-=fx*sp; my-=fy*sp; }
+  if(input.strafeL){ mx+=fy*sp; my-=fx*sp; }
+  if(input.strafeR){ mx-=fy*sp; my+=fx*sp; }
+  const r=0.22;
+  const tryX = s.px+mx, tryY = s.py+my;
+  function open(x,y){ return s.tiles[Math.floor(y)] && s.tiles[Math.floor(y)][Math.floor(x)]===0; }
+  if(open(tryX + (mx>0?r:-r), s.py) && open(tryX + (mx>0?r:-r), s.py-r) && open(tryX + (mx>0?r:-r), s.py+r)) s.px = tryX;
+  if(open(s.px, tryY + (my>0?r:-r)) && open(s.px-r, tryY + (my>0?r:-r)) && open(s.px+r, tryY + (my>0?r:-r))) s.py = tryY;
+  if(Math.floor(s.px)===s.w-2 && Math.floor(s.py)===s.h-2) s.won = true;
+  return s;
+}
+
+// ===================== 5. 3D SNAKE (pure logic) =====================
+const SNAKE_N = 16;
+function snakeNew(seed){
+  const s = { seg:[[8,8],[7,8],[6,8]], dir:[1,0], nextDir:[1,0], food:null, score:0,
+              dead:false, won:false, acc:0, tick:0.16, rnd:RNG(seed||31) };
+  snakeFood(s); return s;
+}
+function snakeFood(s){
+  while(true){ const x=Math.floor(s.rnd()*SNAKE_N), y=Math.floor(s.rnd()*SNAKE_N);
+    if(!s.seg.some(p=>p[0]===x&&p[1]===y)){ s.food=[x,y]; return; } }
+}
+function snakeStep(s, dt, input){
+  if(s.dead || s.won) return s;
+  if(input.up    && s.dir[1]!==1)  s.nextDir=[0,-1];
+  if(input.down  && s.dir[1]!==-1) s.nextDir=[0,1];
+  if(input.left  && s.dir[0]!==1)  s.nextDir=[-1,0];
+  if(input.right && s.dir[0]!==-1) s.nextDir=[1,0];
+  s.acc += dt;
+  while(s.acc >= s.tick){
+    s.acc -= s.tick; s.dir = s.nextDir;
+    const head=[s.seg[0][0]+s.dir[0], s.seg[0][1]+s.dir[1]];
+    if(head[0]<0||head[1]<0||head[0]>=SNAKE_N||head[1]>=SNAKE_N){ s.dead=true; break; }
+    const eating = head[0]===s.food[0] && head[1]===s.food[1];
+    const body = eating ? s.seg : s.seg.slice(0,-1);
+    if(body.some(p=>p[0]===head[0]&&p[1]===head[1])){ s.dead=true; break; }
+    s.seg.unshift(head);
+    if(eating){ s.score += 10; s.tick = Math.max(0.07, s.tick*0.96); snakeFood(s);
+      if(s.seg.length >= SNAKE_N*SNAKE_N) s.won = true; }
+    else s.seg.pop();
+  }
+  return s;
+}
+
+// ===================== 6. CUBE JUMPER 3D (pure logic) =====================
+function jumperNew(seed){
+  const s = { x:0, z:0, y:1.0, vx:0, vz:0, vy:0, plats:[], score:0, bestY:1.0, dead:false, rnd:RNG(seed||47) };
+  s.plats.push({ x:0, z:0, y:0, w:3.2 });
+  for(let i=1;i<40;i++) jumperAddPlat(s);
+  return s;
+}
+function jumperAddPlat(s){
+  const last = s.plats[s.plats.length-1];
+  s.plats.push({ x:clamp(last.x + (s.rnd()*2-1)*3.4, -6, 6),
+                 z:clamp(last.z + (s.rnd()*2-1)*3.4, -6, 6),
+                 y:last.y + 1.05, w:2.1 + s.rnd()*0.7 });
+}
+function jumperStep(s, dt, input){
+  if(s.dead) return s;
+  const ACC=26;
+  if(input.left)  s.vx -= ACC*dt;
+  if(input.right) s.vx += ACC*dt;
+  if(input.up)    s.vz -= ACC*dt;
+  if(input.down)  s.vz += ACC*dt;
+  if(input.mx !== undefined && input.mx !== null) s.vx = input.mx*8;
+  if(input.my !== undefined && input.my !== null) s.vz = input.my*8;
+  s.vx *= Math.pow(0.25, dt); s.vz *= Math.pow(0.25, dt);
+  s.vy -= 24*dt;
+  const prevY = s.y;
+  s.x += s.vx*dt; s.z += s.vz*dt; s.y += s.vy*dt;
+  if(s.vy <= 0){
+    for(const p of s.plats){
+      const top = p.y + 1.0;
+      if(prevY >= top - 0.001 && s.y <= top &&
+         Math.abs(s.x-p.x) <= p.w/2 && Math.abs(s.z-p.z) <= p.w/2){
+        s.y = top; s.vy = 11.5;                       // bounce
+        if(top > s.bestY){ s.bestY = top; s.score = Math.floor((s.bestY-1)/1.05); }
+        break;
+      }
+    }
+  }
+  while(s.plats[s.plats.length-1].y < s.bestY + 30) jumperAddPlat(s);
+  s.plats = s.plats.filter(p => p.y > s.bestY - 14);
+  if(s.y < s.bestY - 13) s.dead = true;
+  return s;
+}
+
+// ===================== 7. TARGET SHOOTER 3D (pure logic) =====================
+function shooterNew(seed){
+  return { yaw:0, pitch:0, targets:[], score:0, shots:0, hits:0, timeLeft:60, over:false,
+           spawn:0, rnd:RNG(seed||61) };
+}
+function shooterSpawn(s){
+  const a = (s.rnd()*2-1)*0.85, e = (s.rnd()*2-1)*0.42, d = 14 + s.rnd()*10;
+  s.targets.push({ x:Math.sin(a)*Math.cos(e)*d, y:1.6+Math.sin(e)*d*0.55, z:-Math.cos(a)*Math.cos(e)*d,
+                   yaw:a, pitch:e, up:true, t:1.6 + s.rnd()*1.6, size:0.055 });
+}
+function shooterStep(s, dt, input){
+  if(s.over) return s;
+  s.timeLeft -= dt; if(s.timeLeft<=0){ s.timeLeft=0; s.over=true; }
+  if(input.yaw !== undefined) s.yaw = clamp(input.yaw, -1.1, 1.1);
+  if(input.pitch !== undefined) s.pitch = clamp(input.pitch, -0.6, 0.6);
+  s.spawn -= dt;
+  if(s.spawn<=0 && s.targets.filter(t=>t.up).length < 5){ s.spawn = 0.55; shooterSpawn(s); }
+  for(const t of s.targets){ if(t.up){ t.t -= dt; if(t.t<=0) t.up=false; } }
+  s.targets = s.targets.filter(t=>t.up || t.t > -0.7);
+  for(const t of s.targets) if(!t.up) t.t -= dt;
+  return s;
+}
+function shooterShoot(s){
+  if(s.over) return false;
+  s.shots++;
+  let best=null, bestD=1e9;
+  for(const t of s.targets){ if(!t.up) continue;
+    const d = dist2(s.yaw, s.pitch, t.yaw, t.pitch);
+    if(d < bestD){ bestD=d; best=t; } }
+  if(best && bestD <= best.size*best.size){ best.up=false; best.t=0; s.hits++; s.score += 100; return true; }
+  return false;
+}
+
+// ===================== 8. 3D PONG (pure logic) =====================
+function pongNew(){
+  return { bx:0, by:0, bz:15, vx:5.5, vy:3.2, vz:-13, px:0, py:0, ax:0, ay:0,
+           ps:0, as:0, over:false, winner:null, pause:0.7 };
+}
+function pongStep(s, dt, input){
+  if(s.over) return s;
+  if(input.px !== undefined) s.px = clamp(input.px, -4.6, 4.6);
+  if(input.py !== undefined) s.py = clamp(input.py, -2.8, 2.8);
+  if(input.up)    s.py += 9*dt;
+  if(input.down)  s.py -= 9*dt;
+  if(input.left)  s.px -= 9*dt;
+  if(input.right) s.px += 9*dt;
+  s.px = clamp(s.px,-4.6,4.6); s.py = clamp(s.py,-2.8,2.8);
+  // AI paddle tracks the ball with capped speed
+  const aiSpeed = 6.4;
+  if(s.vz < 0){ s.ax += clamp(s.bx - s.ax, -aiSpeed*dt, aiSpeed*dt);
+                s.ay += clamp(s.by - s.ay, -aiSpeed*dt, aiSpeed*dt); }
+  s.ax = clamp(s.ax,-4.6,4.6); s.ay = clamp(s.ay,-2.8,2.8);
+  if(s.pause > 0){ s.pause -= dt; return s; }
+  s.bx += s.vx*dt; s.by += s.vy*dt; s.bz += s.vz*dt;
+  if(s.bx >  5.4){ s.bx= 5.4; s.vx*=-1; } if(s.bx < -5.4){ s.bx=-5.4; s.vx*=-1; }
+  if(s.by >  3.4){ s.by= 3.4; s.vy*=-1; } if(s.by < -3.4){ s.by=-3.4; s.vy*=-1; }
+  if(s.bz <= 0.6 && s.vz < 0){                                  // AI plane
+    if(Math.abs(s.bx-s.ax) <= 1.5 && Math.abs(s.by-s.ay) <= 1.05){
+      s.bz=0.6; s.vz = Math.abs(s.vz)*1.03; s.vx += (s.bx-s.ax)*1.4;
+    } else { s.ps++; pongReset(s, -1); }
+  }
+  if(s.bz >= 29.4 && s.vz > 0){                                 // player plane
+    if(Math.abs(s.bx-s.px) <= 1.5 && Math.abs(s.by-s.py) <= 1.05){
+      s.bz=29.4; s.vz = -Math.abs(s.vz)*1.03; s.vx += (s.bx-s.px)*1.4;
+    } else { s.as++; pongReset(s, 1); }
+  }
+  s.vx = clamp(s.vx,-9,9); s.vy = clamp(s.vy,-7,7); s.vz = clamp(s.vz,-19,19);
+  if(s.ps>=7){ s.over=true; s.winner='You'; } if(s.as>=7){ s.over=true; s.winner='Computer'; }
+  return s;
+}
+function pongReset(s, dir){
+  s.bx=0; s.by=0; s.bz=15; s.vx=(Math.random()<0.5?-5.5:5.5); s.vy=3.2; s.vz=13*dir; s.pause=0.7;
+}
+
+// ===================== 9. BOWLING 3D (pure logic) =====================
+// Simplified scoring (stated in-game): each frame = up to 2 throws, pins reset
+// every frame, score = total pins knocked down over 10 frames. No strike/spare bonuses.
+// Pin layout: head pin at z=0, rows going back (+z), x spread. Units: metres-ish.
+const PIN_POS = [ [0,0], [-0.16,0.28],[0.16,0.28], [-0.32,0.56],[0,0.56],[0.32,0.56],
+                  [-0.48,0.84],[-0.16,0.84],[0.16,0.84],[0.48,0.84] ];
+function bowlNew(){
+  return { frame:1, throwNum:1, pins:new Array(10).fill(true), total:0, lastThrow:0,
+           over:false, anim:null };
+}
+function bowlThrow(s, aim, power, spin){
+  // aim -1..1 (start offset + direction), power 0..1, spin -1..1 (curve)
+  if(s.over) return 0;
+  // Simulate ball travelling down the lane (z from -18 to 0)
+  let x = aim*0.5, vx = aim*1.1, z = -18;
+  const vz = 9 + power*9, dt = 1/240;
+  while(z < 0){ vx += spin*2.4*dt; x += vx*dt; z += vz*dt; if(x>1.05) x=1.05; if(x<-1.05) x=-1.05; }
+  const fallen = new Set();
+  function strike(cx, cz, radius){
+    for(let i=0;i<10;i++){ if(!s.pins[i] || fallen.has(i)) continue;
+      const d = Math.sqrt(dist2(cx,cz,PIN_POS[i][0],PIN_POS[i][1]));
+      if(d <= radius) fallen.add(i); }
+  }
+  strike(x, 0.1, 0.30 + power*0.10);                    // ball hits the deck
+  // chain reaction: fallen pins splash neighbours (two passes)
+  for(let pass=0; pass<2; pass++){
+    const snapshot=[...fallen];
+    for(const i of snapshot) strike(PIN_POS[i][0], PIN_POS[i][1], 0.34);
+  }
+  let knocked = 0;
+  for(const i of fallen){ if(s.pins[i]){ s.pins[i]=false; knocked++; } }
+  s.total += knocked; s.lastThrow = knocked;
+  if(s.throwNum===1 && !allDown(s)) s.throwNum = 2;   // pins remain: second throw
+  else nextFrame(s);                                   // strike, or second throw done
+  return knocked;
+}
+function countStanding(s){ return s.pins.filter(Boolean).length; }
+function allDown(s){ return countStanding(s)===0; }
+function nextFrame(s){
+  if(s.frame>=10){ s.over=true; return; }
+  s.frame++; s.throwNum=1; s.pins = new Array(10).fill(true);
+}
+
+// ===== UI =====
+// ===================== WEBGL HELPER =====================
+const canvas = document.getElementById('gl');
+const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+let prog, uMVP, uModel, uColor, aPos, aNorm, cubeBuf, cubeIdx, cubeCount;
+function initGL(){
+  const vs = `attribute vec3 p; attribute vec3 n; uniform mat4 mvp; uniform mat4 model;
+    varying vec3 vN; void main(){ vN = mat3(model)*n; gl_Position = mvp*vec4(p,1.0); }`;
+  const fs = `precision mediump float; uniform vec3 col; varying vec3 vN;
+    void main(){ vec3 L = normalize(vec3(0.5,0.85,0.4)); float d = max(dot(normalize(vN),L),0.0);
+    gl_FragColor = vec4(col*(0.32+0.75*d),1.0); }`;
+  function sh(type, src){ const s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); return s; }
+  prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog); gl.useProgram(prog);
+  uMVP = gl.getUniformLocation(prog,'mvp'); uModel = gl.getUniformLocation(prog,'model'); uColor = gl.getUniformLocation(prog,'col');
+  aPos = gl.getAttribLocation(prog,'p'); aNorm = gl.getAttribLocation(prog,'n');
+  // unit cube: 24 verts (pos+normal interleaved), 36 indices
+  const F = [ // [nx,ny,nz, 4 corners]
+    [0,0,1,  -0.5,-0.5,0.5,  0.5,-0.5,0.5,  0.5,0.5,0.5,  -0.5,0.5,0.5],
+    [0,0,-1,  0.5,-0.5,-0.5, -0.5,-0.5,-0.5, -0.5,0.5,-0.5, 0.5,0.5,-0.5],
+    [1,0,0,   0.5,-0.5,0.5,  0.5,-0.5,-0.5, 0.5,0.5,-0.5,  0.5,0.5,0.5],
+    [-1,0,0, -0.5,-0.5,-0.5, -0.5,-0.5,0.5, -0.5,0.5,0.5, -0.5,0.5,-0.5],
+    [0,1,0,  -0.5,0.5,0.5,  0.5,0.5,0.5,  0.5,0.5,-0.5,  -0.5,0.5,-0.5],
+    [0,-1,0, -0.5,-0.5,-0.5, 0.5,-0.5,-0.5, 0.5,-0.5,0.5, -0.5,-0.5,0.5] ];
+  const verts=[], idx=[];
+  F.forEach((f,fi)=>{ for(let i=0;i<4;i++){ verts.push(f[3+i*3],f[4+i*3],f[5+i*3], f[0],f[1],f[2]); }
+    const b=fi*4; idx.push(b,b+1,b+2, b,b+2,b+3); });
+  cubeBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, cubeBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.STATIC_DRAW);
+  cubeIdx = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, cubeIdx);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+  cubeCount = idx.length;
+  gl.enableVertexAttribArray(aPos); gl.enableVertexAttribArray(aNorm);
+  gl.vertexAttribPointer(aPos,3,gl.FLOAT,false,24,0); gl.vertexAttribPointer(aNorm,3,gl.FLOAT,false,24,12);
+  gl.enable(gl.DEPTH_TEST);
+}
+// ---- mat4 (column-major) ----
+function mIdent(){ return [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1]; }
+function mMul(a,b){ const o=new Array(16); for(let c=0;c<4;c++) for(let r=0;r<4;r++){
+  o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3]; } return o; }
+function mPersp(fov,asp,n,f){ const t=1/Math.tan(fov/2), d=1/(n-f);
+  return [t/asp,0,0,0, 0,t,0,0, 0,0,(f+n)*d,-1, 0,0,2*f*n*d,0]; }
+function mLook(eye,at,up){
+  let zx=eye[0]-at[0], zy=eye[1]-at[1], zz=eye[2]-at[2]; let l=Math.hypot(zx,zy,zz); zx/=l; zy/=l; zz/=l;
+  let xx=up[1]*zz-up[2]*zy, xy=up[2]*zx-up[0]*zz, xz=up[0]*zy-up[1]*zx; l=Math.hypot(xx,xy,xz)||1; xx/=l; xy/=l; xz/=l;
+  const yx=zy*xz-zz*xy, yy=zz*xx-zx*xz, yz=zx*xy-zy*xx;
+  return [xx,yx,zx,0, xy,yy,zy,0, xz,yz,zz,0,
+    -(xx*eye[0]+xy*eye[1]+xz*eye[2]), -(yx*eye[0]+yy*eye[1]+yz*eye[2]), -(zx*eye[0]+zy*eye[1]+zz*eye[2]), 1]; }
+function mTrans(x,y,z){ const m=mIdent(); m[12]=x; m[13]=y; m[14]=z; return m; }
+function mScale(x,y,z){ const m=mIdent(); m[0]=x; m[5]=y; m[10]=z; return m; }
+function mRotY(a){ const c=Math.cos(a), s=Math.sin(a); return [c,0,-s,0, 0,1,0,0, s,0,c,0, 0,0,0,1]; }
+function mRotX(a){ const c=Math.cos(a), s=Math.sin(a); return [1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]; }
+let VP = null;
+function drawCube(x,y,z, sx,sy,sz, col, rotY, rotX){
+  let model = mMul(mTrans(x,y,z), mMul(mRotY(rotY||0), mMul(mRotX(rotX||0), mScale(sx,sy,sz))));
+  gl.uniformMatrix4fv(uModel,false,model);
+  gl.uniformMatrix4fv(uMVP,false,mMul(VP,model));
+  gl.uniform3fv(uColor,col);
+  gl.drawElements(gl.TRIANGLES, cubeCount, gl.UNSIGNED_SHORT, 0);
+}
+function beginScene(eye, at, bg){
+  gl.viewport(0,0,canvas.width,canvas.height);
+  gl.clearColor(bg[0],bg[1],bg[2],1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  VP = mMul(mPersp(1.15, canvas.width/canvas.height, 0.1, 500), mLook(eye,at,[0,1,0]));
+}
+const C = { cyan:[0.2,0.9,1], red:[1,0.25,0.25], green:[0.3,1,0.45], yellow:[1,0.85,0.2],
+  orange:[1,0.55,0.15], purple:[0.65,0.4,1], white:[0.95,0.95,0.95], grey:[0.45,0.48,0.58],
+  dark:[0.13,0.15,0.22], road:[0.16,0.17,0.22], grass:[0.1,0.35,0.16], blue:[0.25,0.45,1],
+  pink:[1,0.45,0.75], brown:[0.5,0.33,0.18], gold:[1,0.7,0.15] };
+
+// ===================== INPUT =====================
+const held = {}, edge = {};
+let mouseNX = 0, mouseNY = 0, mouseDown = false;
+const GAME_KEYS = ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' ','a','d','w','s','A','D','W','S','Enter','q','e','Q','E'];
+document.addEventListener('keydown', e=>{
+  if(!active) return;
+  if(GAME_KEYS.includes(e.key)) e.preventDefault();
+  if(!held[e.key]){ edge[e.key]=true; }
+  held[e.key]=true;
+  onKeyEdge(e.key);
+});
+document.addEventListener('keyup', e=>{ held[e.key]=false; });
+canvas.addEventListener('mousemove', e=>{
+  const r = canvas.getBoundingClientRect();
+  const nx = ((e.clientX-r.left)/r.width)*2-1, ny = ((e.clientY-r.top)/r.height)*2-1;
+  if(active && active.id==='shooter'){ active.state.yaw = clamp(active.state.yaw + (nx-mouseNX)*2.4, -1.1, 1.1);
+    active.state.pitch = clamp(active.state.pitch - (ny-mouseNY)*1.6, -0.6, 0.6); }
+  mouseNX = nx; mouseNY = ny;
+});
+canvas.addEventListener('mousedown', ()=>{ mouseDown=true; if(active && active.id==='shooter') shooterShoot(active.state); });
+document.addEventListener('mouseup', ()=>{ mouseDown=false; });
+canvas.addEventListener('touchstart', e=>{ e.preventDefault(); const t=e.touches[0]; const r=canvas.getBoundingClientRect();
+  mouseNX = ((t.clientX-r.left)/r.width)*2-1; mouseNY = ((t.clientY-r.top)/r.height)*2-1;
+  if(active && active.id==='shooter') shooterShoot(active.state); }, {passive:false});
+canvas.addEventListener('touchmove', e=>{ const t=e.touches[0]; const r=canvas.getBoundingClientRect();
+  mouseNX = ((t.clientX-r.left)/r.width)*2-1; mouseNY = ((t.clientY-r.top)/r.height)*2-1; }, {passive:true});
+
+function baseInput(){
+  return { left:!!(held['ArrowLeft']||held['a']||held['A']), right:!!(held['ArrowRight']||held['d']||held['D']),
+    up:!!(held['ArrowUp']||held['w']||held['W']), down:!!(held['ArrowDown']||held['s']||held['S']),
+    accel:!!(held['ArrowUp']||held['w']||held['W']), brake:!!(held['ArrowDown']||held['s']||held['S']),
+    strafeL:!!(held['a']||held['A']), strafeR:!!(held['d']||held['D']),
+    jump:!!(edge[' ']||edge['ArrowUp']), mx:mouseNX, my:mouseNY };
+}
+function runnerInput(){ const i = { left:!!(edge['ArrowLeft']||edge['a']||edge['A']),
+    right:!!(edge['ArrowRight']||edge['d']||edge['D']), jump:!!(edge[' ']||edge['ArrowUp']||edge['w']||edge['W']) };
+  return i; }
+function snakeInput(){ const i = {};
+  if(edge['ArrowUp']||edge['w']||edge['W']) i.up=true;
+  if(edge['ArrowDown']||edge['s']||edge['S']) i.down=true;
+  if(edge['ArrowLeft']||edge['a']||edge['A']) i.left=true;
+  if(edge['ArrowRight']||edge['d']||edge['D']) i.right=true;
+  return i; }
+function clearEdges(){ for(const k in edge) delete edge[k]; }
+
+// bowling UI-side throw staging
+const bowlUI = { stage:0, aim:0, power:0, powerDir:1, spin:0, animT:0, animFrom:null };
+function onKeyEdge(key){
+  if(!active) return;
+  if(active.id==='bowling'){
+    if(key===' ' || key==='Enter'){
+      if(bowlUI.stage===0){ bowlUI.stage=1; }
+      else if(bowlUI.stage===1){ bowlUI.stage=2; }
+      else if(bowlUI.stage===2){ bowlThrow(active.state, bowlUI.aim, bowlUI.power, bowlUI.spin);
+        bowlUI.stage=0; bowlUI.animT=0.9; bowlUI.spin=0; bowlUI.power=0; }
+    }
+  }
+}
+
+// ===================== RENDERERS =====================
+function renderRunner(s){
+  beginScene([s.x*0.8, 3.4, 8.5],[s.x*0.8, 0.8, -12],[0.05,0.07,0.16]);
+  drawCube(0,-0.55,-45, 10,1,140, C.dark);
+  drawCube(-1.1,0.02,-45, 0.09,0.05,140, C.grey); drawCube(1.1,0.02,-45, 0.09,0.05,140, C.grey);
+  for(let i=0;i<13;i++){ const z = -i*9 + (s.dist%9); drawCube(0,0.02,-z, 0.35,0.04,1.6, C.grey); }
+  drawCube(s.x, 0.5+s.y, 0, 0.95,0.95,0.95, C.cyan, s.jumping? s.dist*0.06 : 0);
+  for(const o of s.obstacles) if(o.z<120) drawCube(o.lane*2.2, 0.55, -o.z, 1.15,1.1,1.15, C.red);
+}
+function renderRacer(s){
+  const bend = z => s.curve * Math.pow(Math.max(z,0)/16, 2) * 0.11;
+  beginScene([s.x*2.0, 3.1, 8.5],[s.x*2.0 + s.curve*5, 0.7, -20],[0.06,0.08,0.18]);
+  for(let i=0;i<15;i++){ const z = -i*16 + 8 - (s.dist%16); const segZ = i*16 + (s.dist%16);
+    const b = bend(segZ);
+    drawCube(b, -0.55, z, 8, 1, 16.6, C.road);
+    drawCube(b-9.5, -0.6, z, 10, 1, 16.6, C.grass); drawCube(b+9.5, -0.6, z, 10, 1, 16.6, C.grass);
+    drawCube(b-3.9, 0.02, z, 0.28, 0.05, 16.6, C.white); drawCube(b+3.9, 0.02, z, 0.28, 0.05, 16.6, C.white); }
+  for(const t of s.traffic){ if(t.z<240 && t.z>-10){ const b=bend(t.z);
+    drawCube(t.x*2.4 + b, 0.5, -t.z, 1.5,0.6,2.6, C.orange); drawCube(t.x*2.4 + b, 1.0, -t.z+0.1, 0.95,0.45,1.2, C.dark); } }
+  drawCube(s.x*2.4, 0.5, 0, 1.5,0.55,2.7, C.blue); drawCube(s.x*2.4, 1.0, 0.15, 0.95,0.5,1.2, C.dark);
+}
+function renderFlyer(s){
+  beginScene([s.x*0.75, s.y*0.75+0.9, 9],[s.x, s.y, -20],[0.03,0.04,0.12]);
+  drawCube(s.x, s.y, 0, 0.7,0.35,1.7, C.cyan); drawCube(s.x, s.y+0.05, 0.25, 2.0,0.12,0.7, C.purple);
+  let nextFound=false;
+  for(const r of s.rings){ const col = r.passed ? C.grey : (!nextFound ? (nextFound=true, C.green) : C.gold);
+    for(let k=0;k<10;k++){ const a=k/10*Math.PI*2;
+      drawCube(r.x+Math.cos(a)*2.6, r.y+Math.sin(a)*2.6, -r.z, 0.45,0.45,0.45, col); } }
+  for(let i=0;i<8;i++) drawCube(-14+ (i*3.7), -8, -20-i*14, 1.2,3,1.2, C.dark);
+}
+function renderMaze(s){
+  const fx=Math.cos(s.angle), fy=Math.sin(s.angle);
+  beginScene([s.px, 0.55, s.py],[s.px+fx, 0.55, s.py+fy],[0.04,0.04,0.1]);
+  drawCube(s.w/2, -0.55, s.h/2, s.w, 1, s.h, C.dark);
+  const cx=Math.floor(s.px), cy=Math.floor(s.py);
+  for(let y=Math.max(0,cy-11); y<Math.min(s.h,cy+12); y++)
+    for(let x=Math.max(0,cx-11); x<Math.min(s.w,cx+12); x++)
+      if(s.tiles[y][x]===1) drawCube(x+0.5, 0.5, y+0.5, 1, 1.5, 1, ((x+y)%2)? C.purple : C.blue);
+  drawCube(s.w-1.5, 0.3, s.h-1.5, 0.72, 0.6, 0.72, C.green);
+}
+function renderSnake(s){
+  beginScene([8, 15.5, 15],[8, 0, 7],[0.05,0.07,0.14]);
+  drawCube(7.5,-0.55,7.5, 17.5,1,17.5, C.dark);
+  drawCube(s.food[0], 0.3, s.food[1], 0.8,0.6,0.8, C.red);
+  s.seg.forEach((p,i)=> drawCube(p[0], 0.3, p[1], 0.92,0.6,0.92, i===0? C.yellow : C.green));
+}
+function renderJumper(s){
+  beginScene([s.x*0.55, s.bestY+5.5, s.z*0.55+11.5],[s.x*0.7, s.bestY+0.8, s.z*0.7],[0.06,0.08,0.18]);
+  for(const p of s.plats) drawCube(p.x, p.y+0.75, p.z, p.w, 0.5, p.w, C.green);
+  drawCube(s.x, s.y+0.5, s.z, 0.9,0.9,0.9, C.cyan);
+}
+function renderShooter(s){
+  const fx=Math.sin(s.yaw)*Math.cos(s.pitch), fy=Math.sin(s.pitch), fz=-Math.cos(s.yaw)*Math.cos(s.pitch);
+  beginScene([0,1.6,0],[fx, 1.6+fy, fz],[0.05,0.06,0.13]);
+  drawCube(0,-0.05,-13, 34,0.1,36, C.dark);
+  drawCube(0,3.2,-27, 34,6.4,0.5, C.grey);
+  for(const t of s.targets){ if(!t.up) continue;
+    drawCube(t.x, t.y/2, t.z, 0.14, t.y, 0.14, C.brown);
+    drawCube(t.x, t.y, t.z, 1.0,1.0,0.18, C.red); }
+  drawCube(0, 0.25, 1.8, 0.5,0.5,1.4, C.dark); // your gun block
+}
+function renderPong(s){
+  beginScene([s.px*0.55, s.py*0.55+2.4, 37],[0,0,6],[0.04,0.05,0.12]);
+  drawCube(0,-3.95,15, 12.4,0.4,32, C.dark); drawCube(0,3.95,15, 12.4,0.4,32, C.dark);
+  drawCube(-5.95,0,15, 0.4,8.2,32, C.dark); drawCube(5.95,0,15, 0.4,8.2,32, C.dark);
+  drawCube(s.ax, s.ay, 0.6, 2.7,1.9,0.35, C.orange);
+  drawCube(s.px, s.py, 29.4, 2.7,1.9,0.35, C.cyan);
+  drawCube(s.bx, s.by, s.bz, 0.55,0.55,0.55, C.white);
+}
+function renderBowling(s){
+  const anim = bowlUI.animT>0;
+  const bz = anim ? -18 + (0.9-bowlUI.animT)/0.9*18.5 : -17;
+  const bx = anim ? bowlUI.aim*0.5 + bowlUI.spin*1.2*((bz+18)/18)*((bz+18)/18) : bowlUI.aim*0.5;
+  beginScene([bowlUI.aim*0.7, 2.6, -27],[0, 0.3, 2],[0.05,0.06,0.13]);
+  drawCube(0,-0.3,-8.5, 2.5,0.5,21, C.brown);
+  drawCube(-1.55,-0.32,-8.5, 0.55,0.5,21, C.dark); drawCube(1.55,-0.32,-8.5, 0.55,0.5,21, C.dark);
+  drawCube(0,1.2,2.2, 4.4,2.6,0.4, C.grey);
+  s.pins.forEach((up,i)=>{ if(up) drawCube(PIN_POS[i][0], 0.2, PIN_POS[i][1], 0.14,0.4,0.14, C.white); });
+  drawCube(bx, 0.18, bz, 0.36,0.36,0.36, C.purple);
+}
+
+// ===================== GAME DEFINITIONS =====================
+const bests = {};
+function seedNow(){ return (Date.now()%90000)+7; }
+const GAMES = [
+ { id:'runner', name:'3D Endless Runner', desc:'Dodge the red blocks in 3 lanes. Speed keeps rising — how far can you get?',
+   help:'◀ ▶ or A/D: switch lane · Space / ▲: jump · Crash into a block and the run ends.',
+   make:()=>runnerNew(seedNow()), input:runnerInput, step:runnerStep, render:renderRunner,
+   status:s=>`Distance: ${s.score} m · Best: ${bests.runner||0} m${s.dead?' · 💥 Crashed! Press Restart':''}`,
+   touch:[['◀','ArrowLeft'],['▶','ArrowRight'],['Jump',' ']] },
+ { id:'racer', name:'3D Racer', desc:'Flat-out driving: steer, dodge traffic, mind the curves.',
+   help:'▲ / W: accelerate · ▼ / S: brake · ◀ ▶: steer · Hitting traffic cuts your speed hard.',
+   make:()=>racerNew(seedNow()), input:baseInput, step:racerStep, render:renderRacer,
+   status:s=>`Speed: ${Math.round(s.speed*3.6)} km/h · Distance: ${s.score} m · Crashes: ${s.crashes}`,
+   touch:[['◀','ArrowLeft'],['▲ Gas','ArrowUp'],['▼ Brake','ArrowDown'],['▶','ArrowRight']] },
+ { id:'flyer', name:'Ring Flyer', desc:'Pilot your ship through the glowing rings. Miss 5 and it\'s over.',
+   help:'Arrow keys or mouse: steer · Fly through the centre of each green ring to score.',
+   make:()=>flyerNew(seedNow()), input:baseInput, step:flyerStep, render:renderFlyer,
+   status:s=>`Rings: ${s.score} · Missed: ${s.missed} / 5${s.over?' · Game over! Press Restart':''}`,
+   touch:[['◀','ArrowLeft'],['▲','ArrowUp'],['▼','ArrowDown'],['▶','ArrowRight']] },
+ { id:'maze', name:'FPS Maze', desc:'First-person maze, new every run. Find the green exit block.',
+   help:'W / ▲: forward · S / ▼: back · A/D: strafe · ◀ ▶: turn · Reach the green exit as fast as you can.',
+   make:()=>mazeNew(seedNow()), input:baseInput, step:mazeStep, render:renderMaze,
+   status:s=>s.won?`🏁 You escaped in ${s.time.toFixed(1)}s! Best: ${bests.maze?bests.maze.toFixed(1)+'s':''}`:`Time: ${s.time.toFixed(1)}s · Find the green exit`,
+   touch:[['◀ Turn','ArrowLeft'],['▲','ArrowUp'],['▼','ArrowDown'],['▶ Turn','ArrowRight']] },
+ { id:'snake', name:'3D Snake', desc:'The classic, in 3D. Eat, grow, don\'t bite yourself.',
+   help:'Arrow keys / WASD: steer the snake · Eat red food to grow and score.',
+   make:()=>snakeNew(seedNow()), input:snakeInput, step:snakeStep, render:renderSnake,
+   status:s=>`Score: ${s.score} · Length: ${s.seg.length}${s.dead?' · 💥 Game over! Press Restart':''}${s.won?' · 🏆 You filled the board!':''}`,
+   touch:[['◀','ArrowLeft'],['▲','ArrowUp'],['▼','ArrowDown'],['▶','ArrowRight']] },
+ { id:'jumper', name:'Cube Jumper 3D', desc:'Bounce up the floating platforms. Miss one and you fall.',
+   help:'Arrow keys / WASD or mouse: steer while you bounce · Land on platforms to climb. Score = platforms climbed.',
+   make:()=>jumperNew(seedNow()), input:baseInput, step:jumperStep, render:renderJumper,
+   status:s=>`Height: ${s.score} platforms · Best: ${bests.jumper||0}${s.dead?' · 💥 You fell! Press Restart':''}`,
+   touch:[['◀','ArrowLeft'],['▲','ArrowUp'],['▼','ArrowDown'],['▶','ArrowRight']] },
+ { id:'shooter', name:'Target Shooter 3D', desc:'60 seconds on the range. Pop as many targets as you can.',
+   help:'Mouse: aim · Click: shoot · +100 per hit. Watch your accuracy!',
+   make:()=>shooterNew(seedNow()), input:()=>({}), step:shooterStep, render:renderShooter, crosshair:true,
+   status:s=>`Score: ${s.score} · Hits: ${s.hits}/${s.shots} (${s.shots?Math.round(s.hits/s.shots*100):100}%) · Time: ${Math.ceil(s.timeLeft)}s${s.over?' · ⏰ Time up! Press Restart':''}`,
+   touch:[['Shoot','SHOOT']] },
+ { id:'pong', name:'3D Pong', desc:'Pong in a 3D tunnel vs the computer. First to 7 wins.',
+   help:'Arrow keys / WASD or mouse: move your paddle (near side) · First to 7.',
+   make:()=>pongNew(), input:()=>{ const i=baseInput(); i.px = mouseNX*5.2; i.py = -mouseNY*3.2;
+      if(held['ArrowLeft']||held['a']) i.px = undefined, i.left=true;
+      return pongInputMerge(i); }, step:pongStep, render:renderPong,
+   status:s=>`You ${s.ps} — ${s.as} Computer${s.over?` · 🏁 ${s.winner} win${s.winner==='You'?'!':'s.'} Press Restart`:''}`,
+   touch:[['◀','ArrowLeft'],['▲','ArrowUp'],['▼','ArrowDown'],['▶','ArrowRight']] },
+ { id:'bowling', name:'Bowling 3D', desc:'10 frames down the lane. Aim, power, spin — knock them all down.',
+   help:'Stage 1: ◀ ▶ aim, SPACE · Stage 2: SPACE locks power · Stage 3: ◀ ▶ spin, SPACE to throw. Simplified scoring: total pins over 10 frames (2 throws per frame, no strike/spare bonuses).',
+   make:()=>{ bowlUI.stage=0; bowlUI.aim=0; bowlUI.power=0; bowlUI.spin=0; bowlUI.animT=0; return bowlNew(); },
+   input:()=>({}), step:(s,dt)=>{ if(bowlUI.stage===0){ if(held['ArrowLeft']) bowlUI.aim=clamp(bowlUI.aim-dt*1.4,-1,1);
+      if(held['ArrowRight']) bowlUI.aim=clamp(bowlUI.aim+dt*1.4,-1,1); }
+      if(bowlUI.stage===1){ bowlUI.power += bowlUI.powerDir*dt*1.15; if(bowlUI.power>=1){bowlUI.power=1;bowlUI.powerDir=-1;} if(bowlUI.power<=0){bowlUI.power=0;bowlUI.powerDir=1;} }
+      if(bowlUI.stage===2){ if(held['ArrowLeft']) bowlUI.spin=clamp(bowlUI.spin-dt*2,-1,1); if(held['ArrowRight']) bowlUI.spin=clamp(bowlUI.spin+dt*2,-1,1); }
+      if(bowlUI.animT>0) bowlUI.animT-=dt; },
+   render:renderBowling,
+   status:s=> s.over ? `🎳 Final score: ${s.total} pins! Press Restart` :
+     `Frame ${s.frame}/10 · Throw ${s.throwNum} · Pins up: ${countStanding(s)} · Total: ${s.total}` +
+     (bowlUI.stage===0?' · ◀ ▶ aim, SPACE to start power': bowlUI.stage===1?` · Power: ${Math.round(bowlUI.power*100)}% — SPACE to lock` : ` · Spin: ${bowlUI.spin.toFixed(1)} — SPACE to throw!`),
+   touch:[['◀','ArrowLeft'],['▶','ArrowRight'],['SPACE',' ']] },
+];
+function pongInputMerge(i){
+  // mouse sets px/py unless arrow keys are being used
+  const out = { px:i.px, py:i.py };
+  if(i.left) out.left = true;
+  if(held['ArrowUp']||held['w']||held['W']) out.up = true;
+  if(held['ArrowDown']||held['s']||held['S']) out.down = true;
+  if(held['ArrowRight']||held['d']||held['D']) out.right = true;
+  if(out.left||out.right||out.up||out.down){ delete out.px; if(out.up||out.down) delete out.py; }
+  return out;
+}
+
+// ===================== HUB + LOOP MANAGEMENT =====================
+let active = null, rafId = null, lastTs = 0;
+const hubEl = document.getElementById('hub'), hubHeader = document.getElementById('hubHeader');
+const screenEl = document.getElementById('gameScreen'), statusEl = document.getElementById('status');
+const grid = document.getElementById('hubGrid');
+for(const g of GAMES){
+  const b = document.createElement('button'); b.className='gbtn';
+  b.innerHTML = `${g.name}<small>${g.desc}</small>`;
+  b.onclick = ()=>startGame(g.id);
+  grid.appendChild(b);
+}
+function stopLoop(){ if(rafId) cancelAnimationFrame(rafId); rafId = null; }
+function startGame(id){
+  stopLoop();
+  const def = GAMES.find(g=>g.id===id);
+  active = { id, def, state: def.make() };
+  for(const k in held) delete held[k]; clearEdges(); mouseDown=false;
+  hubEl.style.display='none'; hubHeader.style.display='none'; screenEl.style.display='block';
+  document.getElementById('gTitle').textContent = def.name;
+  document.getElementById('help').textContent = def.help;
+  document.getElementById('crosshair').style.display = def.crosshair? 'block':'none';
+  buildTouch(def);
+  lastTs = 0;
+  rafId = requestAnimationFrame(loop);
+}
+function toMenu(){
+  stopLoop(); active = null;
+  screenEl.style.display='none'; hubEl.style.display='block'; hubHeader.style.display='block';
+  document.getElementById('crosshair').style.display='none';
+}
+function buildTouch(def){
+  const row = document.getElementById('touchRow'); row.innerHTML='';
+  for(const [label,key] of (def.touch||[])){
+    const b=document.createElement('button'); b.textContent=label;
+    const on = e=>{ e.preventDefault();
+      if(key==='SHOOT'){ if(active&&active.id==='shooter') shooterShoot(active.state); return; }
+      if(!held[key]) edge[key]=true; held[key]=true; onKeyEdge(key); };
+    const off = e=>{ e.preventDefault(); held[key]=false; };
+    b.addEventListener('touchstart',on,{passive:false}); b.addEventListener('touchend',off);
+    b.addEventListener('mousedown',on); b.addEventListener('mouseup',off);
+    row.appendChild(b);
+  }
+}
+function loop(ts){
+  if(!active) return;
+  if(!lastTs) lastTs = ts;
+  const dt = Math.min((ts-lastTs)/1000, 0.05); lastTs = ts;
+  const s = active.state, def = active.def;
+  def.step(s, dt, def.input());
+  clearEdges();
+  // best tracking
+  if(active.id==='runner' && s.score > (bests.runner||0)) bests.runner = s.score;
+  if(active.id==='jumper' && s.score > (bests.jumper||0)) bests.jumper = s.score;
+  if(active.id==='maze' && s.won && (!bests.maze || s.time < bests.maze)) bests.maze = s.time;
+  def.render(s);
+  statusEl.textContent = def.status(s);
+  rafId = requestAnimationFrame(loop);
+}
+document.getElementById('btnMenu').onclick = toMenu;
+document.getElementById('btnRestart').onclick = ()=>{ if(active) startGame(active.id); };
+initGL();
+</script>
+</body>
+</html>

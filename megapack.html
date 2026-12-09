@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Mega Pack — 500 Games</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0d1226; color: #eef1ff; min-height: 100vh; }
+  #app { max-width: 760px; margin: 0 auto; padding: 18px 14px 40px; }
+  h1 { text-align: center; font-size: 34px; letter-spacing: 1px; margin: 10px 0 4px; color: #ffd740; text-shadow: 0 2px 0 #b28704; }
+  .sub { text-align: center; color: #9aa5d6; margin-bottom: 14px; font-size: 15px; }
+  #overall { text-align: center; font-size: 17px; margin-bottom: 16px; color: #7ee787; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+  .grid.small { grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); }
+  button { font-family: inherit; cursor: pointer; border: none; border-radius: 10px; color: #fff; background: #263069; padding: 14px 10px; font-size: 16px; font-weight: 600; transition: transform .05s, background .15s; }
+  button:hover { background: #33408c; }
+  button:active { transform: scale(.97); }
+  button:disabled { opacity: .45; cursor: default; }
+  .cat-btn { padding: 18px 10px; font-size: 17px; background: linear-gradient(145deg, #263069, #1a2148); border: 2px solid #46538f; }
+  .cat-btn .n { display: block; font-size: 13px; color: #ffd740; margin-top: 5px; font-weight: 500; }
+  .cat-btn .done { display: block; font-size: 12px; color: #7ee787; margin-top: 3px; }
+  .inst-btn { padding: 12px 4px; font-size: 15px; }
+  .inst-btn.solved { background: #14532d; border: 2px solid #22c55e; }
+  .bar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 12px 0; }
+  .bar button { padding: 10px 14px; font-size: 14px; background: #39406e; }
+  .bar button.primary { background: #b28704; color: #111; }
+  .bar button.primary:hover { background: #d4a017; }
+  #game-title { text-align: center; font-size: 22px; margin: 6px 0 2px; }
+  #game-status { text-align: center; min-height: 24px; font-size: 16px; color: #c6cdf5; margin-bottom: 8px; }
+  #banner { display: none; text-align: center; background: #14532d; border: 2px solid #22c55e; color: #bbf7d0; font-size: 19px; font-weight: 700; border-radius: 10px; padding: 12px; margin: 10px 0; }
+  #game-area { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .hidden { display: none !important; }
+  canvas.game { background: #11162e; border: 2px solid #46538f; border-radius: 8px; max-width: 100%; touch-action: none; }
+  /* maze */
+  .maze-grid { display: grid; gap: 0; border: 2px solid #46538f; }
+  .maze-grid div { width: 100%; aspect-ratio: 1; }
+  /* boards */
+  .cellgrid { display: grid; gap: 3px; }
+  .cellgrid button { padding: 0; aspect-ratio: 1; font-size: 18px; font-weight: 700; background: #1c2447; border-radius: 6px; }
+  .cellgrid button.given { background: #10142b; color: #8fa1e8; cursor: default; }
+  .cellgrid button.sel { outline: 3px solid #ffd740; }
+  .cellgrid button.err { color: #ff6b6b; }
+  .mine-btn { background: #2c3766 !important; font-size: 15px !important; }
+  .mine-btn.open { background: #141a33 !important; cursor: default; }
+  .mine-btn.mine { background: #7f1d1d !important; }
+  .mem-card { font-size: 22px !important; background: #31408a !important; }
+  .mem-card.open { background: #1c2447 !important; }
+  .mem-card.matched { background: #14532d !important; cursor: default; }
+  .tile-btn { background: #31408a !important; font-size: 20px !important; }
+  .tile-btn.blank { background: transparent !important; cursor: default; }
+  .pad-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .pad-row button { min-width: 46px; padding: 12px 0; font-size: 17px; }
+  .dpad { display: grid; grid-template-columns: repeat(3, 56px); grid-template-rows: repeat(2, 48px); gap: 5px; justify-content: center; }
+  .dpad button { padding: 8px 0; font-size: 18px; }
+  .letters { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin: 6px 0; }
+  .letters button { min-width: 44px; font-size: 19px; padding: 12px 0; background: #31408a; }
+  .letters button.used { opacity: .3; }
+  #answer-box { font-size: 26px; letter-spacing: 4px; min-height: 36px; text-align: center; font-weight: 700; color: #ffd740; }
+  .simon-wrap { display: grid; grid-template-columns: 110px 110px; gap: 10px; justify-content: center; }
+  .simon-pad { height: 110px; border-radius: 14px; opacity: .45; }
+  .simon-pad.lit { opacity: 1; filter: brightness(1.5); }
+  .help { font-size: 13.5px; color: #9aa5d6; text-align: center; max-width: 520px; line-height: 1.45; }
+  .kbd-hint { font-size: 13px; color: #7782ad; text-align: center; }
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- HUB -->
+  <div id="scr-hub">
+    <h1>MEGA PACK</h1>
+    <div class="sub">500 Games &mdash; 10 categories &times; 50 games each</div>
+    <div id="overall"></div>
+    <div class="grid" id="cat-grid"></div>
+  </div>
+
+  <!-- CATEGORY -->
+  <div id="scr-cat" class="hidden">
+    <h1 id="cat-title"></h1>
+    <div class="sub" id="cat-sub"></div>
+    <div class="bar"><button id="cat-back">&larr; All Categories</button></div>
+    <div class="grid small" id="inst-grid"></div>
+  </div>
+
+  <!-- GAME -->
+  <div id="scr-game" class="hidden">
+    <div id="game-title"></div>
+    <div id="game-status"></div>
+    <div id="banner"></div>
+    <div id="game-area"></div>
+    <div class="bar">
+      <button id="btn-restart">Restart</button>
+      <button id="btn-next" class="primary">Next Game &rarr;</button>
+      <button id="btn-tocat">Games in Category</button>
+      <button id="btn-tomenu">Main Menu</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+// ===== ENGINE START =====
+// ---------- Seeded PRNG ----------
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function rngFor(cat,inst){let h=(cat+1)*100003+inst*97+12345;return mulberry32(h);}
+function shuffle(rng,arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+// ---------- 1. Maze Escape ----------
+function mazeSize(inst){return 11+2*Math.min(5,Math.floor((inst-1)/9));}
+function genMaze(cat,inst){
+  const size=mazeSize(inst), rng=rngFor(cat,inst);
+  const g=[];for(let r=0;r<size;r++){g.push(new Array(size).fill(0));}
+  const stack=[[0,0]];g[0][0]=1;
+  const dirs=[[2,0],[-2,0],[0,2],[0,-2]];
+  while(stack.length){
+    const [r,c]=stack[stack.length-1];
+    const opts=dirs.filter(([dr,dc])=>{const nr=r+dr,nc=c+dc;return nr>=0&&nc>=0&&nr<size&&nc<size&&g[nr][nc]===0;});
+    if(!opts.length){stack.pop();continue;}
+    const [dr,dc]=opts[Math.floor(rng()*opts.length)];
+    g[r+dr/2][c+dc/2]=1;g[r+dr][c+dc]=1;stack.push([r+dr,c+dc]);
+  }
+  return {size:size,grid:g,start:[0,0],exit:[size-1,size-1]};
+}
+function mazePath(m){
+  const size=m.size,key=(r,c)=>r*size+c,prev=new Map(),q=[[0,0]],seen=new Set([0]);
+  while(q.length){
+    const [r,c]=q.shift();
+    if(r===m.exit[0]&&c===m.exit[1]){const path=[];let k=key(r,c),cur=[r,c];while(cur){path.unshift(cur);const p=prev.get(k);cur=p?p[0]:null;if(p)k=p[1];}return path;}
+    for(const [dr,dc] of [[1,0],[-1,0],[0,1],[0,-1]]){
+      const nr=r+dr,nc=c+dc;
+      if(nr>=0&&nc>=0&&nr<size&&nc<size&&m.grid[nr][nc]===1&&!seen.has(key(nr,nc))){seen.add(key(nr,nc));prev.set(key(nr,nc),[[r,c],key(r,c)]);q.push([nr,nc]);}
+    }
+  }
+  return null;
+}
+
+// ---------- 2. Sudoku (9x9) ----------
+function genSudoku(cat,inst){
+  const rng=rngFor(cat,inst);
+  // base pattern grid
+  let sol=[];for(let r=0;r<9;r++){sol.push([]);for(let c=0;c<9;c++)sol[r].push((r*3+Math.floor(r/3)+c)%9+1);}
+  // digit permutation
+  const digits=shuffle(rng,[1,2,3,4,5,6,7,8,9]);
+  sol=sol.map(row=>row.map(v=>digits[v-1]));
+  function swapRows(r1,r2){const t=sol[r1];sol[r1]=sol[r2];sol[r2]=t;}
+  function swapCols(c1,c2){for(let r=0;r<9;r++){const t=sol[r][c1];sol[r][c1]=sol[r][c2];sol[r][c2]=t;}}
+  for(let b=0;b<3;b++){
+    const rows=shuffle(rng,[0,1,2]);swapRows(b*3+0,b*3+rows[0]);swapRows(b*3+1,b*3+rows[1]);
+    const cols=shuffle(rng,[0,1,2]);swapCols(b*3+0,b*3+cols[0]);swapCols(b*3+1,b*3+cols[1]);
+  }
+  const bands=shuffle(rng,[0,1,2]);
+  const solB=[];for(let b=0;b<3;b++)for(let r=0;r<3;r++)solB.push(sol[bands[b]*3+r]);
+  sol=solB;
+  const stacks=shuffle(rng,[0,1,2]);
+  sol=sol.map(row=>{const nr=[];for(let s=0;s<3;s++)for(let c=0;c<3;c++)nr.push(row[stacks[s]*3+c]);return nr;});
+  if(rng()<0.5){const t=[];for(let r=0;r<9;r++){t.push([]);for(let c=0;c<9;c++)t[r].push(sol[c][r]);}sol=t;}
+  // remove givens by seed
+  const removeCount=28+Math.floor(inst*0.5);
+  const cells=shuffle(rng,Array.from({length:81},(_,i)=>i));
+  const puzzle=sol.map(r=>r.slice());
+  for(let i=0;i<removeCount;i++){const idx=cells[i];puzzle[Math.floor(idx/9)][idx%9]=0;}
+  return {puzzle:puzzle,solution:sol};
+}
+function sudokuValidComplete(g){
+  for(let i=0;i<9;i++){
+    const row=new Set(),col=new Set(),box=new Set();
+    for(let j=0;j<9;j++){
+      row.add(g[i][j]);col.add(g[j][i]);
+      box.add(g[Math.floor(i/3)*3+Math.floor(j/3)][(i%3)*3+(j%3)]);
+    }
+    if(row.size!==9||col.size!==9||box.size!==9)return false;
+    for(let v=1;v<=9;v++)if(!row.has(v))return false;
+  }
+  return true;
+}
+
+// ---------- 3. Minesweeper ----------
+function minesSpec(inst){const n=8+Math.floor((inst-1)/17);return {rows:n,cols:n,mines:10+Math.floor((inst-1)/5)};}
+function genMines(cat,inst,safeR,safeC){
+  const spec=minesSpec(inst),rng=rngFor(cat,inst);
+  const banned=new Set();
+  for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){const r=safeR+dr,c=safeC+dc;if(r>=0&&c>=0&&r<spec.rows&&c<spec.cols)banned.add(r*spec.cols+c);}
+  const cells=[];
+  for(let i=0;i<spec.rows*spec.cols;i++)if(!banned.has(i))cells.push(i);
+  const picked=shuffle(rng,cells).slice(0,spec.mines);
+  return {rows:spec.rows,cols:spec.cols,mines:new Set(picked),count:spec.mines};
+}
+function mineNumbers(m){
+  const nums=[];
+  for(let r=0;r<m.rows;r++){nums.push(new Array(m.cols).fill(0));for(let c=0;c<m.cols;c++){
+    if(m.mines.has(r*m.cols+c)){nums[r][c]=-1;continue;}
+    let n=0;for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){const nr=r+dr,nc=c+dc;if(nr>=0&&nc>=0&&nr<m.rows&&nc<m.cols&&m.mines.has(nr*m.cols+nc))n++;}
+    nums[r][c]=n;
+  }}
+  return nums;
+}
+
+// ---------- 4. Memory Match ----------
+const MEM_SYMBOLS=['★','♥','♦','♣','♠','●','▲','■','☀','☾','✿','⚑','♞','♜','⬟','⬢','✚','❖'];
+function memorySpec(inst){
+  if(inst<=13)return {rows:3,cols:4};
+  if(inst<=26)return {rows:4,cols:5};
+  if(inst<=39)return {rows:4,cols:6};
+  return {rows:5,cols:6};
+}
+function genMemory(cat,inst){
+  const spec=memorySpec(inst),pairs=spec.rows*spec.cols/2,rng=rngFor(cat,inst);
+  const syms=MEM_SYMBOLS.slice(0,pairs);
+  const deck=shuffle(rng,syms.concat(syms));
+  return {rows:spec.rows,cols:spec.cols,deck:deck,pairs:pairs};
+}
+
+// ---------- 5. Sliding Puzzle ----------
+function slidingSize(inst){return inst<=17?3:(inst<=34?4:5);}
+function slideBlank(board){return board.indexOf(0);}
+function slideApply(board,size,tileIdx){
+  const b=slideBlank(board),tr=Math.floor(tileIdx/size),tc=tileIdx%size,br=Math.floor(b/size),bc=b%size;
+  if(Math.abs(tr-br)+Math.abs(tc-bc)!==1)return null;
+  const nb=board.slice();nb[b]=nb[tileIdx];nb[tileIdx]=0;return nb;
+}
+function slideSolved(board){for(let i=0;i<board.length-1;i++)if(board[i]!==i+1)return false;return board[board.length-1]===0;}
+function genSliding(cat,inst){
+  const size=slidingSize(inst),rng=rngFor(cat,inst);
+  let board=Array.from({length:size*size},(_,i)=>(i+1)%(size*size));
+  const total=40+inst*4,moves=[];
+  let lastBlank=-1;
+  for(let i=0;i<total;i++){
+    const b=slideBlank(board),br=Math.floor(b/size),bc=b%size,opts=[];
+    if(br>0)opts.push(b-size);if(br<size-1)opts.push(b+size);if(bc>0)opts.push(b-1);if(bc<size-1)opts.push(b+1);
+    const choices=opts.filter(o=>o!==lastBlank);
+    const pick=choices[Math.floor(rng()*choices.length)];
+    moves.push(pick);lastBlank=b;
+    board=slideApply(board,size,pick);
+  }
+  if(slideSolved(board)){const b=slideBlank(board);const nb=slideApply(board,size,b-size>=0?b-size:b+1);if(nb)board=nb;}
+  return {size:size,board:board,moves:moves};
+}
+
+// ---------- 6. Snake Arena ----------
+function genSnake(cat,inst){
+  const rng=rngFor(cat,inst),N=17,obs=[];
+  const cx=8,cy=8;
+  const want=3+Math.floor(inst/10);
+  let guard=0;
+  while(obs.length<want&&guard++<500){
+    const r=Math.floor(rng()*N),c=Math.floor(rng()*N);
+    if(Math.abs(r-cy)<=2&&Math.abs(c-cx)<=2)continue;
+    if(obs.some(o=>o[0]===r&&o[1]===c))continue;
+    obs.push([r,c]);
+  }
+  const foodSeq=[];
+  guard=0;
+  while(foodSeq.length<40&&guard++<2000){
+    const r=Math.floor(rng()*N),c=Math.floor(rng()*N);
+    if(Math.abs(r-cy)<=1&&Math.abs(c-cx)<=1)continue;
+    if(obs.some(o=>o[0]===r&&o[1]===c))continue;
+    foodSeq.push([r,c]);
+  }
+  return {size:N,obstacles:obs,target:5+Math.floor((inst-1)/5),speedMs:Math.max(70,170-inst),foodSeq:foodSeq};
+}
+function snakeStep(st,dir){
+  // st: {snake:[[r,c]..head first], dir, food:[r,c], foodIdx, eaten, alive, won, obstacles:Set(key), size, target, foodSeq}
+  const head=st.snake[0],nr=head[0]+dir[0],nc=head[1]+dir[1];
+  const key=nr+','+nc;
+  const hitWall=nr<0||nc<0||nr>=st.size||nc>=st.size;
+  const hitObs=st.obstacles.has(key);
+  const body=st.snake.slice(0,-1);
+  const hitSelf=body.some(s=>s[0]===nr&&s[1]===nc);
+  if(hitWall||hitObs||hitSelf){st.alive=false;return st;}
+  const ate=st.food&&nr===st.food[0]&&nc===st.food[1];
+  st.snake.unshift([nr,nc]);
+  if(ate){
+    st.eaten++;
+    st.foodIdx++;
+    st.food=st.foodSeq[st.foodIdx%st.foodSeq.length];
+    if(st.eaten>=st.target)st.won=true;
+  } else st.snake.pop();
+  st.dir=dir;
+  return st;
+}
+
+// ---------- 7. Word Scramble ----------
+const WORDS=['BANANA','ROCKET','GUITAR','PENGUIN','CASTLE','DRAGON','RAINBOW','PIZZA','SOCCER','MONKEY','TURTLE','PYRAMID','VOLCANO','BICYCLE','CAPTAIN','DIAMOND','ELEPHANT','FIREFLY','GIRAFFE','HAMBURGER','JUNGLE','KANGAROO','LANTERN','MAGNET','NEPTUNE','OCTOPUS','PANCAKE','QUARTZ','RIVER','SAPPHIRE','TORNADO','UMBRELLA','VIOLIN','WATERFALL','XYLOPHONE','YOGURT','ZEBRA','ANCHOR','BALLOON','CACTUS','DOLPHIN','EMERALD','FALCON','GLACIER','HARBOR','ISLAND','JACKET','KIWI','LEMON','MANGO','NINJA','ORANGE','PUZZLE','ROBOT','SUNSET','TIGER','UNICORN','VIOLET','WALNUT','YELLOW','ZIGZAG','BREEZE','COMPASS','DESSERT','FEATHER'];
+function genWord(cat,inst){
+  const rng=rngFor(cat,inst);
+  const word=WORDS[Math.floor(rng()*WORDS.length)];
+  let scr=shuffle(rng,word.split('')).join('');
+  let tries=0;
+  while(scr===word&&tries++<20)scr=shuffle(rng,word.split('')).join('');
+  if(scr===word){scr=word.slice(1)+word[0];if(scr===word)scr=word.split('').reverse().join('');}
+  return {word:word,scrambled:scr};
+}
+
+// ---------- 8. Target Rush ----------
+function genTargets(cat,inst){
+  const rng=rngFor(cat,inst),list=[];
+  const total=42;
+  for(let i=0;i<total;i++){
+    list.push({at:Math.floor(i*(28000/total)+rng()*400),x:40+rng()*320,y:40+rng()*220,r:16+Math.floor(rng()*10)});
+  }
+  list.sort((a,b)=>a.at-b.at);
+  return {targets:list,need:12+Math.floor((inst-1)/3),duration:30000};
+}
+function targetAt(list,elapsed,x,y){
+  for(let i=list.length-1;i>=0;i--){const t=list[i];if(elapsed>=t.at&&elapsed<=t.at+900){const dx=x-t.x,dy=y-t.y;if(dx*dx+dy*dy<=t.r*t.r)return i;}}
+  return -1;
+}
+
+// ---------- 9. Stack Challenge ----------
+function genStack(cat,inst){
+  const rng=rngFor(cat,inst);
+  return {startWidth:150+Math.floor(rng()*60),speed:90+inst*4+rng()*30,target:8+Math.floor((inst-1)/5)};
+}
+function stackDrop(st){
+  // st: {curX, dir, width, baseX, height, target, speed, gameOver, won} — block moves in [0,300]
+  const overlapL=Math.max(st.curX,st.baseX),overlapR=Math.min(st.curX+st.width,st.baseX+st.width);
+  const w=overlapR-overlapL;
+  if(w<=0){st.gameOver=true;return st;}
+  st.baseX=overlapL;st.width=w;st.height++;
+  st.curX=st.dir>0?0:300-st.width;
+  if(st.height>=st.target)st.won=true;
+  return st;
+}
+
+// ---------- 10. Simon Sequence ----------
+function genSimon(cat,inst){
+  const rng=rngFor(cat,inst);
+  const len=5+Math.floor((inst-1)*9/49);
+  const seq=[];for(let i=0;i<len;i++)seq.push(Math.floor(rng()*4));
+  return {seq:seq,length:len};
+}
+function simonVerify(seq,entered){
+  if(entered.length!==seq.length)return false;
+  for(let i=0;i<seq.length;i++)if(entered[i]!==seq[i])return false;
+  return true;
+}
+
+const CATEGORIES=[
+  {id:'maze',name:'Maze Escape'},
+  {id:'sudoku',name:'Sudoku'},
+  {id:'mines',name:'Minesweeper'},
+  {id:'memory',name:'Memory Match'},
+  {id:'sliding',name:'Sliding Puzzle'},
+  {id:'snake',name:'Snake Arena'},
+  {id:'word',name:'Word Scramble'},
+  {id:'target',name:'Target Rush'},
+  {id:'stack',name:'Stack Challenge'},
+  {id:'simon',name:'Simon Sequence'}
+];
+// ===== ENGINE END =====
+</script>
+<script>
+'use strict';
+// ===== UI =====
+const $=id=>document.getElementById(id);
+const LSKEY='megapack_solved_v1';
+let solved={};
+try{solved=JSON.parse(localStorage.getItem(LSKEY)||'{}')||{};}catch(e){solved={};}
+function persist(){try{localStorage.setItem(LSKEY,JSON.stringify(solved));}catch(e){}}
+function solvedCount(){return Object.keys(solved).length;}
+function key2(cat,inst){return cat+'-'+inst;}
+
+let cleanups=[];
+function onCleanup(fn){cleanups.push(fn);}
+function runCleanups(){cleanups.forEach(f=>{try{f();}catch(e){}});cleanups=[];}
+function every(ms,fn){const id=setInterval(fn,ms);onCleanup(()=>clearInterval(id));return id;}
+function later(ms,fn){const id=setTimeout(fn,ms);onCleanup(()=>clearTimeout(id));return id;}
+function addKey(fn){const h=e=>fn(e);window.addEventListener('keydown',h);onCleanup(()=>window.removeEventListener('keydown',h));}
+document.addEventListener('keydown',e=>{if(!$('scr-game').classList.contains('hidden')&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();});
+
+let curCat=-1,curInst=1;
+function show(id){runCleanups();['scr-hub','scr-cat','scr-game'].forEach(s=>$(s).classList.toggle('hidden',s!==id));window.scrollTo(0,0);}
+function status(t){$('game-status').textContent=t;}
+function complete(){
+  solved[key2(curCat,curInst)]=true;persist();
+  $('banner').style.display='block';$('banner').textContent='Solved ✓ — recorded! Try Next Game.';
+  renderOverall();
+}
+function mkBtn(label,fn,cls){const b=document.createElement('button');b.textContent=label;if(cls)b.className=cls;b.onclick=fn;return b;}
+function help(area,text){const p=document.createElement('div');p.className='help';p.textContent=text;area.appendChild(p);return p;}
+function dpad(area,onDir){
+  const d=document.createElement('div');d.className='dpad';
+  const mk=(label,dir,style)=>{const b=mkBtn(label,()=>onDir(dir));b.style.cssText=style;d.appendChild(b);};
+  mk('▲',[-1,0],'grid-column:2');
+  mk('◀',[0,-1],'grid-column:1');mk('▶',[0,1],'grid-column:3');
+  mk('▼',[1,0],'grid-column:2');
+  area.appendChild(d);
+}
+
+// ---------- Hub ----------
+function renderOverall(){$('overall').textContent='Solved: '+solvedCount()+' / 500';}
+function renderHub(){
+  renderOverall();
+  const grid=$('cat-grid');grid.innerHTML='';
+  CATEGORIES.forEach((c,ci)=>{
+    let done=0;for(let i=1;i<=50;i++)if(solved[key2(ci,i)])done++;
+    const b=document.createElement('button');b.className='cat-btn';
+    b.innerHTML=c.name+'<span class="n">50 games</span>'+(done?'<span class="done">'+done+' solved ✓</span>':'');
+    b.onclick=()=>showCategory(ci);
+    grid.appendChild(b);
+  });
+}
+function showCategory(ci){
+  curCat=ci;show('scr-cat');
+  $('cat-title').textContent=CATEGORIES[ci].name;
+  let done=0;for(let i=1;i<=50;i++)if(solved[key2(ci,i)])done++;
+  $('cat-sub').textContent='50 games — '+done+' solved';
+  const grid=$('inst-grid');grid.innerHTML='';
+  for(let i=1;i<=50;i++){
+    const b=mkBtn((solved[key2(ci,i)]?'✓ ':'')+'#'+i,()=>launch(ci,i),'inst-btn'+(solved[key2(ci,i)]?' solved':''));
+    grid.appendChild(b);
+  }
+}
+$('cat-back').onclick=()=>{show('scr-hub');renderHub();};
+
+// ---------- Game shell ----------
+function launch(cat,inst){
+  curCat=cat;curInst=inst;show('scr-game');
+  $('banner').style.display='none';
+  $('game-title').textContent=CATEGORIES[cat].name+' — Game #'+inst+(solved[key2(cat,inst)]?' (solved ✓)':'');
+  status('');$('game-area').innerHTML='';
+  const starters=[startMaze,startSudoku,startMines,startMemory,startSliding,startSnake,startWord,startTarget,startStack,startSimon];
+  starters[cat]($('game-area'),cat,inst);
+}
+$('btn-restart').onclick=()=>launch(curCat,curInst);
+$('btn-next').onclick=()=>launch(curCat,curInst%50+1);
+$('btn-tocat').onclick=()=>showCategory(curCat);
+$('btn-tomenu').onclick=()=>{show('scr-hub');renderHub();};
+
+// ---------- 1. Maze ----------
+function startMaze(area,cat,inst){
+  const m=genMaze(cat,inst);let pr=0,pc=0,secs=0,over=false;
+  status('Reach the green exit. Time: 0s');
+  const wrap=document.createElement('div');wrap.className='maze-grid';
+  const px=Math.max(13,Math.floor(430/m.size));
+  wrap.style.gridTemplateColumns='repeat('+m.size+','+px+'px)';
+  const cells=[];
+  for(let r=0;r<m.size;r++){cells.push([]);for(let c=0;c<m.size;c++){const d=document.createElement('div');d.style.width=px+'px';wrap.appendChild(d);cells[r].push(d);}}
+  area.appendChild(wrap);
+  function draw(){
+    for(let r=0;r<m.size;r++)for(let c=0;c<m.size;c++){
+      let col=m.grid[r][c]===0?'#263069':'#141a33';
+      if(r===m.exit[0]&&c===m.exit[1])col='#22c55e';
+      if(r===pr&&c===pc)col='#ffd740';
+      cells[r][c].style.background=col;
+    }
+  }
+  draw();
+  every(1000,()=>{if(!over){secs++;status('Reach the green exit. Time: '+secs+'s');}});
+  function move(dr,dc){
+    if(over)return;
+    const nr=pr+dr,nc=pc+dc;
+    if(nr<0||nc<0||nr>=m.size||nc>=m.size||m.grid[nr][nc]===0)return;
+    pr=nr;pc=nc;draw();
+    if(pr===m.exit[0]&&pc===m.exit[1]){over=true;status('Escaped in '+secs+'s!');complete();}
+  }
+  addKey(e=>{const k=e.key;if(k==='ArrowUp')move(-1,0);else if(k==='ArrowDown')move(1,0);else if(k==='ArrowLeft')move(0,-1);else if(k==='ArrowRight')move(0,1);});
+  dpad(area,move);
+  help(area,'Maze '+m.size+'×'+m.size+'. Arrow keys or the buttons. Get the yellow square to the green exit.');
+}
+
+// ---------- 2. Sudoku ----------
+function startSudoku(area,cat,inst){
+  const data=genSudoku(cat,inst);
+  const board=data.puzzle.map(r=>r.slice());
+  let sel=null,over=false;
+  status('Fill every row, column and 3×3 box with 1–9.');
+  const grid=document.createElement('div');grid.className='cellgrid';
+  grid.style.gridTemplateColumns='repeat(9,42px)';
+  const btns=[];
+  function conflicts(r,c){
+    const v=board[r][c];if(!v)return false;
+    for(let i=0;i<9;i++){if(i!==c&&board[r][i]===v)return true;if(i!==r&&board[i][c]===v)return true;}
+    const br=Math.floor(r/3)*3,bc=Math.floor(c/3)*3;
+    for(let i=0;i<3;i++)for(let j=0;j<3;j++){const rr=br+i,cc=bc+j;if((rr!==r||cc!==c)&&board[rr][cc]===v)return true;}
+    return false;
+  }
+  function draw(){
+    btns.forEach((b,i)=>{
+      const r=Math.floor(i/9),c=i%9,v=board[r][c];
+      b.textContent=v?v:'';
+      b.className=data.puzzle[r][c]?'given':'';
+      if(sel&&sel[0]===r&&sel[1]===c)b.classList.add('sel');
+      if(v&&conflicts(r,c))b.classList.add('err');
+    });
+  }
+  for(let i=0;i<81;i++){
+    const r=Math.floor(i/9),c=i%9;
+    const b=document.createElement('button');
+    b.onclick=()=>{if(!over&&!data.puzzle[r][c]){sel=[r,c];draw();}};
+    grid.appendChild(b);btns.push(b);
+  }
+  area.appendChild(grid);
+  const pad=document.createElement('div');pad.className='pad-row';
+  for(let n=1;n<=9;n++)pad.appendChild(mkBtn(String(n),()=>setNum(n)));
+  pad.appendChild(mkBtn('Erase',()=>setNum(0)));
+  area.appendChild(pad);
+  function setNum(n){
+    if(!sel||over)return;
+    board[sel[0]][sel[1]]=n;draw();
+    if(board.every(row=>row.every(v=>v!==0))){
+      if(sudokuValidComplete(board)){over=true;status('Sudoku solved!');complete();}
+      else status('Grid is full but has conflicts — fix the red cells.');
+    }
+  }
+  addKey(e=>{if(/^[1-9]$/.test(e.key))setNum(Number(e.key));if(e.key==='Backspace'||e.key==='Delete')setNum(0);});
+  draw();
+  help(area,'Click a cell, then tap a number (or type it). Red = that number clashes in its row, column or box. Any fully valid grid wins.');
+}
+
+// ---------- 3. Minesweeper ----------
+function startMines(area,cat,inst){
+  const spec=minesSpec(inst);
+  let mines=null,nums=null,revealed=new Set(),flags=new Set(),over=false,flagMode=false,secs=0,started=false;
+  status(spec.rows+'×'+spec.cols+' with '+spec.mines+' mines. First click is always safe.');
+  const bar=document.createElement('div');bar.className='pad-row';
+  const fbtn=mkBtn('🚩 Flag mode: OFF',()=>{flagMode=!flagMode;fbtn.textContent='🚩 Flag mode: '+(flagMode?'ON':'OFF');});
+  bar.appendChild(fbtn);area.appendChild(bar);
+  const grid=document.createElement('div');grid.className='cellgrid';
+  const px=spec.cols>9?34:38;
+  grid.style.gridTemplateColumns='repeat('+spec.cols+','+px+'px)';
+  const btns=[];
+  every(1000,()=>{if(started&&!over){secs++;}});
+  function idx(r,c){return r*spec.cols+c;}
+  function reveal(r,c){
+    const stack=[[r,c]];
+    while(stack.length){
+      const [cr,cc]=stack.pop(),id=idx(cr,cc);
+      if(revealed.has(id)||flags.has(id))continue;
+      revealed.add(id);
+      if(nums[cr][cc]===0)for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){const nr=cr+dr,nc=cc+dc;if(nr>=0&&nc>=0&&nr<spec.rows&&nc<spec.cols&&!revealed.has(idx(nr,nc)))stack.push([nr,nc]);}
+    }
+  }
+  function draw(){
+    btns.forEach((b,i)=>{
+      const r=Math.floor(i/spec.cols),c=i%spec.cols;
+      b.className='mine-btn';
+      if(flags.has(i)&&!revealed.has(i))b.textContent='🚩';
+      else if(revealed.has(i)){b.classList.add('open');b.textContent=mines&&mines.mines.has(i)?'💣':(nums[r][c]||'');if(mines&&mines.mines.has(i))b.classList.add('mine');}
+      else b.textContent='';
+    });
+  }
+  function clickCell(r,c){
+    if(over)return;
+    const id=idx(r,c);
+    if(flagMode){toggleFlag(id);return;}
+    if(flags.has(id)||revealed.has(id))return;
+    if(!mines){started=true;mines=genMines(cat,inst,r,c);nums=mineNumbers(mines);}
+    if(mines.mines.has(id)){
+      over=true;mines.mines.forEach(mid=>revealed.add(mid));draw();
+      status('💥 Boom! That was a mine. Restart to try this game again.');return;
+    }
+    reveal(r,c);draw();
+    if(revealed.size===spec.rows*spec.cols-spec.mines){over=true;status('All clear in '+secs+'s — you win!');complete();}
+    else status('Cleared '+revealed.size+' / '+(spec.rows*spec.cols-spec.mines)+' safe cells · '+secs+'s');
+  }
+  function toggleFlag(id){if(revealed.has(id)||over)return;flags.has(id)?flags.delete(id):flags.add(id);draw();}
+  for(let i=0;i<spec.rows*spec.cols;i++){
+    const r=Math.floor(i/spec.cols),c=i%spec.cols;
+    const b=document.createElement('button');
+    b.onclick=()=>clickCell(r,c);
+    b.oncontextmenu=e=>{e.preventDefault();toggleFlag(idx(r,c));};
+    grid.appendChild(b);btns.push(b);
+  }
+  area.appendChild(grid);draw();
+  help(area,'Click to reveal. Right-click (or turn on Flag mode and tap) to flag a mine. Reveal every safe cell to win.');
+}
+
+// ---------- 4. Memory ----------
+function startMemory(area,cat,inst){
+  const data=genMemory(cat,inst);
+  let open=[],matched=new Set(),moves=0,lock=false,secs=0,started=false,over=false;
+  status('Find all '+data.pairs+' pairs.');
+  const grid=document.createElement('div');grid.className='cellgrid';
+  grid.style.gridTemplateColumns='repeat('+data.cols+',52px)';
+  const btns=[];
+  every(1000,()=>{if(started&&!over)secs++;});
+  function draw(){
+    btns.forEach((b,i)=>{
+      b.className='mem-card';
+      if(matched.has(i)){b.classList.add('matched');b.textContent=data.deck[i];}
+      else if(open.includes(i)){b.classList.add('open');b.textContent=data.deck[i];}
+      else b.textContent='?';
+    });
+  }
+  data.deck.forEach((sym,i)=>{
+    const b=document.createElement('button');
+    b.onclick=()=>{
+      if(lock||over||matched.has(i)||open.includes(i))return;
+      started=true;open.push(i);draw();
+      if(open.length===2){
+        moves++;
+        const [a,b2]=open;
+        if(data.deck[a]===data.deck[b2]){matched.add(a);matched.add(b2);open=[];draw();
+          status('Matched! '+matched.size/2+' / '+data.pairs+' pairs · Moves: '+moves);
+          if(matched.size===data.deck.length){over=true;status('All pairs found in '+moves+' moves, '+secs+'s!');complete();}
+        } else {lock=true;later(650,()=>{open=[];lock=false;draw();status('Moves: '+moves+' · Pairs: '+matched.size/2+' / '+data.pairs);});}
+      }
+    };
+    grid.appendChild(b);btns.push(b);
+  });
+  area.appendChild(grid);draw();
+  help(area,'Tap two cards to flip them. Match all the pairs to win.');
+}
+
+// ---------- 5. Sliding ----------
+function startSliding(area,cat,inst){
+  const data=genSliding(cat,inst);
+  let board=data.board.slice(),moves=0,over=false;
+  status('Put the numbers in order, blank last.');
+  const grid=document.createElement('div');grid.className='cellgrid';
+  const px=data.size===3?72:(data.size===4?58:48);
+  grid.style.gridTemplateColumns='repeat('+data.size+','+px+'px)';
+  const btns=[];
+  function draw(){btns.forEach((b,i)=>{b.textContent=board[i]?board[i]:'';b.className='tile-btn'+(board[i]?'':' blank');});}
+  board.forEach((v,i)=>{
+    const b=document.createElement('button');
+    b.onclick=()=>{
+      if(over)return;
+      const nb=slideApply(board,data.size,i);
+      if(nb){board=nb;moves++;draw();status('Moves: '+moves);
+        if(slideSolved(board)){over=true;status('Solved in '+moves+' moves!');complete();}}
+    };
+    grid.appendChild(b);btns.push(b);
+  });
+  area.appendChild(grid);draw();
+  help(area,data.size+'×'+data.size+' puzzle. Tap a tile next to the empty space to slide it.');
+}
+
+// ---------- 6. Snake ----------
+function startSnake(area,cat,inst){
+  const data=genSnake(cat,inst);
+  const cv=document.createElement('canvas');cv.width=340;cv.height=340;cv.className='game';area.appendChild(cv);
+  const ctx=cv.getContext('2d'),cell=20;
+  const obsSet=new Set(data.obstacles.map(o=>o[0]+','+o[1]));
+  const st={snake:[[8,8],[8,7],[8,6]],dir:[0,1],food:data.foodSeq[0],foodIdx:0,eaten:0,alive:true,won:false,obstacles:obsSet,size:data.size,target:data.target,foodSeq:data.foodSeq};
+  let pending=[0,1],over=false;
+  status('Eat '+st.target+' food to complete. Score: 0');
+  function draw(){
+    ctx.fillStyle='#11162e';ctx.fillRect(0,0,340,340);
+    ctx.fillStyle='#46538f';data.obstacles.forEach(o=>ctx.fillRect(o[1]*cell+1,o[0]*cell+1,cell-2,cell-2));
+    ctx.fillStyle='#ff5252';ctx.beginPath();ctx.arc(st.food[1]*cell+10,st.food[0]*cell+10,7,0,7);ctx.fill();
+    st.snake.forEach((s,i)=>{ctx.fillStyle=i===0?'#ffd740':'#7ee787';ctx.fillRect(s[1]*cell+1,s[0]*cell+1,cell-2,cell-2);});
+  }
+  draw();
+  every(data.speedMs,()=>{
+    if(over)return;
+    if(!(pending[0]===-st.dir[0]&&pending[1]===-st.dir[1]))st.dir=pending;
+    snakeStep(st,st.dir);
+    draw();
+    if(!st.alive){over=true;status('Crashed at '+st.eaten+' / '+st.target+' food. Restart to retry.');return;}
+    status('Eat '+st.target+' food to complete. Score: '+st.eaten);
+    if(st.won){over=true;status('Target reached — '+st.target+' food eaten!');complete();}
+  });
+  addKey(e=>{const k=e.key;if(k==='ArrowUp'||k==='w')pending=[-1,0];else if(k==='ArrowDown'||k==='s')pending=[1,0];else if(k==='ArrowLeft'||k==='a')pending=[0,-1];else if(k==='ArrowRight'||k==='d')pending=[0,1];});
+  dpad(area,d=>{pending=d;});
+  help(area,'Steer with arrow keys, WASD or the buttons. Avoid walls, grey blocks and yourself. Eat the red food.');
+}
+
+// ---------- 7. Word Scramble ----------
+function startWord(area,cat,inst){
+  const data=genWord(cat,inst);
+  let picked=[],used=new Set(),hints=0,over=false;
+  status('Unscramble the word ('+data.word.length+' letters).');
+  const ans=document.createElement('div');ans.id='answer-box';area.appendChild(ans);
+  const row=document.createElement('div');row.className='letters';area.appendChild(row);
+  const btns=[];
+  function drawAns(){ans.textContent=picked.map(i=>data.scrambled[i]).join('')||'—';}
+  data.scrambled.split('').forEach((ch,i)=>{
+    const b=mkBtn(ch,()=>{
+      if(over||used.has(i))return;
+      used.add(i);picked.push(i);b.classList.add('used');drawAns();check();
+    });
+    row.appendChild(b);btns.push(b);
+  });
+  const bar=document.createElement('div');bar.className='pad-row';
+  bar.appendChild(mkBtn('Clear',()=>{picked=[];used=new Set();btns.forEach(b=>b.classList.remove('used'));drawAns();}));
+  bar.appendChild(mkBtn('Hint (max 3)',()=>{
+    if(hints>=3||over){status('No hints left.');return;}
+    hints++;
+    const pos=Math.floor(Math.random()*data.word.length);
+    status('Hint '+hints+'/3: letter '+(pos+1)+' is "'+data.word[pos]+'".');
+  }));
+  area.appendChild(bar);
+  function check(){
+    if(picked.length!==data.word.length)return;
+    const guess=picked.map(i=>data.scrambled[i]).join('');
+    if(guess===data.word){over=true;status('Correct — "'+data.word+'"!');complete();}
+    else status('Not quite — that spells "'+guess+'". Tap Clear and retry.');
+  }
+  drawAns();
+  help(area,'Tap the letters in the right order to rebuild the hidden word.');
+}
+
+// ---------- 8. Target Rush ----------
+function startTarget(area,cat,inst){
+  const data=genTargets(cat,inst);
+  const cv=document.createElement('canvas');cv.width=400;cv.height=300;cv.className='game';area.appendChild(cv);
+  const ctx=cv.getContext('2d');
+  const hit=new Set();let hits=0,misses=0,penalty=0,over=false,t0=Date.now();
+  status('Hit '+data.need+' targets before 30s runs out! Miss = +1s penalty.');
+  function elapsed(){return Date.now()-t0+penalty;}
+  function draw(){
+    const el=elapsed();
+    ctx.fillStyle='#11162e';ctx.fillRect(0,0,400,300);
+    data.targets.forEach((t,i)=>{
+      if(hit.has(i)||el<t.at||el>t.at+900)return;
+      ctx.fillStyle='#ff5252';ctx.beginPath();ctx.arc(t.x,t.y,t.r,0,7);ctx.fill();
+      ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(t.x,t.y,t.r*0.55,0,7);ctx.fill();
+      ctx.fillStyle='#ff5252';ctx.beginPath();ctx.arc(t.x,t.y,t.r*0.25,0,7);ctx.fill();
+    });
+    const left=Math.max(0,Math.ceil((data.duration-el)/1000));
+    status('Hits: '+hits+' / '+data.need+' · Misses: '+misses+' · Time left: '+left+'s');
+    if(el>=data.duration&&!over){over=true;status('Time up! '+hits+' / '+data.need+' targets. Restart to retry.');}
+  }
+  const iv=every(50,()=>{if(!over)draw();});
+  cv.addEventListener('pointerdown',e=>{
+    if(over)return;
+    const rect=cv.getBoundingClientRect();
+    const x=(e.clientX-rect.left)*(400/rect.width),y=(e.clientY-rect.top)*(300/rect.height);
+    const el=elapsed();
+    let found=-1;
+    for(let i=data.targets.length-1;i>=0;i--){const t=data.targets[i];if(hit.has(i)||el<t.at||el>t.at+900)continue;const dx=x-t.x,dy=y-t.y;if(dx*dx+dy*dy<=t.r*t.r){found=i;break;}}
+    if(found>=0){hit.add(found);hits++;if(hits>=data.need){over=true;draw();status('Target smashed — '+hits+' hits!');complete();}}
+    else {misses++;penalty+=1000;}
+    draw();
+  });
+  onCleanup(()=>clearInterval(iv));
+  draw();
+  help(area,'Targets pop up for less than a second. Click them fast. Missing adds a 1-second time penalty. Reach '+data.need+' hits to complete.');
+}
+
+// ---------- 9. Stack ----------
+function startStack(area,cat,inst){
+  const data=genStack(cat,inst);
+  const cv=document.createElement('canvas');cv.width=300;cv.height=360;cv.className='game';area.appendChild(cv);
+  const ctx=cv.getContext('2d');
+  const placed=[{x:(300-data.startWidth)/2,w:data.startWidth}];
+  const st={curX:0,dir:1,width:data.startWidth,baseX:placed[0].x,height:0,target:data.target,speed:data.speed,gameOver:false,won:false};
+  let over=false;
+  status('Stack '+st.target+' blocks to complete. Click or press Space to drop.');
+  const stepPer=data.speed/60;
+  function draw(){
+    ctx.fillStyle='#11162e';ctx.fillRect(0,0,300,360);
+    const bh=22,baseY=338;
+    placed.forEach((p,i)=>{ctx.fillStyle=i===0?'#46538f':'#8b5cf6';const y=baseY-(i+1)*bh;ctx.fillRect(p.x,y,p.w,bh-2);});
+    if(!over){ctx.fillStyle='#ffd740';const y=baseY-(placed.length+1)*bh;ctx.fillRect(st.curX,y,st.width,bh-2);}
+  }
+  every(16,()=>{
+    if(over)return;
+    st.curX+=st.dir*stepPer;
+    if(st.curX<=0){st.curX=0;st.dir=1;}
+    if(st.curX+st.width>=300){st.curX=300-st.width;st.dir=-1;}
+    draw();
+  });
+  function drop(){
+    if(over)return;
+    const prevBase=placed[placed.length-1];
+    st.baseX=prevBase.x;
+    const before={w:st.width,bx:st.baseX};
+    stackDrop(st);
+    if(st.gameOver){over=true;draw();status('Missed the stack at height '+st.height+' / '+st.target+'. Restart to retry.');return;}
+    placed.push({x:st.baseX,w:st.width});
+    draw();
+    status('Height: '+st.height+' / '+st.target);
+    if(st.won){over=true;status('Tower complete at height '+st.target+'!');complete();}
+  }
+  cv.addEventListener('pointerdown',drop);
+  addKey(e=>{if(e.key===' ')drop();});
+  draw();
+  help(area,'The block slides back and forth. Drop it so it lands on the stack — the overhang falls off. A total miss ends the run.');
+}
+
+// ---------- 10. Simon ----------
+function startSimon(area,cat,inst){
+  const data=genSimon(cat,inst);
+  const colors=['#22c55e','#ef4444','#eab308','#3b82f6'];
+  const names=['Green','Red','Yellow','Blue'];
+  let entered=[],accepting=false,over=false;
+  status('Watch the sequence of '+data.length+', then repeat it.');
+  const wrap=document.createElement('div');wrap.className='simon-wrap';area.appendChild(wrap);
+  const pads=[];
+  for(let i=0;i<4;i++){
+    const b=document.createElement('button');b.className='simon-pad';b.style.background=colors[i];
+    b.onclick=()=>press(i);
+    wrap.appendChild(b);pads.push(b);
+  }
+  const bar=document.createElement('div');bar.className='pad-row';
+  const playBtn=mkBtn('▶ Play Sequence',()=>playSeq());
+  bar.appendChild(playBtn);area.appendChild(bar);
+  function flash(i,ms){pads[i].classList.add('lit');later(ms,()=>pads[i].classList.remove('lit'));}
+  function playSeq(){
+    if(over)return;
+    accepting=false;entered=[];playBtn.disabled=true;
+    status('Watch…');
+    data.seq.forEach((v,i)=>{later(500+i*450,()=>{flash(v,300);if(i===data.seq.length-1)later(400,()=>{accepting=true;playBtn.disabled=false;status('Your turn: 0 / '+data.length);});});});
+  }
+  function press(i){
+    if(!accepting||over)return;
+    flash(i,200);
+    entered.push(i);
+    const idx=entered.length-1;
+    if(entered[idx]!==data.seq[idx]){over=true;status('Wrong pad ('+names[i]+') at step '+(idx+1)+' — strict mode, game over. Restart to retry.');return;}
+    status('Your turn: '+entered.length+' / '+data.length);
+    if(simonVerify(data.seq,entered)){over=true;status('Full sequence of '+data.length+' repeated perfectly!');complete();}
+  }
+  help(area,'Press Play, memorise the flashing pads, then tap them back in the same order. One mistake ends the game.');
+}
+
+renderHub();
+show('scr-hub');
+</script>
+</body>
+</html>
