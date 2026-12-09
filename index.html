@@ -297,11 +297,24 @@
   .mp-scope .cat-btn .n{margin-top:2px;}
   .mp-scope .cat-btn .done{padding-bottom:10px;}
 
+
+/* ===== polish: end banner, pause, touch rows, mute ===== */
+.end-banner{margin:14px auto;max-width:520px;padding:16px 18px;border-radius:14px;text-align:center;background:#1c2447;border:2px solid #46538f;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+.end-banner.win{border-color:#57d977;background:#14301f}
+.end-banner.lose{border-color:#e53e3e;background:#33161a}
+.end-banner .eb-title{font-size:1.25rem;font-weight:800;margin-bottom:6px}
+.end-banner .eb-lines{color:#c6cfeb;margin-bottom:10px;white-space:pre-line}
+.btn-pause.paused{background:#d69e2e;color:#17181c}
+.touch-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px auto;max-width:520px}
+.touch-row button{min-width:56px;min-height:48px;padding:8px 12px;font-size:1.05rem;border-radius:12px;border:2px solid #46538f;background:#232c5e;color:#eef1ff;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.touch-row button:active{background:#31408a}
+#btn-mute{margin-top:10px}
 </style>
 </head>
 <body>
 <header>
   <h1>🎮 Game Hub</h1>
+  <button class="btn" id="btn-mute" title="Toggle sound">🔊 Sound: On</button>
   <p>546 games on one page — board-game battles against the computer, local 2-player duels, arcade classics, puzzles, 9 WebGL 3D games, and the 500-game Mega Pack. Pick a game and play.</p>
 </header>
 
@@ -436,7 +449,7 @@
         <div class="movelist" id="chess-moves">—</div>
       </div>
     </div>
-    <p class="hint">Click one of your pieces, then click a highlighted square. Pawns promote to a queen automatically.</p>
+    <p class="hint">How to play: click one of your pieces, then click a highlighted square. Pawns promote to a queen automatically.</p>
   </section>
 
   <!-- ================= CHECKERS ================= -->
@@ -457,7 +470,7 @@
         <div class="movelist" id="checkers-last">—</div>
       </div>
     </div>
-    <p class="hint">Captures are forced. If a jump can continue, the same piece must keep jumping. Reach the far rank to become a king.</p>
+    <p class="hint">How to play: captures are forced. If a jump can continue, the same piece must keep jumping. Reach the far rank to become a king.</p>
   </section>
 
   <!-- ================= TIC-TAC-TOE ================= -->
@@ -476,7 +489,7 @@
       <button class="btn btn-main-menu">Main Menu</button>
     </div>
     <div class="ttt-board" id="ttt-board"></div>
-    <p class="hint">On Impossible the computer plays perfect minimax — the best you can do is draw.</p>
+    <p class="hint">How to play: on Impossible the computer plays perfect minimax — the best you can do is draw.</p>
   </section>
   <!-- ================= CONNECT FOUR ================= -->
   <section class="game" id="game-c4">
@@ -489,7 +502,7 @@
     </div>
     <div class="c4-cols" id="c4-cols"></div>
     <div class="c4-board" id="c4-board"></div>
-    <p class="hint">Click a column arrow (or a column on the board) to drop your disc. First to 4 in a row wins.</p>
+    <p class="hint">How to play: click a column arrow (or a column on the board) to drop your disc. First to 4 in a row wins.</p>
   </section>
 
   <!-- ================= SNAKE ================= -->
@@ -505,7 +518,7 @@
       <span></span><button class="up" data-sdir="0,-1">▲</button><span></span>
       <button class="left" data-sdir="-1,0">◀</button><button class="down" data-sdir="0,1">▼</button><button class="right" data-sdir="1,0">▶</button>
     </div>
-    <p class="hint">Arrow keys, WASD, or the buttons. Eat the apple to grow — walls and your own tail end the run. Speed ramps up as you eat.</p>
+    <p class="hint">How to play: arrow keys, WASD, or the buttons. Eat the apple to grow — walls and your own tail end the run. Speed ramps up as you eat.</p>
   </section>
 
   <!-- ================= FLAPPY ================= -->
@@ -517,7 +530,7 @@
       <button class="btn btn-main-menu">Main Menu</button>
     </div>
     <div class="canvas-wrap"><canvas class="game-canvas" id="flappy-canvas" width="360" height="480"></canvas></div>
-    <p class="hint">One button: click / tap / Space / ↑. Fly through the pipes.</p>
+    <p class="hint">How to play: one button: click / tap / Space / ↑. Fly through the pipes.</p>
   </section>
 
   <!-- ================= BREAKOUT ================= -->
@@ -529,7 +542,7 @@
       <button class="btn btn-main-menu">Main Menu</button>
     </div>
     <div class="canvas-wrap"><canvas class="game-canvas" id="breakout-canvas" width="400" height="420"></canvas></div>
-    <p class="hint">Move the paddle with the mouse, touch, or ← → arrow keys. Clear every brick to win.</p>
+    <p class="hint">How to play: move the paddle with the mouse, touch, or ← → arrow keys. Clear every brick to win.</p>
   </section>
 
   <!-- ================= PONG ================= -->
@@ -541,7 +554,7 @@
       <button class="btn btn-main-menu">Main Menu</button>
     </div>
     <div class="canvas-wrap"><canvas class="game-canvas" id="pong-canvas" width="400" height="300"></canvas></div>
-    <p class="hint">Your paddle is on the left — move it with the mouse, touch, or ↑ ↓ arrow keys. First to 7 wins.</p>
+    <p class="hint">How to play: your paddle is on the left — move it with the mouse, touch, or ↑ ↓ arrow keys. First to 7 wins.</p>
   </section>
 
   <!-- ================= SPACE SHOOTER ================= -->
@@ -558,7 +571,7 @@
       <button class="btn" id="space-fire">🔥 FIRE</button>
       <button class="btn" id="space-right">▶</button>
     </div>
-    <p class="hint">Move with ← → (or hold the buttons), shoot with Space or FIRE. Don't let the invaders land!</p>
+    <p class="hint">How to play: move with ← → (or hold the buttons), shoot with Space or FIRE. Don't let the invaders land!</p>
   </section>
 
   <!-- ================= DOODLE JUMP ================= -->
@@ -574,7 +587,7 @@
       <button class="btn" id="doodle-left">◀ Hold</button>
       <button class="btn" id="doodle-right">Hold ▶</button>
     </div>
-    <p class="hint">Steer with ← →, tilting by holding the buttons, or moving the mouse. Bounce up — falling off the bottom ends it.</p>
+    <p class="hint">How to play: steer with ← →, tilting by holding the buttons, or moving the mouse. Bounce up — falling off the bottom ends it.</p>
   </section>
 
   <!-- ================= STACK ================= -->
@@ -586,7 +599,7 @@
       <button class="btn btn-main-menu">Main Menu</button>
     </div>
     <div class="canvas-wrap"><canvas class="game-canvas" id="stack-canvas" width="360" height="480"></canvas></div>
-    <p class="hint">The block slides back and forth — drop it on the tower. Whatever hangs over the edge falls off!</p>
+    <p class="hint">How to play: the block slides back and forth — drop it on the tower. Whatever hangs over the edge falls off!</p>
   </section>
 
   <!-- ================= 2048 ================= -->
@@ -602,7 +615,7 @@
       <span></span><button class="up" data-gdir="up">▲</button><span></span>
       <button class="left" data-gdir="left">◀</button><button class="down" data-gdir="down">▼</button><button class="right" data-gdir="right">▶</button>
     </div>
-    <p class="hint">Arrow keys, swipe on the board, or the buttons. Merge equal tiles — reach 2048!</p>
+    <p class="hint">How to play: arrow keys, swipe on the board, or the buttons. Merge equal tiles — reach 2048!</p>
   </section>
 
   <!-- ================= MINESWEEPER ================= -->
@@ -615,7 +628,7 @@
       <button class="btn btn-main-menu">Main Menu</button>
     </div>
     <div class="mine-board" id="mines-board"></div>
-    <p class="hint">First click is always safe. Right-click or long-press (or use Flag mode) to plant a flag. Clear every safe cell to win.</p>
+    <p class="hint">How to play: first click is always safe. Right-click or long-press (or use Flag mode) to plant a flag. Clear every safe cell to win.</p>
   </section>
 
   <!-- ================= MEMORY MATCH ================= -->
@@ -627,7 +640,7 @@
       <button class="btn btn-main-menu">Main Menu</button>
     </div>
     <div class="mem-board" id="memory-board"></div>
-    <p class="hint">Flip two cards at a time and find all 8 matching pairs.</p>
+    <p class="hint">How to play: flip two cards at a time and find all 8 matching pairs.</p>
   </section>
 
   <!-- ================= SIMON ================= -->
@@ -644,7 +657,7 @@
       <button class="simon-pad s2" data-simon="2" aria-label="yellow"></button>
       <button class="simon-pad s3" data-simon="3" aria-label="blue"></button>
     </div>
-    <p class="hint">One wrong pad ends the game. How long a sequence can you remember?</p>
+    <p class="hint">How to play: one wrong pad ends the game. How long a sequence can you remember?</p>
   </section>
 
   <!-- ================= 15-PUZZLE ================= -->
@@ -656,7 +669,7 @@
       <button class="btn btn-main-menu">Main Menu</button>
     </div>
     <div class="p15-board" id="puzzle15-board"></div>
-    <p class="hint">Click a tile next to the empty space to slide it. Put 1–15 back in order. Every shuffle is solvable.</p>
+    <p class="hint">How to play: click a tile next to the empty space to slide it. Put 1–15 back in order. Every shuffle is solvable.</p>
   </section>
 
   <!-- ================= HANGMAN ================= -->
@@ -671,7 +684,7 @@
     <div class="hang-word" id="hangman-word">_ _ _</div>
     <div class="hang-cat" id="hangman-cat"></div>
     <div class="kb" id="hangman-kb"></div>
-    <p class="hint">6 wrong guesses and it's over. Categories: food, animals, space, sports and fun stuff.</p>
+    <p class="hint">How to play: 6 wrong guesses and it's over. Categories: food, animals, space, sports and fun stuff.</p>
   </section>
 
   <!-- ================= WHACK-A-MOLE ================= -->
@@ -683,7 +696,7 @@
       <button class="btn btn-main-menu">Main Menu</button>
     </div>
     <div class="whack-board" id="whack-board"></div>
-    <p class="hint">Whack as many moles as you can in 30 seconds.</p>
+    <p class="hint">How to play: whack as many moles as you can in 30 seconds.</p>
   </section>
 
   <!-- ================= TANK DUEL (2P) ================= -->
@@ -696,7 +709,8 @@
       <button class="btn btn-main-menu">Main Menu</button>
     </div>
     <div class="canvas-wrap"><canvas class="game-canvas" id="tanks-canvas" width="640" height="400"></canvas></div>
-    <p class="hint">🔵 Player 1: A/D turn · W/S drive · Space fires &nbsp;|&nbsp; 🔴 Player 2: ←/→ turn · ↑/↓ drive · Enter fires. 4 hits sink a tank.</p>
+    <div class="touch-row"><button data-tank="left">◀ Turn</button><button data-tank="fwd">▲ Drive</button><button data-tank="fire">🔥 Fire</button><button data-tank="back">▼ Back</button><button data-tank="right">Turn ▶</button></div>
+    <p class="hint">How to play: 🔵 Player 1: A/D turn · W/S drive · Space fires (or the touch buttons) &nbsp;|&nbsp; 🔴 Player 2: ←/→ turn · ↑/↓ drive · Enter fires. 4 hits sink a tank.</p>
   </section>
 
   <!-- ================= TRON (2P) ================= -->
@@ -710,7 +724,7 @@
       <button class="btn btn-main-menu">Main Menu</button>
     </div>
     <div class="canvas-wrap"><canvas class="game-canvas" id="tron-canvas" width="600" height="400"></canvas></div>
-    <p class="hint">🔵 Player 1 steers with W/A/S/D &nbsp;|&nbsp; 🟠 Player 2 steers with the arrow keys. Your trail is deadly — even to you.</p>
+    <p class="hint">How to play: 🔵 Player 1 steers with W/A/S/D &nbsp;|&nbsp; 🟠 Player 2 steers with the arrow keys. Your trail is deadly — even to you.</p>
   </section>
 
   <!-- ================= SNAKE DUEL (2P) ================= -->
@@ -724,7 +738,7 @@
       <button class="btn btn-main-menu">Main Menu</button>
     </div>
     <div class="canvas-wrap"><canvas class="game-canvas" id="snakeduel-canvas" width="480" height="480"></canvas></div>
-    <p class="hint">🟢 Player 1: W/A/S/D &nbsp;|&nbsp; 🔵 Player 2: arrow keys. Crashing into anything ends your round.</p>
+    <p class="hint">How to play: 🟢 Player 1: W/A/S/D &nbsp;|&nbsp; 🔵 Player 2: arrow keys. Crashing into anything ends your round.</p>
   </section>
 
   <!-- ================= AIR HOCKEY (2P) ================= -->
@@ -736,7 +750,7 @@
       <button class="btn btn-main-menu">Main Menu</button>
     </div>
     <div class="canvas-wrap"><canvas class="game-canvas" id="hockey-canvas" width="400" height="600"></canvas></div>
-    <p class="hint">🔴 Player 1 (bottom): W/A/S/D or move the mouse &nbsp;|&nbsp; 🔵 Player 2 (top): arrow keys. Defend your goal!</p>
+    <p class="hint">How to play: 🔴 Player 1 (bottom): W/A/S/D or move the mouse &nbsp;|&nbsp; 🔵 Player 2 (top): arrow keys. Defend your goal!</p>
   </section>
 
   <!-- ================= RACING DUEL (2P) ================= -->
@@ -748,7 +762,8 @@
       <button class="btn btn-main-menu">Main Menu</button>
     </div>
     <div class="canvas-wrap"><canvas class="game-canvas" id="racing-canvas" width="640" height="400"></canvas></div>
-    <p class="hint">🔵 Player 1: W go · S brake · A/D steer &nbsp;|&nbsp; 🔴 Player 2: ↑ go · ↓ brake · ←/→ steer.</p>
+    <div class="touch-row"><button data-race="left">◀</button><button data-race="gas">▲ Gas</button><button data-race="brake">▼ Brake</button><button data-race="right">▶</button></div>
+    <p class="hint">How to play: 🔵 Player 1: W go · S brake · A/D steer (or the touch buttons) &nbsp;|&nbsp; 🔴 Player 2: ↑ go · ↓ brake · ←/→ steer.</p>
   </section>
 
   <!-- ================= DOTS AND BOXES (2P) ================= -->
@@ -761,7 +776,7 @@
       <button class="btn btn-main-menu">Main Menu</button>
     </div>
     <div class="dots-wrap" id="dots-wrap"></div>
-    <p class="hint">Take turns drawing one line. Complete a box to claim it — and you get another turn! Most boxes wins.</p>
+    <p class="hint">How to play: take turns drawing one line. Complete a box to claim it — and you get another turn! Most boxes wins.</p>
   </section>
 
   <!-- ================= BATTLESHIP (2P) ================= -->
@@ -785,7 +800,7 @@
       <p id="bs-pass-text" style="margin:12px 0;">Pass the device!</p>
       <button class="btn primary" id="bs-pass-btn">I'm ready — show my board</button>
     </div>
-    <p class="hint">Place 5 ships (5, 4, 3, 3, 2 long), then take turns firing at the enemy grid. The board hides between turns — no peeking!</p>
+    <p class="hint">How to play: place 5 ships (5, 4, 3, 3, 2 long), then take turns firing at the enemy grid. The board hides between turns — no peeking!</p>
   </section>
 
   <!-- ================= REVERSI ================= -->
@@ -806,7 +821,7 @@
         <div class="movelist">Trap enemy discs between yours to flip them. Dots show legal moves. If you can't move, you pass. Most discs at the end wins.</div>
       </div>
     </div>
-    <p class="hint">Corners are gold — they can never be flipped.</p>
+    <p class="hint">How to play: corners are gold — they can never be flipped.</p>
   </section>
 
   <!-- ================= TETRIS ================= -->
@@ -833,7 +848,7 @@
       <button class="right" data-tet="right">▶</button>
     </div>
     <div class="controls" style="margin-top:10px;"><button class="btn" data-tet="drop">⤓ Hard Drop</button></div>
-    <p class="hint">←/→ move · ↓ soft drop · ↑ or X rotate · Space hard drop. Every 10 lines the speed rises.</p>
+    <p class="hint">How to play: ←/→ move · ↓ soft drop · ↑ or X rotate · Space hard drop. Every 10 lines the speed rises.</p>
   </section>
 
   <!-- ================= ASTEROIDS ================= -->
@@ -845,7 +860,8 @@
       <button class="btn btn-main-menu">Main Menu</button>
     </div>
     <div class="canvas-wrap"><canvas class="game-canvas" id="ast-canvas" width="640" height="400"></canvas></div>
-    <p class="hint">←/→ or A/D turn · ↑ or W thrust · Space fires. Big rocks split into smaller, faster ones.</p>
+    <div class="touch-row" id="ast-touch"><button data-ast="left">◀ Turn</button><button data-ast="thrust">▲ Thrust</button><button data-ast="fire">🔥 Fire</button><button data-ast="right">Turn ▶</button></div>
+    <p class="hint">How to play: ←/→ or A/D turn · ↑ or W thrust · Space fires. Big rocks split into smaller, faster ones.</p>
   </section>
 
   <!-- ================= MAZE CHASE ================= -->
@@ -857,7 +873,11 @@
       <button class="btn btn-main-menu">Main Menu</button>
     </div>
     <div class="canvas-wrap"><canvas class="game-canvas" id="pac-canvas" width="380" height="300"></canvas></div>
-    <p class="hint">Arrow keys or W/A/S/D to steer. One maze — clear all the pellets to win. Ghosts hunt you down, so keep moving!</p>
+    <div class="dpad">
+      <span></span><button class="up" data-pac="0,-1">▲</button><span></span>
+      <button class="left" data-pac="-1,0">◀</button><button class="down" data-pac="0,1">▼</button><button class="right" data-pac="1,0">▶</button>
+    </div>
+    <p class="hint">How to play: arrow keys, W/A/S/D, swipe, or the pad to steer. One maze — clear all the pellets to win. Each ghost hunts differently, so keep moving!</p>
   </section>
 
   <!-- ================= FROGGER ================= -->
@@ -875,7 +895,7 @@
       <button class="down" data-frog="0,1">▼</button>
       <button class="right" data-frog="1,0">▶</button>
     </div>
-    <p class="hint">Arrow keys or W/A/S/D (or the pad) to hop. Cars squash, water drowns — logs are your friends.</p>
+    <p class="hint">How to play: arrow keys or W/A/S/D (or the pad) to hop. Cars squash, water drowns — logs are your friends.</p>
   </section>
 
   <!-- ================= DINO RUNNER ================= -->
@@ -887,7 +907,7 @@
       <button class="btn btn-main-menu">Main Menu</button>
     </div>
     <div class="canvas-wrap"><canvas class="game-canvas" id="dino-canvas" width="640" height="200"></canvas></div>
-    <p class="hint">Space / ↑ / click to jump · ↓ to duck under birds. It only gets faster…</p>
+    <p class="hint">How to play: space / ↑ / click to jump · ↓ to duck under birds. It only gets faster…</p>
   </section>
 
   <!-- ================= CUBE RUNNER ================= -->
@@ -899,7 +919,7 @@
       <button class="btn btn-main-menu">Main Menu</button>
     </div>
     <div class="canvas-wrap"><canvas class="game-canvas" id="cube-canvas" width="640" height="240"></canvas></div>
-    <p class="hint">Space / ↑ / click to jump the spikes. One touch of a spike and it's back to 0%.</p>
+    <p class="hint">How to play: space / ↑ / click to jump the spikes. One touch of a spike and it's back to 0%.</p>
   </section>
 
   <!-- ================= SUDOKU ================= -->
@@ -913,7 +933,7 @@
     </div>
     <div class="sdk-board" id="sdk-board"></div>
     <div class="num-pad" id="sdk-pad"></div>
-    <p class="hint">Tap a cell, then a number. Right answers lock in; wrong ones flash red and count as mistakes. Every puzzle has exactly one solution.</p>
+    <p class="hint">How to play: tap a cell, then a number. Right answers lock in; wrong ones flash red and count as mistakes. Every puzzle has exactly one solution.</p>
   </section>
 
   <!-- ================= MAZE ESCAPE ================= -->
@@ -932,7 +952,7 @@
       <button class="down" data-maze="0,1">▼</button>
       <button class="right" data-maze="1,0">▶</button>
     </div>
-    <p class="hint">Arrow keys, W/A/S/D or the pad. Every seed makes a different maze — there are effectively unlimited mazes to escape.</p>
+    <p class="hint">How to play: arrow keys, W/A/S/D or the pad. Every seed makes a different maze — there are effectively unlimited mazes to escape.</p>
   </section>
 
   <!-- ================= WORD GUESS ================= -->
@@ -945,7 +965,7 @@
     </div>
     <div class="wg-board" id="wg-board"></div>
     <div class="kb" id="wg-kb"></div>
-    <p class="hint">Green = right spot · Yellow = wrong spot · Grey = not in the word. Type on your keyboard or tap the letters.</p>
+    <p class="hint">How to play: green = right spot · Yellow = wrong spot · Grey = not in the word. Type on your keyboard or tap the letters.</p>
   </section>
 
   <!-- ================= FRUIT SLICE ================= -->
@@ -957,7 +977,7 @@
       <button class="btn btn-main-menu">Main Menu</button>
     </div>
     <div class="canvas-wrap"><canvas class="game-canvas" id="fruit-canvas" width="480" height="480"></canvas></div>
-    <p class="hint">Drag your mouse or finger through fruit to slice it. Missed fruit and sliced bombs each cost a life — you have 3 lives and 60 seconds.</p>
+    <p class="hint">How to play: drag your mouse or finger through fruit to slice it. Missed fruit and sliced bombs each cost a life — you have 3 lives and 60 seconds.</p>
   </section>
 
   <!-- ================= COPTER ================= -->
@@ -969,7 +989,7 @@
       <button class="btn btn-main-menu">Main Menu</button>
     </div>
     <div class="canvas-wrap"><canvas class="game-canvas" id="copter-canvas" width="640" height="360"></canvas></div>
-    <p class="hint">Hold Space / ↑ / mouse / touch to rise, release to fall. The cave only gets narrower…</p>
+    <p class="hint">How to play: hold Space / ↑ / mouse / touch to rise, release to fall. The cave only gets narrower…</p>
   </section>
 
   <section class="game" id="game-u3d">
@@ -995,6 +1015,7 @@
   <div class="touchrow" id="u3d_touchRow"></div>
   <div class="bar">
     <button id="u3d_btnRestart">↻ Restart</button>
+    <button id="u3d_btnPause">⏸ Pause</button>
     <button id="u3d_btnMenu">Main Menu</button>
   </div>
 </div>
@@ -1029,6 +1050,7 @@
     <div id="mp_game-area"></div>
     <div class="bar">
       <button id="mp_btn-restart">Restart</button>
+      <button id="mp_btn-pause">⏸ Pause</button>
       <button id="mp_btn-next" class="primary">Next Game &rarr;</button>
       <button id="mp_btn-tocat">Games in Category</button>
       <button id="mp_btn-tomenu">Main Menu</button>
@@ -1536,8 +1558,25 @@ function pongResetBall(s, towardCpu){
 function pongTick(s){
   if (s.over) return s;
   const b = s.ball;
-  // CPU paddle: tracks the ball, speed capped so it can be beaten
-  const aiCenter = s.ay + s.ph / 2, diff = b.y - aiCenter, CAP = 3.1;
+  // CPU paddle: predictive tracking. It re-plans an intercept point every
+  // few frames and moves with a capped speed — a passive or lazy player now
+  // loses, but a fast, well-angled shot can still beat it.
+  s.frame = (s.frame || 0) + 1;
+  if (s.aiTarget === undefined || s.frame % 6 === 0){
+    let target = s.h / 2; // drift back to centre while the ball moves away
+    if (b.vx > 0){
+      const t = (s.w - 22 - b.x) / b.vx;
+      if (t > 0){
+        const span = s.h - 12;
+        let y = (b.y + b.vy * t - 6) % (2 * span);
+        if (y < 0) y += 2 * span;
+        if (y > span) y = 2 * span - y;
+        target = y + 6;
+      }
+    }
+    s.aiTarget = target;
+  }
+  const aiCenter = s.ay + s.ph / 2, diff = s.aiTarget - aiCenter, CAP = 3.45;
   s.ay += Math.max(-CAP, Math.min(CAP, diff));
   s.ay = Math.max(0, Math.min(s.h - s.ph, s.ay));
   s.py = Math.max(0, Math.min(s.h - s.ph, s.py));
@@ -1554,7 +1593,7 @@ function pongTick(s){
 
 // ---------- Space Shooter ----------
 function spaceCreate(){
-  const s = { w:400, h:480, shipX:200, bullets:[], enemies:[], dir:1, lives:3, score:0, over:false, wave:0, cool:0, input:{ left:false, right:false, fire:false } };
+  const s = { w:400, h:480, shipX:200, bullets:[], ebullets:[], enemies:[], dir:1, lives:3, score:0, over:false, wave:0, cool:0, ecool:50, invuln:0, input:{ left:false, right:false, fire:false } };
   spaceSpawnWave(s);
   return s;
 }
@@ -1585,6 +1624,35 @@ function spaceTick(s){
     }
   }
   s.bullets = s.bullets.filter(bl => bl.y > -10);
+  // Return fire (wave 2+): a random surviving invader shoots back. Shots are
+  // slow and capped in number, and the ship gets brief invulnerability
+  // after a hit, so it stays fair.
+  if (s.wave >= 2 && !s.over){
+    s.ecool--;
+    if (s.ecool <= 0){
+      s.ecool = Math.max(26, 64 - s.wave * 5);
+      const shooters = s.enemies.filter(e => e.alive);
+      if (shooters.length && s.ebullets.length < 3){
+        const e = shooters[Math.floor(Math.random() * shooters.length)];
+        s.ebullets.push({ x: e.x, y: e.y + 12 });
+      }
+    }
+  }
+  for (const eb of s.ebullets) eb.y += 3.6;
+  s.ebullets = s.ebullets.filter(eb => eb.y < s.h + 8);
+  if (s.invuln > 0) s.invuln--;
+  if (s.invuln <= 0){
+    for (const eb of s.ebullets){
+      if (Math.abs(eb.x - s.shipX) < 15 && eb.y > s.h - 56 && eb.y < s.h - 14){
+        eb.y = s.h + 99;
+        s.lives--;
+        s.invuln = 55;
+        if (s.lives <= 0){ s.over = true; }
+        break;
+      }
+    }
+    s.ebullets = s.ebullets.filter(eb => eb.y < s.h + 8);
+  }
   for (const e of s.enemies){
     if (e.alive && e.y > s.h - 64){
       s.lives--;
@@ -2624,7 +2692,7 @@ function pacCreate(){
   const s = {
     w: 19, h: 15, pellets, total: pellets.size, score: 0, lives: 3, over: false, won: false, frame: 0,
     player: { x: start.x, y: start.y, dx: 0, dy: 0 }, want: { x: 0, y: 0 }, start,
-    ghosts: PAC_GHOST_STARTS.map((g, i) => ({ x: g.x, y: g.y, dx: i % 2 ? -1 : 1, dy: 0, scatter: i * 90 }))
+    ghosts: PAC_GHOST_STARTS.map((g, i) => ({ x: g.x, y: g.y, dx: i % 2 ? -1 : 1, dy: 0, scatter: i * 90, mode: ['chase', 'ambush', 'patrol', 'shy'][i], wp: i % 4 }))
   };
   return s;
 }
@@ -2653,10 +2721,24 @@ function pacTick(s){
       if (!opts.length) continue;
       let pick;
       g.scatter--;
-      if (g.scatter > 0 || Math.random() < 0.25) pick = opts[Math.floor(Math.random() * opts.length)];
+      if (g.scatter > 0 || Math.random() < 0.18) pick = opts[Math.floor(Math.random() * opts.length)];
       else {
-        pick = opts[0]; let best = Infinity;
-        for (const [dx, dy] of opts){ const d = Math.abs(g.x + dx - s.player.x) + Math.abs(g.y + dy - s.player.y); if (d < best){ best = d; pick = [dx, dy]; } }
+        // Personality targeting: chase = hunt the player, ambush = aim 4
+        // tiles ahead of the player, patrol = cycle the maze corners,
+        // shy = chase from range but flee when close.
+        let tx = s.player.x, ty = s.player.y, flee = false;
+        if (g.mode === 'ambush'){ tx += s.player.dx * 4; ty += s.player.dy * 4; }
+        else if (g.mode === 'patrol'){
+          const wps = [[3, 3], [15, 3], [15, 11], [3, 11]];
+          if (g.wp === undefined) g.wp = 0;
+          if (g.x === wps[g.wp][0] && g.y === wps[g.wp][1]) g.wp = (g.wp + 1) % wps.length;
+          tx = wps[g.wp][0]; ty = wps[g.wp][1];
+        }
+        else if (g.mode === 'shy'){
+          if (Math.abs(g.x - s.player.x) + Math.abs(g.y - s.player.y) <= 5) flee = true;
+        }
+        pick = opts[0]; let best = flee ? -Infinity : Infinity;
+        for (const [dx, dy] of opts){ const d = Math.abs(g.x + dx - tx) + Math.abs(g.y + dy - ty); if (flee ? d > best : d < best){ best = d; pick = [dx, dy]; } }
       }
       g.dx = pick[0]; g.dy = pick[1];
       g.x += g.dx; g.y += g.dy;
@@ -2669,7 +2751,7 @@ function pacTick(s){
       if (s.lives <= 0){ s.over = true; }
       else {
         s.player.x = s.start.x; s.player.y = s.start.y; s.player.dx = s.player.dy = 0;
-        s.ghosts = PAC_GHOST_STARTS.map((gg, i) => ({ x: gg.x, y: gg.y, dx: i % 2 ? -1 : 1, dy: 0, scatter: i * 90 }));
+        s.ghosts = PAC_GHOST_STARTS.map((gg, i) => ({ x: gg.x, y: gg.y, dx: i % 2 ? -1 : 1, dy: 0, scatter: i * 90, mode: ['chase', 'ambush', 'patrol', 'shy'][i], wp: i % 4 }));
       }
       break;
     }
@@ -3022,6 +3104,238 @@ function copterTick(s, holding){
 
 /* ---------------- Screen flow: Home -> Difficulty -> Game ---------------- */
 const $ = id => document.getElementById(id);
+
+/* ================= SHARED SYSTEMS: sound · bests · pause · particles · end banner ================= */
+const GB_STORE = {
+  load(key, dflt){ try { const v = localStorage.getItem(key); return v === null ? dflt : JSON.parse(v); } catch (e) { return dflt; } },
+  save(key, val){ try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+};
+/* Persistent per-game best scores (single localStorage key). mode 'min' for times/fewest-moves. */
+const BestStore = {
+  _all: null,
+  _load(){ if (!this._all){ const v = GB_STORE.load('gb_bests_v1', {}); this._all = (v && typeof v === 'object') ? v : {}; } return this._all; },
+  get(id, dflt){ const a = this._load(); return (id in a) ? a[id] : (dflt === undefined ? null : dflt); },
+  set(id, val, mode){
+    if (typeof val !== 'number' || !isFinite(val)) return this.get(id);
+    const a = this._load(), cur = a[id];
+    if (cur === undefined || (mode === 'min' ? val < cur : val > cur)){ a[id] = val; GB_STORE.save('gb_bests_v1', a); }
+    return a[id];
+  }
+};
+/* Tiny WebAudio synth — no audio files. Never throws if WebAudio is missing. */
+const SFX = {
+  ctx: null, muted: GB_STORE.load('gb_mute', false) === true,
+  _ensure(){
+    if (this.ctx) { if (this.ctx.state === 'suspended') { try { this.ctx.resume(); } catch (e) {} } return this.ctx; }
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      this.ctx = new AC();
+    } catch (e) { this.ctx = null; }
+    return this.ctx;
+  },
+  tone(freq, dur, type, vol, delay, slideTo){
+    if (this.muted) return;
+    const ctx = this._ensure(); if (!ctx) return;
+    try {
+      const t0 = ctx.currentTime + (delay || 0);
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t0);
+      if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(30, slideTo), t0 + dur);
+      g.gain.setValueAtTime(vol || 0.06, t0);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t0); o.stop(t0 + dur + 0.02);
+    } catch (e) {}
+  },
+  noise(dur, vol){
+    if (this.muted) return;
+    const ctx = this._ensure(); if (!ctx) return;
+    try {
+      const n = Math.floor(ctx.sampleRate * dur);
+      const buf = ctx.createBuffer(1, n, ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+      const src = ctx.createBufferSource(); src.buffer = buf;
+      const g = ctx.createGain(); g.gain.value = vol || 0.12;
+      src.connect(g); g.connect(ctx.destination); src.start();
+    } catch (e) {}
+  },
+  click(){ this.tone(640, 0.05, 'square', 0.03); },
+  move(){ this.tone(320, 0.06, 'sine', 0.055); },
+  capture(){ this.tone(185, 0.12, 'sawtooth', 0.06); this.tone(392, 0.09, 'square', 0.035, 0.03); },
+  score(){ this.tone(880, 0.07, 'sine', 0.055); this.tone(1318, 0.09, 'sine', 0.04, 0.05); },
+  jump(){ this.tone(280, 0.16, 'sine', 0.06, 0, 720); },
+  boom(){ this.noise(0.32, 0.14); this.tone(90, 0.3, 'sine', 0.1, 0, 40); },
+  win(){ [523, 659, 784, 1047].forEach((f, i) => this.tone(f, 0.16, 'triangle', 0.07, i * 0.09)); },
+  lose(){ [392, 330, 262, 196].forEach((f, i) => this.tone(f, 0.18, 'triangle', 0.06, i * 0.11)); },
+  setMuted(m){
+    this.muted = !!m;
+    GB_STORE.save('gb_mute', this.muted);
+    const b = document.getElementById('btn-mute');
+    if (b) b.textContent = this.muted ? '🔇 Sound: Off' : '🔊 Sound: On';
+  }
+};
+window.SFX = SFX; window.BestStore = BestStore; window.GB_STORE = GB_STORE;
+try {
+  const mb = document.getElementById('btn-mute');
+  if (mb){ mb.textContent = SFX.muted ? '🔇 Sound: Off' : '🔊 Sound: On'; mb.addEventListener('click', () => SFX.setMuted(!SFX.muted)); }
+  window.addEventListener('pointerdown', () => SFX._ensure());
+  window.addEventListener('keydown', () => SFX._ensure());
+  document.addEventListener('click', e => { try { if (e.target && e.target.closest && e.target.closest('button')) SFX.click(); } catch (err) {} });
+} catch (e) {}
+/* Fixed-timestep stepper: converts RAF timestamps into a count of fixed
+   steps, so game speed is frame-rate independent (0.5x/1x/2x refresh rates
+   all produce the same progression per second). First call = 1 step. */
+function makeStepper(stepMs){
+  let last = null, acc = 0;
+  return {
+    steps(ts){
+      if (ts === undefined || ts === null) return 1;
+      if (last === null){ last = ts; return 1; }
+      let dt = ts - last; last = ts;
+      if (dt < 0) dt = 0; if (dt > 250) dt = 250;
+      acc += dt;
+      let n = Math.floor(acc / stepMs);
+      if (n > 5){ n = 5; acc = 0; } else acc -= n * stepMs;
+      return n;
+    },
+    reset(ts){ last = (ts === undefined || ts === null) ? null : ts; acc = 0; }
+  };
+}
+window.makeStepper = makeStepper;
+/* Shared canvas particle bursts (capped, self-cleaning). */
+function makeParticles(){
+  const list = [];
+  return {
+    list,
+    burst(x, y, color, n, speed){
+      n = n || 10; speed = speed || 130;
+      for (let i = 0; i < n && list.length < 240; i++){
+        const a = Math.random() * Math.PI * 2, v = speed * (0.35 + Math.random() * 0.85);
+        list.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, life: 0.55 + Math.random() * 0.3, t: 0, color, r: 2 + Math.random() * 2.5 });
+      }
+    },
+    update(dt){
+      for (let i = list.length - 1; i >= 0; i--){
+        const p = list[i]; p.t += dt;
+        if (p.t >= p.life){ list.splice(i, 1); continue; }
+        p.vy += 320 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      }
+    },
+    draw(ctx){
+      for (const p of list){
+        ctx.globalAlpha = Math.max(0, 1 - p.t / p.life);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x - p.r / 2, p.y - p.r / 2, p.r, p.r);
+      }
+      ctx.globalAlpha = 1;
+    }
+  };
+}
+window.makeParticles = makeParticles;
+function drawPausedOverlay(ctx, w, h){
+  ctx.fillStyle = 'rgba(5,8,18,.55)'; ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 30px system-ui'; ctx.textAlign = 'center';
+  ctx.fillText('⏸ Paused', w / 2, h / 2);
+  ctx.font = '15px system-ui'; ctx.fillText('Press P or the Pause button to resume', w / 2, h / 2 + 28);
+}
+window.drawPausedOverlay = drawPausedOverlay;
+/* Consistent game-over / victory banner with final score + Play Again. */
+const EndBanner = {
+  _els: [],
+  show(sectionId, opts){
+    try {
+      const sec = document.getElementById(sectionId); if (!sec) return;
+      this.hide(sectionId);
+      const d = document.createElement('div');
+      d.className = 'end-banner ' + (opts.win ? 'win' : 'lose');
+      d.dataset.section = sectionId;
+      const t = document.createElement('div'); t.className = 'eb-title'; t.textContent = opts.title || '';
+      d.appendChild(t);
+      if (opts.lines){ const l = document.createElement('div'); l.className = 'eb-lines'; l.textContent = opts.lines; d.appendChild(l); }
+      if (opts.again){
+        const b = document.createElement('button');
+        b.className = 'btn primary'; b.textContent = '▶ Play Again';
+        b.addEventListener('click', () => { this.hide(sectionId); opts.again(); });
+        d.appendChild(b);
+      }
+      sec.appendChild(d);
+      this._els.push(d);
+      if (opts.win) SFX.win(); else if (opts.lose) SFX.lose();
+    } catch (e) {}
+  },
+  hide(sectionId){
+    this._els = this._els.filter(el => {
+      if (el.dataset.section !== sectionId) return true;
+      try { el.remove(); } catch (e) { try { el.style.display = 'none'; } catch (e2) {} }
+      return false;
+    });
+  },
+  hideAll(){ [...this._els].forEach(el => { try { el.remove(); } catch (e) { try { el.style.display = 'none'; } catch (e2) {} } }); this._els = []; }
+};
+window.EndBanner = EndBanner;
+/* Pause system: each real-time game registers a controller while running.
+   Buttons are injected into each pausable section's .controls; P / Esc and
+   window blur (auto-pause) drive the same controller. Online real-time
+   games never register — pausing is disabled there so host/guest stay in sync. */
+const PAUSABLE_SECTIONS = ['game-snake', 'game-flappy', 'game-breakout', 'game-pong', 'game-space', 'game-doodle', 'game-stack', 'game-tanks', 'game-hockey', 'game-racing', 'game-tetris', 'game-asteroids', 'game-pacman', 'game-frogger', 'game-dino', 'game-cube', 'game-fruit', 'game-copter', 'game-mines', 'game-memory', 'game-sudoku', 'game-maze', 'game-whack', 'game-tron', 'game-snakeduel'];
+const PauseSys = {
+  ctrl: null,
+  register(section, ctrl){ this.ctrl = Object.assign({ section }, ctrl); this._sync(section); },
+  unregister(section){ if (this.ctrl && this.ctrl.section === section) this.clear(); },
+  clear(){ const s = this.ctrl && this.ctrl.section; this.ctrl = null; if (s) this._sync(s); },
+  isPaused(){ return !!(this.ctrl && this.ctrl.isPaused()); },
+  toggle(section){
+    if (!this.ctrl) return;
+    if (section && this.ctrl.section !== section) return;
+    this.ctrl.setPaused(!this.ctrl.isPaused());
+    this._sync(this.ctrl.section);
+  },
+  _sync(section){
+    try {
+      document.querySelectorAll('#' + section + ' .btn-pause').forEach(b => {
+        const on = !!(this.ctrl && this.ctrl.section === section && this.ctrl.isPaused());
+        b.textContent = on ? '▶ Resume' : '⏸ Pause';
+        b.classList.toggle('paused', on);
+      });
+    } catch (e) {}
+  },
+  inject(){
+    try {
+      document.querySelectorAll('section.game').forEach(sec => {
+        if (!PAUSABLE_SECTIONS.includes(sec.id)) return;
+        const controls = sec.querySelector('.controls');
+        if (!controls || controls.querySelector('.btn-pause')) return;
+        const b = document.createElement('button');
+        b.className = 'btn btn-pause'; b.textContent = '⏸ Pause';
+        b.addEventListener('click', () => PauseSys.toggle(sec.id));
+        controls.appendChild(b);
+      });
+    } catch (e) {}
+  }
+};
+window.PauseSys = PauseSys;
+try {
+  PauseSys.inject();
+  window.addEventListener('keydown', e => {
+    if (!PauseSys.ctrl) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'p' || e.key === 'P' || e.key === 'Escape'){ e.preventDefault(); PauseSys.toggle(); }
+  });
+  window.addEventListener('blur', () => { if (PauseSys.ctrl && !PauseSys.ctrl.isPaused()) PauseSys.toggle(); });
+} catch (e) {}
+/* Hold-to-press touch button helper: wires pointer events to a flag setter. */
+function holdBtn(el, onDown, onUp){
+  const removers = [];
+  if (!el) return removers;
+  removers.push(on(el, 'pointerdown', e => { e.preventDefault(); onDown(); }));
+  removers.push(on(el, 'pointerup', () => onUp()));
+  removers.push(on(el, 'pointerleave', () => onUp()));
+  removers.push(on(el, 'pointercancel', () => onUp()));
+  return removers;
+}
+window.holdBtn = holdBtn;
 const GAME_NAMES = { chess: 'Chess', checkers: 'Checkers', ttt: 'Tic-Tac-Toe', c4: 'Connect Four', reversi: 'Reversi', sudoku: 'Sudoku' };
 let currentGame = null;      // 'chess' | 'checkers' | 'ttt'
 let currentDiff = 'medium';  // 'easy' | 'medium' | 'impossible'
@@ -3197,6 +3511,7 @@ const ChessUI = {
     this.st = chessMakeMove(this.st, m);
     this.history.push(chessMoveLabel(m) + (chessInCheck(this.st.b, this.st.turn) ? '+' : ''));
     this.selected = -1; this.targets = new Map(); this.lastMove = m;
+    if (captured) SFX.capture(); else SFX.move();
     this.render();
     if (this.online && !remote) this.online.session.send({ t: 'move', from: m.from, to: m.to });
     if (this.finishIfOver()) return;
@@ -3223,6 +3538,7 @@ const ChessUI = {
       this.setStatus(this.online ? (this.st.turn === this.online.my ? 'Checkmate — your opponent wins.' : 'Checkmate — you win! 🎉') : (this.st.turn === 'w' ? 'Checkmate — the computer wins.' : 'Checkmate — you win! 🎉'));
       if (this.history.length) this.history[this.history.length - 1] += '#';
     } else this.setStatus('Stalemate — the game is a draw.');
+    { const msg = $('chess-status').textContent; const yw = msg.includes('you win'); EndBanner.show('game-chess', { title: msg, win: yw, lose: msg.includes('wins') && !yw, again: () => $('chess-new').click() }); }
     this.render();
     return true;
   },
@@ -3367,6 +3683,7 @@ const CheckersUI = {
     if (!winner) return false;
     this.over = true;
     this.setStatus(this.online ? (winner === this.online.my ? 'You win! Your opponent has no moves left. 🎉' : 'Your opponent wins — you have no moves left.') : (winner === 'r' ? 'You win! The computer has no moves left. 🎉' : 'The computer wins — you have no moves left.'));
+    { const msg = $('checkers-status').textContent; const yw = msg.includes('You win'); EndBanner.show('game-checkers', { title: msg, win: yw, lose: !yw, again: () => $('checkers-new').click() }); }
     this.render();
     return true;
   },
@@ -3421,6 +3738,7 @@ const TttUI = {
     if (this.online && !remote && this.turn !== this.online.my) return;
     if (currentDiff === '2p'){
       this.b[i] = this.turn;
+      SFX.move();
       if (this.online && !remote) this.online.session.send({ t: 'move', i });
       if (this.finishIfOver()) { this.render(); return; }
       this.turn = this.turn === 'X' ? 'O' : 'X';
@@ -3429,10 +3747,11 @@ const TttUI = {
       return;
     }
     this.b[i] = 'X';
+    SFX.move();
     if (this.finishIfOver()) { this.render(); return; }
     const diff = currentDiff;
     const cm = tttChooseMove(this.b, diff);
-    if (cm >= 0) this.b[cm] = 'O';
+    if (cm >= 0){ this.b[cm] = 'O'; SFX.move(); }
     if (this.finishIfOver()) { this.render(); return; }
     this.render(); this.setStatus('Your move.');
   },
@@ -3443,6 +3762,8 @@ const TttUI = {
     if (w === 'X'){ this.score.you++; this.setStatus(currentDiff === '2p' ? '✕ Player 1 wins this round! 🎉' : 'You win this round! 🎉'); }
     else if (w === 'O'){ this.score.cpu++; this.setStatus(currentDiff === '2p' ? '○ Player 2 wins this round! 🎉' : 'Computer wins this round.'); }
     else { this.score.draw++; this.setStatus("It's a draw."); }
+    { const humanWon = currentDiff === '2p' ? (w === 'X' || w === 'O') : w === 'X'; const humanLost = currentDiff !== '2p' && w === 'O';
+      EndBanner.show('game-ttt', { title: $('ttt-status').textContent, lines: `Rounds — You ${this.score.you} · Draws ${this.score.draw} · Computer ${this.score.cpu}`, win: humanWon, lose: humanLost, again: () => $('ttt-new').click() }); }
     return true;
   },
   applyState(s){
@@ -3466,6 +3787,8 @@ TttUI.render();
 let activeCleanup = null;
 function stopActiveGames(){
   if (window.OnlineSession){ const s = window.OnlineSession; window.OnlineSession = null; try { s.close(); } catch (e) {} }
+  if (window.PauseSys) PauseSys.clear();
+  if (window.EndBanner) EndBanner.hideAll();
   if (activeCleanup){ const f = activeCleanup; activeCleanup = null; try { f(); } catch (e) {} }
 }
 function on(el, ev, fn, opts){ el.addEventListener(ev, fn, opts); return () => el.removeEventListener(ev, fn, opts); }
@@ -3479,6 +3802,7 @@ const SnakeUI = {
   start(){
     stopActiveGames();
     this.st = snakeCreate();
+    this.best = BestStore.get('snake', 0);
     const cv = $('snake-canvas'), ctx = cv.getContext('2d');
     const removers = [];
     const draw = () => {
@@ -3490,13 +3814,21 @@ const SnakeUI = {
       s.snake.forEach((p, i) => { ctx.fillStyle = i === 0 ? '#68d391' : '#38a169'; ctx.fillRect(p.x * cell + 1, p.y * cell + 1, cell - 2, cell - 2); });
       $('snake-status').textContent = !s.alive ? `💀 Game over! Score: ${s.score} · Best: ${this.best}` : s.won ? `🏆 You filled the board! Score: ${s.score}` : `Score: ${s.score} · Best: ${this.best}`;
     };
+    let paused = false, ended = false, prevScore = 0;
+    PauseSys.register('game-snake', { isPaused: () => paused, setPaused: v => { paused = v; } });
     const step = () => {
+      if (paused){ this.timer = setTimeout(step, 90); return; }
       snakeTick(this.st);
-      if (this.st.score > this.best) this.best = this.st.score;
+      if (this.st.score > prevScore){ prevScore = this.st.score; SFX.score(); }
+      if (this.st.score > this.best){ this.best = this.st.score; BestStore.set('snake', this.best); }
       draw();
       if (this.st.alive && !this.st.won){
         const delay = Math.max(62, 140 - Math.floor(this.st.score / 50) * 12);
         this.timer = setTimeout(step, delay);
+      } else if (!ended){
+        ended = true;
+        if (this.st.won) EndBanner.show('game-snake', { title: '🏆 You filled the board!', lines: `Score: ${this.st.score} · Best: ${this.best}`, win: true, again: () => SnakeUI.start() });
+        else EndBanner.show('game-snake', { title: '💀 Game over!', lines: `Score: ${this.st.score} · Best: ${this.best}`, lose: true, again: () => SnakeUI.start() });
       }
     };
     removers.push(on(window, 'keydown', e => {
@@ -3519,10 +3851,12 @@ const FlappyUI = {
   start(){
     stopActiveGames();
     this.st = flappyCreate();
+    this.best = BestStore.get('flappy', 0);
     const cv = $('flappy-canvas'), ctx = cv.getContext('2d');
     let running = true;
+    let paused = false;
     const removers = [];
-    const flap = () => { flappyFlap(this.st); };
+    const flap = () => { if (!paused && this.st.alive){ flappyFlap(this.st); SFX.jump(); } };
     removers.push(on(cv, 'pointerdown', e => { e.preventDefault(); flap(); }));
     removers.push(on(window, 'keydown', e => { if (e.code === 'Space' || e.key === 'ArrowUp'){ e.preventDefault(); flap(); } }));
     const draw = () => {
@@ -3535,12 +3869,19 @@ const FlappyUI = {
       ctx.fillStyle = '#fff'; ctx.font = 'bold 26px system-ui'; ctx.textAlign = 'center'; ctx.fillText(s.score, s.w / 2, 44);
       $('flappy-status').textContent = !s.alive ? `💀 Game over! Score: ${s.score} · Best: ${this.best}` : `Score: ${s.score} · Best: ${this.best} — click / tap / Space to flap`;
     };
-    const loop = () => {
+    const stepper = makeStepper(1000 / 60);
+    let ended = false, prevScore = 0;
+    PauseSys.register('game-flappy', { isPaused: () => paused, setPaused: v => { paused = v; } });
+    const loop = ts => {
       if (!running) return;
-      flappyTick(this.st);
-      if (this.st.score > this.best) this.best = this.st.score;
+      if (paused){ stepper.reset(ts); draw(); drawPausedOverlay(ctx, this.st.w, this.st.h); this.raf = requestAnimationFrame(loop); return; }
+      const n = stepper.steps(ts);
+      for (let i = 0; i < n && this.st.alive; i++) flappyTick(this.st);
+      if (this.st.score > prevScore){ prevScore = this.st.score; SFX.score(); }
+      if (this.st.score > this.best){ this.best = this.st.score; BestStore.set('flappy', this.best); }
       draw();
       if (this.st.alive) this.raf = requestAnimationFrame(loop);
+      else if (!ended){ ended = true; EndBanner.show('game-flappy', { title: '💀 Game over!', lines: `Score: ${this.st.score} · Best: ${this.best}`, lose: true, again: () => FlappyUI.start() }); }
     };
     activeCleanup = loopCleanup([() => { running = false; cancelAnimationFrame(this.raf); }, ...removers]);
     draw(); loop();
@@ -3550,10 +3891,11 @@ $('flappy-restart').addEventListener('click', () => FlappyUI.start());
 
 /* ---------------- Breakout ---------------- */
 const BreakoutUI = {
-  st: null, raf: 0,
+  st: null, raf: 0, best: 0,
   start(){
     stopActiveGames();
     this.st = breakoutCreate();
+    this.best = BestStore.get('breakout', 0);
     const cv = $('breakout-canvas'), ctx = cv.getContext('2d');
     let running = true; const removers = []; const keys = {};
     const setPaddle = clientX => {
@@ -3573,12 +3915,36 @@ const BreakoutUI = {
       ctx.fillStyle = '#ffd740'; ctx.beginPath(); ctx.arc(s.ball.x, s.ball.y, s.ball.r, 0, 7); ctx.fill();
       $('breakout-status').textContent = s.won ? `🎉 You cleared every brick! Score: ${s.score}` : s.over ? `💀 Out of lives. Score: ${s.score}` : `Score: ${s.score} · Lives: ${s.lives}`;
     };
-    const loop = () => {
+    const parts = makeParticles();
+    const stepper = makeStepper(1000 / 60);
+    let paused = false, ended = false;
+    PauseSys.register('game-breakout', { isPaused: () => paused, setPaused: v => { paused = v; } });
+    let prevAlive = new Set(this.st.bricks.map((b, i) => b.alive ? i : -1).filter(i => i >= 0));
+    const loop = ts => {
       if (!running) return;
-      if (keys['ArrowLeft']) this.st.paddle.x = Math.max(0, this.st.paddle.x - 6);
-      if (keys['ArrowRight']) this.st.paddle.x = Math.min(this.st.w - this.st.paddle.w, this.st.paddle.x + 6);
-      breakoutTick(this.st); draw();
+      if (paused){ stepper.reset(ts); draw(); drawPausedOverlay(ctx, this.st.w, this.st.h); this.raf = requestAnimationFrame(loop); return; }
+      const n = stepper.steps(ts);
+      for (let i = 0; i < n; i++){
+        if (keys['ArrowLeft']) this.st.paddle.x = Math.max(0, this.st.paddle.x - 6);
+        if (keys['ArrowRight']) this.st.paddle.x = Math.min(this.st.w - this.st.paddle.w, this.st.paddle.x + 6);
+        breakoutTick(this.st);
+        if (this.st.over || this.st.won) break;
+      }
+      const nowAlive = new Set(this.st.bricks.map((b, i) => b.alive ? i : -1).filter(i => i >= 0));
+      let broke = false;
+      for (const i of prevAlive){ if (!nowAlive.has(i)){ const br = this.st.bricks[i]; parts.burst(br.x + br.w / 2, br.y + br.h / 2, COLORS[Math.floor(i / 8) % 5], 8, 120); broke = true; } }
+      if (broke) SFX.capture();
+      prevAlive = nowAlive;
+      parts.update(1 / 60);
+      draw(); parts.draw(ctx);
+      if (paused) drawPausedOverlay(ctx, this.st.w, this.st.h);
       if (!this.st.over && !this.st.won) this.raf = requestAnimationFrame(loop);
+      else if (!ended){
+        ended = true;
+        if (this.st.score > this.best){ this.best = this.st.score; BestStore.set('breakout', this.best); }
+        if (this.st.won) EndBanner.show('game-breakout', { title: '🎉 Every brick cleared!', lines: `Score: ${this.st.score} · Best: ${this.best}`, win: true, again: () => BreakoutUI.start() });
+        else EndBanner.show('game-breakout', { title: '💀 Out of lives!', lines: `Score: ${this.st.score} · Best: ${this.best}`, lose: true, again: () => BreakoutUI.start() });
+      }
     };
     activeCleanup = loopCleanup([() => { running = false; cancelAnimationFrame(this.raf); }, ...removers]);
     draw(); loop();
@@ -3613,12 +3979,28 @@ const PongUI = {
       ctx.fillText(s.playerScore, s.w / 2 - 30, 32); ctx.fillText(s.cpuScore, s.w / 2 + 30, 32);
       $('pong-status').textContent = s.over ? (s.winner === 'player' ? `🎉 You win ${s.playerScore}–${s.cpuScore}!` : `💻 Computer wins ${s.cpuScore}–${s.playerScore}.`) : `You ${s.playerScore} · ${s.cpuScore} Computer — first to 7`;
     };
-    const loop = () => {
+    const stepper = makeStepper(1000 / 60);
+    let paused = false, ended = false, prevP = 0, prevC = 0;
+    PauseSys.register('game-pong', { isPaused: () => paused, setPaused: v => { paused = v; } });
+    const loop = ts => {
       if (!running) return;
-      if (keys['ArrowUp']) this.st.py -= 5.4;
-      if (keys['ArrowDown']) this.st.py += 5.4;
-      pongTick(this.st); draw();
+      if (paused){ stepper.reset(ts); draw(); drawPausedOverlay(ctx, this.st.w, this.st.h); this.raf = requestAnimationFrame(loop); return; }
+      const n = stepper.steps(ts);
+      for (let i = 0; i < n; i++){
+        if (keys['ArrowUp']) this.st.py -= 5.4;
+        if (keys['ArrowDown']) this.st.py += 5.4;
+        pongTick(this.st);
+        if (this.st.over) break;
+      }
+      if (this.st.playerScore > prevP){ prevP = this.st.playerScore; SFX.score(); }
+      if (this.st.cpuScore > prevC){ prevC = this.st.cpuScore; SFX.capture(); }
+      draw();
       if (!this.st.over) this.raf = requestAnimationFrame(loop);
+      else if (!ended){
+        ended = true;
+        const youWon = this.st.winner === 'player';
+        EndBanner.show('game-pong', { title: youWon ? '🎉 You win!' : '💻 Computer wins', lines: `Final: You ${this.st.playerScore} — ${this.st.cpuScore} Computer`, win: youWon, lose: !youWon, again: () => PongUI.start() });
+      }
     };
     activeCleanup = loopCleanup([() => { running = false; cancelAnimationFrame(this.raf); }, ...removers]);
     draw(); loop();
@@ -3655,17 +4037,42 @@ const SpaceUI = {
     const draw = () => {
       const s = this.st;
       ctx.fillStyle = '#050914'; ctx.fillRect(0, 0, s.w, s.h);
+      if (s.invuln > 0 && Math.floor(s.invuln / 5) % 2) ctx.globalAlpha = 0.35;
       ctx.fillStyle = '#4299e1';
       ctx.beginPath(); ctx.moveTo(s.shipX, s.h - 44); ctx.lineTo(s.shipX - 15, s.h - 16); ctx.lineTo(s.shipX + 15, s.h - 16); ctx.closePath(); ctx.fill();
+      ctx.globalAlpha = 1;
       ctx.fillStyle = '#fbd38d';
       for (const bl of s.bullets) ctx.fillRect(bl.x - 2, bl.y - 7, 4, 12);
+      ctx.fillStyle = '#ff9f43';
+      for (const eb of s.ebullets){ ctx.beginPath(); ctx.arc(eb.x, eb.y, 4, 0, 7); ctx.fill(); }
       for (const e of s.enemies){ if (!e.alive) continue; ctx.fillStyle = '#e53e3e'; ctx.fillRect(e.x - 13, e.y - 9, 26, 18); ctx.fillStyle = '#fff'; ctx.fillRect(e.x - 7, e.y - 3, 4, 4); ctx.fillRect(e.x + 3, e.y - 3, 4, 4); }
       $('space-status').textContent = s.over ? `💀 Game over! Score: ${s.score} · Reached wave ${s.wave}` : `Score: ${s.score} · Lives: ${s.lives} · Wave ${s.wave}`;
     };
-    const loop = () => {
+    const parts = makeParticles();
+    const stepper = makeStepper(1000 / 60);
+    let paused = false, ended = false, prevBullets = 0, prevLives = this.st.lives;
+    PauseSys.register('game-space', { isPaused: () => paused, setPaused: v => { paused = v; } });
+    let prevEnemies = new Map(this.st.enemies.map((e, i) => [i, e.alive]));
+    const loop = ts => {
       if (!running) return;
-      spaceTick(this.st); draw();
+      if (paused){ stepper.reset(ts); draw(); drawPausedOverlay(ctx, this.st.w, this.st.h); this.raf = requestAnimationFrame(loop); return; }
+      const n = stepper.steps(ts);
+      for (let i = 0; i < n; i++){ spaceTick(this.st); if (this.st.over) break; }
+      if (this.st.bullets.length > prevBullets) SFX.tone(1150, 0.05, 'square', 0.016);
+      prevBullets = this.st.bullets.length;
+      let killed = false;
+      this.st.enemies.forEach((e, i) => { if (prevEnemies.get(i) && !e.alive){ parts.burst(e.x, e.y, '#e53e3e', 9, 130); killed = true; } });
+      if (killed) SFX.boom();
+      prevEnemies = new Map(this.st.enemies.map((e, i) => [i, e.alive]));
+      if (this.st.lives < prevLives){ prevLives = this.st.lives; SFX.boom(); }
+      parts.update(1 / 60);
+      draw(); parts.draw(ctx);
       if (!this.st.over) this.raf = requestAnimationFrame(loop);
+      else if (!ended){
+        ended = true;
+        const sc = this.st.score, bst = BestStore.set('space', sc);
+        EndBanner.show('game-space', { title: '💀 Game over!', lines: `Score: ${sc} · Best: ${bst} · Reached wave ${this.st.wave}`, lose: true, again: () => SpaceUI.start() });
+      }
     };
     activeCleanup = loopCleanup([() => { running = false; cancelAnimationFrame(this.raf); }, ...removers]);
     draw(); loop();
@@ -3675,10 +4082,11 @@ $('space-restart').addEventListener('click', () => SpaceUI.start());
 
 /* ---------------- Doodle Jump ---------------- */
 const DoodleUI = {
-  st: null, raf: 0,
+  st: null, raf: 0, best: 0,
   start(){
     stopActiveGames();
     this.st = doodleCreate();
+    this.best = BestStore.get('doodle', 0);
     const cv = $('doodle-canvas'), ctx = cv.getContext('2d');
     let running = true; const removers = []; let move = 0; const keys = {};
     removers.push(on(window, 'keydown', e => { keys[e.key] = true; if (e.key.startsWith('Arrow')) e.preventDefault(); }));
@@ -3702,13 +4110,21 @@ const DoodleUI = {
       for (const p of s.plats) ctx.fillRect(p.x, p.y - cam, p.w, 10);
       ctx.fillStyle = '#f6e05e'; ctx.beginPath(); ctx.arc(s.x, s.y - cam, 15, 0, 7); ctx.fill();
       ctx.fillStyle = '#1a202c'; ctx.beginPath(); ctx.arc(s.x - 5, s.y - cam - 3, 2.4, 0, 7); ctx.arc(s.x + 5, s.y - cam - 3, 2.4, 0, 7); ctx.fill();
-      $('doodle-status').textContent = !s.alive ? `💀 You fell! Height score: ${s.score}` : `Height: ${s.score}`;
+      $('doodle-status').textContent = !s.alive ? `💀 You fell! Height score: ${s.score} · Best: ${this.best}` : `Height: ${s.score} · Best: ${this.best}`;
     };
-    const loop = () => {
+    const stepper = makeStepper(1000 / 60);
+    let paused = false, ended = false;
+    PauseSys.register('game-doodle', { isPaused: () => paused, setPaused: v => { paused = v; } });
+    const loop = ts => {
       if (!running) return;
+      if (paused){ stepper.reset(ts); draw(); drawPausedOverlay(ctx, this.st.w, this.st.h); this.raf = requestAnimationFrame(loop); return; }
+      const n = stepper.steps(ts);
       const m = move !== 0 ? move : (keys['ArrowLeft'] ? -1 : keys['ArrowRight'] ? 1 : 0);
-      doodleTick(this.st, m); draw();
+      for (let i = 0; i < n && this.st.alive; i++) doodleTick(this.st, m);
+      if (this.st.score > this.best){ this.best = this.st.score; BestStore.set('doodle', this.best); }
+      draw();
       if (this.st.alive) this.raf = requestAnimationFrame(loop);
+      else if (!ended){ ended = true; EndBanner.show('game-doodle', { title: '💀 You fell!', lines: `Height: ${this.st.score} · Best: ${this.best}`, lose: true, again: () => DoodleUI.start() }); }
     };
     activeCleanup = loopCleanup([() => { running = false; cancelAnimationFrame(this.raf); }, ...removers]);
     draw(); loop();
@@ -3718,13 +4134,32 @@ $('doodle-restart').addEventListener('click', () => DoodleUI.start());
 
 /* ---------------- Stack ---------------- */
 const StackUI = {
-  st: null, raf: 0,
+  st: null, raf: 0, best: 0,
   start(){
     stopActiveGames();
     this.st = stackCreate();
+    this.best = BestStore.get('stack', 0);
     const cv = $('stack-canvas'), ctx = cv.getContext('2d');
     let running = true; const removers = [];
-    const drop = () => { if (!this.st.over){ stackDrop(this.st); draw(); } };
+    const parts = makeParticles();
+    let paused = false, ended = false;
+    PauseSys.register('game-stack', { isPaused: () => paused, setPaused: v => { paused = v; } });
+    const drop = () => {
+      if (paused || this.st.over) return;
+      const prevW = this.st.cur.w, prevScore = this.st.score;
+      stackDrop(this.st);
+      if (this.st.over){
+        if (!ended){ ended = true; SFX.boom(); const bst = BestStore.set('stack', prevScore); EndBanner.show('game-stack', { title: '💀 Missed!', lines: `Tower height: ${prevScore} · Best: ${bst}`, lose: true, again: () => StackUI.start() }); }
+      } else if (this.st.score > prevScore){
+        SFX.score();
+        const i = this.st.blocks.length - 1, b = this.st.blocks[i];
+        if (b.w >= prevW){ // perfect drop: nothing trimmed
+          const cam = Math.max(0, (this.st.blocks.length - 12) * 24);
+          parts.burst(b.x + b.w / 2, 480 - (i + 1) * 24 + cam, '#ffd740', 14, 150);
+        }
+      }
+      draw(); parts.draw(ctx);
+    };
     removers.push(on(cv, 'pointerdown', e => { e.preventDefault(); drop(); }));
     removers.push(on(window, 'keydown', e => { if (e.code === 'Space'){ e.preventDefault(); drop(); } }));
     const draw = () => {
@@ -3738,11 +4173,16 @@ const StackUI = {
         ctx.fillStyle = `hsl(${(i * 24) % 360} 70% 55%)`;
         ctx.fillRect(s.cur.x, yOf(i), s.cur.w, BH - 2);
       }
-      $('stack-status').textContent = s.over ? `💀 Missed! Tower height: ${s.score}` : `Tower height: ${s.score} — click or Space to drop`;
+      $('stack-status').textContent = s.over ? `💀 Missed! Tower height: ${s.score} · Best: ${this.best}` : `Tower height: ${s.score} · Best: ${this.best} — click or Space to drop`;
     };
-    const loop = () => {
+    const stepper = makeStepper(1000 / 60);
+    const loop = ts => {
       if (!running) return;
-      stackTick(this.st); draw();
+      if (paused){ stepper.reset(ts); draw(); parts.draw(ctx); drawPausedOverlay(ctx, 360, 480); this.raf = requestAnimationFrame(loop); return; }
+      const n = stepper.steps(ts);
+      for (let i = 0; i < n; i++){ stackTick(this.st); if (this.st.over) break; }
+      parts.update(1 / 60);
+      draw(); parts.draw(ctx);
       if (!this.st.over) this.raf = requestAnimationFrame(loop);
     };
     activeCleanup = loopCleanup([() => { running = false; cancelAnimationFrame(this.raf); }, ...removers]);
@@ -3757,6 +4197,7 @@ const G2048UI = {
   start(){
     stopActiveGames();
     this.st = g2048Create(); this.active = true; this.announcedWin = false;
+    this.best = BestStore.get('g2048', 0); this._ended = false; this._wonSnd = false;
     const removers = [];
     removers.push(on(window, 'keydown', e => {
       const map = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
@@ -3775,9 +4216,13 @@ const G2048UI = {
   },
   move(dir){
     if (!this.active || !this.st || this.st.over) return;
+    const prevScore = this.st.score;
     g2048Move(this.st, dir);
-    if (this.st.score > this.best) this.best = this.st.score;
+    if (this.st.score > prevScore) SFX.score();
+    if (this.st.score > this.best){ this.best = this.st.score; BestStore.set('g2048', this.best); }
     this.render();
+    if (this.st.won && !this._wonSnd){ this._wonSnd = true; SFX.win(); }
+    if (this.st.over && !this._ended){ this._ended = true; EndBanner.show('game-g2048', { title: '💀 No moves left!', lines: `Final score: ${this.st.score} · Best: ${this.best}`, lose: true, again: () => G2048UI.start() }); }
   },
   render(){
     const s = this.st, board = $('g2048-board');
@@ -3803,10 +4248,12 @@ const MinesUI = {
   st: null, secs: 0, timer: null, flagMode: false,
   start(){
     stopActiveGames();
-    this.st = mineCreate(9, 9, 10); this.secs = 0;
+    this.st = mineCreate(9, 9, 10); this.secs = 0; this._ended = false;
     const removers = [];
+    let paused = false;
+    PauseSys.register('game-mines', { isPaused: () => paused, setPaused: v => { paused = v; } });
     activeCleanup = loopCleanup([() => clearInterval(this.timer), ...removers]);
-    this.timer = setInterval(() => { if (this.st.started && !this.st.over && !this.st.won){ this.secs++; this.renderStatus(); } }, 1000);
+    this.timer = setInterval(() => { if (!paused && this.st.started && !this.st.over && !this.st.won){ this.secs++; this.renderStatus(); } }, 1000);
     this.render();
   },
   renderStatus(){
@@ -3845,6 +4292,11 @@ const MinesUI = {
     if (this.flagMode){ this.toggleFlag(i); return; }
     mineReveal(s, i);
     this.render();
+    if ((s.won || s.over) && !this._ended){
+      this._ended = true;
+      if (s.won){ const bst = BestStore.set('mines', this.secs, 'min'); EndBanner.show('game-mines', { title: '🎉 Field cleared!', lines: `Time: ${this.secs}s · Best: ${bst}s`, win: true, again: () => MinesUI.start() }); }
+      else EndBanner.show('game-mines', { title: '💥 Boom! That was a mine.', lines: `Time: ${this.secs}s — try again!`, lose: true, again: () => MinesUI.start() });
+    }
   },
   toggleFlag(i){
     const s = this.st;
@@ -3864,10 +4316,12 @@ const MemoryUI = {
   st: null, secs: 0, timer: null, lock: false, flipTimer: null,
   start(){
     stopActiveGames();
-    this.st = memCreate(); this.secs = 0; this.lock = false;
+    this.st = memCreate(); this.secs = 0; this.lock = false; this._ended = false;
     const removers = [];
+    let paused = false;
+    PauseSys.register('game-memory', { isPaused: () => paused, setPaused: v => { paused = v; } });
     activeCleanup = loopCleanup([() => { clearInterval(this.timer); clearTimeout(this.flipTimer); }, ...removers]);
-    this.timer = setInterval(() => { if (this.st.moves > 0 && !this.st.over){ this.secs++; this.renderStatus(); } }, 1000);
+    this.timer = setInterval(() => { if (!paused && this.st.moves > 0 && !this.st.over){ this.secs++; this.renderStatus(); } }, 1000);
     this.render();
   },
   renderStatus(){
@@ -3894,6 +4348,8 @@ const MemoryUI = {
     const r = memFlip(this.st, i);
     if (r === 'ignore') return;
     this.render();
+    if (r === 'match') SFX.score();
+    if (this.st.over && !this._ended){ this._ended = true; const bst = BestStore.set('memory', this.st.moves, 'min'); EndBanner.show('game-memory', { title: '🎉 All pairs found!', lines: `${this.st.moves} moves in ${this.secs}s · Best: ${bst} moves`, win: true, again: () => MemoryUI.start() }); }
     if (r === 'miss'){
       this.lock = true;
       this.flipTimer = setTimeout(() => { memUnflip(this.st); this.lock = false; this.render(); }, 720);
@@ -3908,6 +4364,7 @@ const SimonUI = {
   start(){
     stopActiveGames();
     this.st = simonCreate(); this.accepting = false;
+    this.best = BestStore.get('simon', 0);
     const removers = [];
     activeCleanup = loopCleanup([() => this.clearTimers(), ...removers]);
     $('simon-status').textContent = 'Press Start, watch the sequence, then repeat it.';
@@ -3928,6 +4385,7 @@ const SimonUI = {
     this.later(() => { this.accepting = true; $('simon-status').textContent = `Round ${this.st.seq.length} — your turn!`; }, 550 * this.st.seq.length + 350);
   },
   flash(pad){
+    SFX.tone([392, 330, 262, 220][pad] || 330, 0.22, 'sine', 0.07);
     const el = document.querySelector(`[data-simon="${pad}"]`);
     if (!el) return;
     el.classList.add('lit');
@@ -3939,12 +4397,13 @@ const SimonUI = {
     const r = simonPress(this.st, pad);
     if (r === 'wrong'){
       const reached = this.st.seq.length;
-      if (reached - 1 > this.best) this.best = reached - 1;
+      if (reached - 1 > this.best){ this.best = reached - 1; BestStore.set('simon', this.best); }
       $('simon-status').textContent = `❌ Wrong pad! You reached round ${reached}. Best: ${this.best} rounds. Press Start to try again.`;
       this.accepting = false;
+      EndBanner.show('game-simon', { title: '❌ Wrong pad!', lines: `You reached round ${reached} · Best: ${this.best} rounds`, lose: true, again: () => { SimonUI.start(); SimonUI.begin(); } });
     } else if (r === 'round'){
       this.accepting = false;
-      if (this.st.seq.length > this.best) this.best = this.st.seq.length;
+      if (this.st.seq.length > this.best){ this.best = this.st.seq.length; BestStore.set('simon', this.best); }
       $('simon-status').textContent = `✅ Round ${this.st.seq.length} complete! Best: ${this.best}`;
       this.later(() => this.nextRound(), 900);
     }
@@ -3959,6 +4418,7 @@ const Puzzle15UI = {
   start(){
     stopActiveGames();
     this.st = p15Create();
+    this._ended = false;
     activeCleanup = () => {};
     this.render();
   },
@@ -3972,7 +4432,9 @@ const Puzzle15UI = {
       d.addEventListener('click', () => { if (p15Move(s, i)) this.render(); });
       board.appendChild(d);
     });
-    $('puzzle15-status').textContent = p15IsSolved(s.b) ? `🎉 Solved in ${s.moves} moves!` : `Moves: ${s.moves}`;
+    const solvedNow = p15IsSolved(s.b);
+    $('puzzle15-status').textContent = solvedNow ? `🎉 Solved in ${s.moves} moves!` : `Moves: ${s.moves}`;
+    if (solvedNow && s.moves > 0 && !this._ended){ this._ended = true; const bst = BestStore.set('puzzle15', s.moves, 'min'); EndBanner.show('game-puzzle15', { title: '🎉 Solved!', lines: `${s.moves} moves · Best: ${bst} moves`, win: true, again: () => Puzzle15UI.start() }); }
   }
 };
 $('puzzle15-restart').addEventListener('click', () => Puzzle15UI.start());
@@ -3984,6 +4446,7 @@ const HangmanUI = {
   start(){
     stopActiveGames();
     this.st = hangCreate();
+    this._ended = false;
     activeCleanup = () => {};
     const kb = $('hangman-kb');
     kb.innerHTML = '';
@@ -3998,6 +4461,7 @@ const HangmanUI = {
   guess(L, btn){
     const r = hangGuess(this.st, L);
     if (r === 'repeat') return;
+    if (r === 'hit') SFX.score(); else if (r === 'miss') SFX.capture();
     btn.disabled = true;
     btn.classList.add(r === 'hit' ? 'hit' : 'miss');
     this.render();
@@ -4008,6 +4472,7 @@ const HangmanUI = {
     $('hangman-word').textContent = hangMask(s);
     $('hangman-cat').textContent = `Category: ${s.cat} · Wrong: ${s.wrong}/${s.max}`;
     $('hangman-status').textContent = s.won ? `🎉 You got it — ${s.word}!` : s.over ? `💀 Out of guesses! The word was ${s.word}.` : 'Guess the word!';
+    if ((s.won || s.over) && !this._ended){ this._ended = true; EndBanner.show('game-hangman', { title: s.won ? '🎉 You got it!' : '💀 Out of guesses!', lines: `The word was ${s.word}.`, win: s.won, lose: !s.won, again: () => HangmanUI.start() }); }
   }
 };
 $('hangman-restart').addEventListener('click', () => HangmanUI.start());
@@ -4018,12 +4483,17 @@ const WhackUI = {
   start(){
     stopActiveGames();
     this.score = 0; this.timeLeft = 30; this.mole = -1;
+    this.best = BestStore.get('whack', 0);
+    let paused = false;
+    PauseSys.register('game-whack', { isPaused: () => paused, setPaused: v => { paused = v; } });
+    this._isPaused = () => paused;
     this.clearTimers();
     const removers = [];
     activeCleanup = loopCleanup([() => this.clearTimers(), ...removers]);
     this.render();
-    this.timers.push(setInterval(() => this.spawn(), 620));
+    this.timers.push(setInterval(() => { if (!this._isPaused()) this.spawn(); }, 620));
     this.timers.push(setInterval(() => {
+      if (this._isPaused()) return;
       this.timeLeft--;
       if (this.timeLeft <= 0){ this.end(); return; }
       this.renderStatus();
@@ -4042,9 +4512,10 @@ const WhackUI = {
     this.clearTimers();
     if (activeCleanup) activeCleanup = null;
     this.mole = -1;
-    if (this.score > this.best) this.best = this.score;
+    if (this.score > this.best){ this.best = this.score; BestStore.set('whack', this.best); }
     this.render();
     $('whack-status').textContent = `⏰ Time! You whacked ${this.score} moles · Best: ${this.best}`;
+    EndBanner.show('game-whack', { title: '⏰ Time!', lines: `You whacked ${this.score} moles · Best: ${this.best}`, win: this.score > 0, lose: this.score === 0, again: () => WhackUI.start() });
   },
   renderStatus(){ $('whack-status').textContent = `⏱ ${this.timeLeft}s · Score: ${this.score} · Best: ${this.best}`; },
   render(){
@@ -4055,7 +4526,7 @@ const WhackUI = {
       d.className = 'hole';
       d.textContent = i === this.mole ? '🦔' : '';
       d.addEventListener('click', () => {
-        if (i === this.mole && this.timeLeft > 0){ this.score++; this.mole = -1; this.spawn(); this.renderStatus(); }
+        if (i === this.mole && this.timeLeft > 0){ this.score++; SFX.score(); this.mole = -1; this.spawn(); this.renderStatus(); }
       });
       board.appendChild(d);
     }
@@ -4097,6 +4568,7 @@ const C4UI = {
     if (this.online && !remote && this.turn !== this.online.my) return;
     if (currentDiff === '2p'){
       if (c4Drop(s, col, this.turn) < 0) return;
+      SFX.move();
       if (this.online && !remote) this.online.session.send({ t: 'move', col });
       if (this.finish()) { this.render(); return; }
       this.turn = this.turn === 1 ? 2 : 1;
@@ -4105,6 +4577,7 @@ const C4UI = {
       return;
     }
     if (c4Drop(s, col, 1) < 0) return;
+    SFX.move();
     if (this.finish()) { this.render(); return; }
     this.busy = true;
     this.render();
@@ -4125,6 +4598,7 @@ const C4UI = {
     if (w.winner === 1) this.setStatus(currentDiff === '2p' ? '🏆 🔴 Player 1 wins — 4 in a row!' : '🎉 You win — 4 in a row!');
     else if (w.winner === 2) this.setStatus(currentDiff === '2p' ? '🏆 🟡 Player 2 wins — 4 in a row!' : '💻 Computer wins — 4 in a row.');
     else this.setStatus("It's a draw — the board is full.");
+    { const msg = $('c4-status').textContent; EndBanner.show('game-c4', { title: msg, win: msg.includes('wins') && !msg.includes('Computer wins') || msg.includes('You win'), lose: msg.includes('Computer wins'), again: () => $('c4-new').click() }); }
     this.render();
     return true;
   },
@@ -4163,6 +4637,11 @@ const TankUI = {
     const [cv, ctx] = canvasCtx('tanks-canvas');
     const { keys, removers } = trackKeys();
     let running = true, lastMsg = '';
+    const touch = { left: false, right: false, fwd: false, back: false, fire: false };
+    document.querySelectorAll('[data-tank]').forEach(b => {
+      const k = b.dataset.tank;
+      removers.push(...holdBtn(b, () => { touch[k] = true; }, () => { touch[k] = false; }));
+    });
     const draw = () => {
       const s = this.st;
       ctx.fillStyle = '#101826'; ctx.fillRect(0, 0, s.w, s.h);
@@ -4185,14 +4664,25 @@ const TankUI = {
       else msg = `Round ${s.round} · 🔵 ${s.scores[0]} — ${s.scores[1]} 🔴${s.flash ? ' · ' + s.flash : ''}`;
       if (msg !== lastMsg){ $('tanks-status').textContent = msg; lastMsg = msg; }
     };
-    const loop = () => {
+    const stepper = makeStepper(1000 / 60);
+    let paused = false, ended = false, prevFlash = '';
+    PauseSys.register('game-tanks', { isPaused: () => paused, setPaused: v => { paused = v; } });
+    const loop = ts => {
       if (!running) return;
-      tankTick(this.st, [
-        { turn: (keys.has('KeyD') ? 1 : 0) - (keys.has('KeyA') ? 1 : 0), move: (keys.has('KeyW') ? 1 : 0) - (keys.has('KeyS') ? 1 : 0), fire: keys.has('Space') },
-        { turn: (keys.has('ArrowRight') ? 1 : 0) - (keys.has('ArrowLeft') ? 1 : 0), move: (keys.has('ArrowUp') ? 1 : 0) - (keys.has('ArrowDown') ? 1 : 0), fire: keys.has('Enter') }
-      ]);
+      if (paused){ stepper.reset(ts); draw(); drawPausedOverlay(ctx, this.st.w, this.st.h); this.raf = requestAnimationFrame(loop); return; }
+      const n = stepper.steps(ts);
+      for (let i = 0; i < n; i++){
+        tankTick(this.st, [
+          { turn: ((keys.has('KeyD') || touch.right) ? 1 : 0) - ((keys.has('KeyA') || touch.left) ? 1 : 0), move: ((keys.has('KeyW') || touch.fwd) ? 1 : 0) - ((keys.has('KeyS') || touch.back) ? 1 : 0), fire: keys.has('Space') || touch.fire },
+          { turn: (keys.has('ArrowRight') ? 1 : 0) - (keys.has('ArrowLeft') ? 1 : 0), move: (keys.has('ArrowUp') ? 1 : 0) - (keys.has('ArrowDown') ? 1 : 0), fire: keys.has('Enter') }
+        ]);
+        if (this.st.over) break;
+      }
+      if (this.st.flash && this.st.flash !== prevFlash) SFX.capture();
+      prevFlash = this.st.flash;
       draw();
       if (!this.st.over) this.raf = requestAnimationFrame(loop);
+      else if (!ended){ ended = true; EndBanner.show('game-tanks', { title: `🏆 Player ${this.st.winner + 1} wins the match!`, lines: `Rounds: ${this.st.scores[0]} — ${this.st.scores[1]}`, win: true, again: () => TankUI.start() }); }
     };
     this.raf = 0;
     activeCleanup = loopCleanup([() => { running = false; cancelAnimationFrame(this.raf); }, ...removers]);
@@ -4297,11 +4787,17 @@ const TronUI = {
         s.over ? `${s.flash} Score ${s.scores[0]}–${s.scores[1]} — press Next Round.` :
         `Round ${s.round} · 🔵 ${s.scores[0]} — ${s.scores[1]} 🟠 · First to 5`;
     };
+    let paused = false, ended = false, prevOver = false;
+    PauseSys.register('game-tron', { isPaused: () => paused, setPaused: v => { paused = v; } });
     const step = () => {
+      if (paused){ this.timer = setTimeout(step, 92); return; }
       tronTick(this.st);
       this.st.bikes.forEach((b, i) => this.uiTrails[i].add(b.x + ',' + b.y));
+      if (this.st.over && !prevOver) SFX.boom();
+      prevOver = this.st.over;
       draw();
       if (!this.st.matchOver) this.timer = setTimeout(step, 92);
+      else if (!ended){ ended = true; EndBanner.show('game-tron', { title: `🏆 Player ${this.st.winner + 1} wins the match!`, lines: `Rounds: ${this.st.scores[0]} — ${this.st.scores[1]}`, win: true, again: () => TronUI.start() }); }
     };
     activeCleanup = loopCleanup([() => clearTimeout(this.timer), ...removers]);
     draw(); step();
@@ -4404,10 +4900,18 @@ const SnakeDuelUI = {
         s.over ? `${s.flash} Food: ${s.scores[0]}–${s.scores[1]} · Rounds: ${s.wins[0]}–${s.wins[1]} — press Next Round.` :
         `Round ${s.round} · Food 🟢 ${s.scores[0]} — ${s.scores[1]} 🔵 · Rounds ${s.wins[0]}–${s.wins[1]}`;
     };
+    let paused = false, ended = false, prevOver = false, prevFood = 0;
+    PauseSys.register('game-snakeduel', { isPaused: () => paused, setPaused: v => { paused = v; } });
     const step = () => {
+      if (paused){ this.timer = setTimeout(step, 118); return; }
       duelTick(this.st);
+      const food = this.st.scores[0] + this.st.scores[1];
+      if (food > prevFood){ prevFood = food; SFX.score(); }
+      if (this.st.over && !prevOver) SFX.boom();
+      prevOver = this.st.over;
       draw();
       if (!this.st.matchOver) this.timer = setTimeout(step, 118);
+      else if (!ended){ ended = true; EndBanner.show('game-snakeduel', { title: `🏆 Player ${this.st.winner + 1} wins the match!`, lines: `Food: ${this.st.scores[0]}–${this.st.scores[1]} · Rounds: ${this.st.wins[0]}–${this.st.wins[1]}`, win: true, again: () => SnakeDuelUI.start() }); }
     };
     activeCleanup = loopCleanup([() => clearTimeout(this.timer), ...removers]);
     draw(); step();
@@ -4505,14 +5009,25 @@ const HockeyUI = {
       ctx.fillStyle = '#17181c'; ctx.beginPath(); ctx.arc(s.puck.x, s.puck.y, s.puckR, 0, 7); ctx.fill();
       $('hockey-status').textContent = s.over ? `🏆 Player ${s.winner + 1} wins ${s.scores[0]}–${s.scores[1]}!` : `🔴 Player 1: ${s.scores[0]} · 🔵 Player 2: ${s.scores[1]} — first to 7`;
     };
-    const loop = () => {
+    const stepper = makeStepper(1000 / 60);
+    let paused = false, ended = false, prevGoals = 0;
+    PauseSys.register('game-hockey', { isPaused: () => paused, setPaused: v => { paused = v; } });
+    const loop = ts => {
       if (!running) return;
-      const p1 = { dx: (keys.has('KeyD') ? 1 : 0) - (keys.has('KeyA') ? 1 : 0), dy: (keys.has('KeyS') ? 1 : 0) - (keys.has('KeyW') ? 1 : 0) };
-      if (mouse && Date.now() - mouseAt < 3500){ p1.tx = mouse.tx; p1.ty = mouse.ty; }
-      const p2 = { dx: (keys.has('ArrowRight') ? 1 : 0) - (keys.has('ArrowLeft') ? 1 : 0), dy: (keys.has('ArrowDown') ? 1 : 0) - (keys.has('ArrowUp') ? 1 : 0) };
-      hockeyTick(this.st, p1, p2);
+      if (paused){ stepper.reset(ts); draw(); drawPausedOverlay(ctx, this.st.w, this.st.h); this.raf = requestAnimationFrame(loop); return; }
+      const n = stepper.steps(ts);
+      for (let i = 0; i < n; i++){
+        const p1 = { dx: (keys.has('KeyD') ? 1 : 0) - (keys.has('KeyA') ? 1 : 0), dy: (keys.has('KeyS') ? 1 : 0) - (keys.has('KeyW') ? 1 : 0) };
+        if (mouse && Date.now() - mouseAt < 3500){ p1.tx = mouse.tx; p1.ty = mouse.ty; }
+        const p2 = { dx: (keys.has('ArrowRight') ? 1 : 0) - (keys.has('ArrowLeft') ? 1 : 0), dy: (keys.has('ArrowDown') ? 1 : 0) - (keys.has('ArrowUp') ? 1 : 0) };
+        hockeyTick(this.st, p1, p2);
+        if (this.st.over) break;
+      }
+      const goals = this.st.scores[0] + this.st.scores[1];
+      if (goals > prevGoals){ prevGoals = goals; SFX.score(); }
       draw();
       if (!this.st.over) this.raf = requestAnimationFrame(loop);
+      else if (!ended){ ended = true; EndBanner.show('game-hockey', { title: `🏆 Player ${this.st.winner + 1} wins!`, lines: `Goals: ${this.st.scores[0]} — ${this.st.scores[1]}`, win: true, again: () => HockeyUI.start() }); }
     };
     this.raf = 0;
     activeCleanup = loopCleanup([() => { running = false; cancelAnimationFrame(this.raf); }, ...removers]);
@@ -4530,6 +5045,11 @@ const RacingUI = {
     const [cv, ctx] = canvasCtx('racing-canvas');
     const { keys, removers } = trackKeys();
     let running = true;
+    const touch = { left: false, right: false, gas: false, brake: false };
+    document.querySelectorAll('[data-race]').forEach(b => {
+      const k = b.dataset.race;
+      removers.push(...holdBtn(b, () => { touch[k] = true; }, () => { touch[k] = false; }));
+    });
     const draw = () => {
       const s = this.st, t = RACE_TRACK;
       ctx.fillStyle = '#2f7a3d'; ctx.fillRect(0, 0, 640, 400);
@@ -4553,14 +5073,23 @@ const RacingUI = {
       $('racing-status').textContent = s.over ? `🏆 Player ${s.winner + 1} wins the race! Best laps — 🔵 ${fmt(s.bestLap[0])} · 🔴 ${fmt(s.bestLap[1])}` :
         `Lap — 🔵 ${Math.min(s.cars[0].laps + 1, 3)}/3 (best ${fmt(s.bestLap[0])}) · 🔴 ${Math.min(s.cars[1].laps + 1, 3)}/3 (best ${fmt(s.bestLap[1])})`;
     };
-    const loop = () => {
+    const stepper = makeStepper(1000 / 60);
+    let paused = false, ended = false;
+    PauseSys.register('game-racing', { isPaused: () => paused, setPaused: v => { paused = v; } });
+    const loop = ts => {
       if (!running) return;
-      raceTick(this.st, [
-        { gas: keys.has('KeyW'), brake: keys.has('KeyS'), turn: (keys.has('KeyD') ? 1 : 0) - (keys.has('KeyA') ? 1 : 0) },
-        { gas: keys.has('ArrowUp'), brake: keys.has('ArrowDown'), turn: (keys.has('ArrowRight') ? 1 : 0) - (keys.has('ArrowLeft') ? 1 : 0) }
-      ]);
+      if (paused){ stepper.reset(ts); draw(); drawPausedOverlay(ctx, this.st.w, this.st.h); this.raf = requestAnimationFrame(loop); return; }
+      const n = stepper.steps(ts);
+      for (let i = 0; i < n; i++){
+        raceTick(this.st, [
+          { gas: keys.has('KeyW') || touch.gas, brake: keys.has('KeyS') || touch.brake, turn: ((keys.has('KeyD') || touch.right) ? 1 : 0) - ((keys.has('KeyA') || touch.left) ? 1 : 0) },
+          { gas: keys.has('ArrowUp'), brake: keys.has('ArrowDown'), turn: (keys.has('ArrowRight') ? 1 : 0) - (keys.has('ArrowLeft') ? 1 : 0) }
+        ]);
+        if (this.st.over) break;
+      }
       draw();
       if (!this.st.over) this.raf = requestAnimationFrame(loop);
+      else if (!ended){ ended = true; EndBanner.show('game-racing', { title: `🏆 Player ${this.st.winner + 1} wins the race!`, lines: '3 laps complete', win: true, again: () => RacingUI.start() }); }
     };
     this.raf = 0;
     activeCleanup = loopCleanup([() => { running = false; cancelAnimationFrame(this.raf); }, ...removers]);
@@ -4577,6 +5106,7 @@ const DotsUI = {
     activeCleanup = () => {};
     this.online = null;
     this.st = dotsCreate(4);
+    this._ended = false;
     this.render();
   },
   render(){
@@ -4611,6 +5141,7 @@ const DotsUI = {
     $('dots-status').textContent = s.over
       ? (s.winner === 0 ? `🤝 It's a tie, ${s.scores[0]}–${s.scores[1]}!` : `🏆 Player ${s.winner} wins ${s.scores[0]}–${s.scores[1]}!`)
       : `${s.turn === 1 ? '🔵 Player 1' : '🔴 Player 2'} — draw a line. Boxes: 🔵 ${s.scores[0]} · 🔴 ${s.scores[1]}`;
+    if (s.over && !this._ended){ this._ended = true; EndBanner.show('game-dots', { title: $('dots-status').textContent, win: true, again: () => DotsUI.start() }); }
   },
   claim(kind, r, c, remote){
     if (!this.st) return;
@@ -4618,6 +5149,7 @@ const DotsUI = {
     const res = dotsClaim(this.st, kind, r, c);
     if (!res.ok){ if (remote && this.online) this.online.session.send({ t: 'sync' }); return; }
     if (this.online && !remote) this.online.session.send({ t: 'claim', kind, r, c });
+    if (res.completed) SFX.score(); else SFX.move();
     this.render();
   },
   applyState(s){
@@ -4637,9 +5169,11 @@ const BattleshipUI = {
     this.boards = [shipBoardCreate(), shipBoardCreate()];
     this.phase = 'place'; this.placer = 1; this.shooter = 1; this.horiz = true; this.placeIdx = 0; this.pending = null;
     this.lastMsg = 'Player 1: place your ships.';
+    this._ended = false;
     this.render();
   },
   render(){
+    if (this.phase === 'done-pass' && !this._ended){ this._ended = true; EndBanner.show('game-battleship', { title: `🏆 Player ${this.shooter} wins Battleship!`, lines: 'Every enemy ship is sunk.', win: true, again: () => BattleshipUI.start() }); }
     const pass = this.phase === 'pass' || this.phase === 'done-pass';
     $('bs-main').style.display = pass ? 'none' : '';
     $('bs-pass').style.display = pass ? '' : 'none';
@@ -4710,6 +5244,7 @@ const BattleshipUI = {
     const res = shipShoot(enemy, idx);
     if (res === 'repeat'){ this.lastMsg = 'You already fired there — pick another square.'; this.render(); return; }
     if (res === 'win'){ this.phase = 'done-pass'; this.lastMsg = ''; this.render(); return; }
+    if (res === 'sunk') SFX.boom(); else if (res === 'hit') SFX.capture(); else SFX.move();
     this.lastMsg = res === 'miss' ? `Player ${this.shooter}: splash — a miss.` : res === 'sunk' ? `Player ${this.shooter}: 💥 you SANK a ship!` : `Player ${this.shooter}: 🔥 direct hit!`;
     this.pending = 3 - this.shooter;
     this.phase = 'pass';
@@ -4764,6 +5299,7 @@ const ReversiUI = {
     const nb = revApply(s.b, s.turn, i);
     if (!nb){ if (remote && this.online) this.online.session.send({ t: 'sync' }); return; }
     s.b = nb;
+    SFX.move();
     if (this.online && !remote) this.online.session.send({ t: 'move', i });
     this.advance(s.turn);
   },
@@ -4776,6 +5312,7 @@ const ReversiUI = {
       const [n1, n2] = revCount(s.b);
       if (currentDiff === '2p') this.setStatus(n1 === n2 ? `🤝 Tie game, ${n1}–${n2}!` : `🏆 ${n1 > n2 ? '⚫ Black (Player 1)' : '⚪ White (Player 2)'} wins ${Math.max(n1, n2)}–${Math.min(n1, n2)}!`);
       else this.setStatus(n1 === n2 ? `🤝 Tie game, ${n1}–${n2}!` : n1 > n2 ? `🎉 You win ${n1}–${n2}!` : `💻 Computer wins ${n2}–${n1}.`);
+      { const msg = $('rev-status').textContent; EndBanner.show('game-reversi', { title: msg, win: !msg.includes('Computer wins'), lose: msg.includes('Computer wins'), again: () => openDifficulty('reversi') }); }
       this.render();
       return;
     }
@@ -4824,6 +5361,8 @@ const TetrisUI = {
     const [ncv, nctx] = canvasCtx('tetris-next');
     const { keys, removers } = trackKeys();
     let running = true, last = performance.now(), acc = 0;
+    let paused = false, ended = false;
+    PauseSys.register('game-tetris', { isPaused: () => paused, setPaused: v => { paused = v; } });
     const cell = 24;
     const drawPiece = (c2, matrix, type, ox, oy, ghost) => {
       matrix.forEach((row, r) => row.forEach((v, c) => {
@@ -4861,6 +5400,7 @@ const TetrisUI = {
     let lastMove = 0;
     const loop = now => {
       if (!running) return;
+      if (paused){ last = now; draw(); drawPausedOverlay(ctx, 240, 480); this.raf = requestAnimationFrame(loop); return; }
       const dt = now - last; last = now;
       acc += dt;
       const s = this.st;
@@ -4873,11 +5413,12 @@ const TetrisUI = {
       if (acc >= interval){ acc = 0; if (keys.has('ArrowDown')) tetSoftStep(s); else tetStep(s); }
       draw();
       if (!s.over) this.raf = requestAnimationFrame(loop);
+      else if (!ended){ ended = true; const bst = BestStore.set('tetris', s.score); EndBanner.show('game-tetris', { title: '💀 Game over!', lines: `Score: ${s.score} · Lines: ${s.lines} · Level: ${s.level} · Best: ${bst}`, lose: true, again: () => TetrisUI.start() }); }
     };
     removers.push(on(window, 'keydown', e => {
       if (e.repeat) return;
-      if (e.code === 'ArrowUp' || e.code === 'KeyX'){ e.preventDefault(); tetRotate(this.st); draw(); }
-      if (e.code === 'Space'){ e.preventDefault(); tetHardDrop(this.st); draw(); }
+      if (e.code === 'ArrowUp' || e.code === 'KeyX'){ e.preventDefault(); tetRotate(this.st); SFX.move(); draw(); }
+      if (e.code === 'Space'){ e.preventDefault(); tetHardDrop(this.st); SFX.capture(); draw(); }
       if (e.code === 'ArrowLeft'){ tetMove(this.st, -1); lastMove = performance.now(); draw(); }
       if (e.code === 'ArrowRight'){ tetMove(this.st, 1); lastMove = performance.now(); draw(); }
     }));
@@ -4906,6 +5447,11 @@ const AsteroidsUI = {
     const [cv, ctx] = canvasCtx('ast-canvas');
     const { keys, removers } = trackKeys();
     let running = true;
+    const touch = { left: false, right: false, thrust: false, fire: false };
+    document.querySelectorAll('[data-ast]').forEach(b => {
+      const k = b.dataset.ast;
+      removers.push(...holdBtn(b, () => { touch[k] = true; }, () => { touch[k] = false; }));
+    });
     const draw = () => {
       const s = this.st;
       ctx.fillStyle = '#05070d'; ctx.fillRect(0, 0, s.w, s.h);
@@ -4931,14 +5477,24 @@ const AsteroidsUI = {
       }
       $('ast-status').textContent = s.over ? `💀 Game over! Score: ${s.score} · Wave ${s.wave}` : `Score: ${s.score} · Lives: ${'🚀'.repeat(Math.max(0, s.lives))} · Wave ${s.wave}`;
     };
-    const loop = () => {
+    const stepper = makeStepper(1000 / 60);
+    let paused = false, ended = false, prevLives = this.st.lives;
+    PauseSys.register('game-asteroids', { isPaused: () => paused, setPaused: v => { paused = v; } });
+    const loop = ts => {
       if (!running) return;
-      astTick(this.st, {
-        left: keys.has('ArrowLeft') || keys.has('KeyA'), right: keys.has('ArrowRight') || keys.has('KeyD'),
-        thrust: keys.has('ArrowUp') || keys.has('KeyW'), fire: keys.has('Space')
-      });
+      if (paused){ stepper.reset(ts); draw(); drawPausedOverlay(ctx, this.st.w, this.st.h); this.raf = requestAnimationFrame(loop); return; }
+      const n = stepper.steps(ts);
+      for (let i = 0; i < n; i++){
+        astTick(this.st, {
+          left: keys.has('ArrowLeft') || keys.has('KeyA') || touch.left, right: keys.has('ArrowRight') || keys.has('KeyD') || touch.right,
+          thrust: keys.has('ArrowUp') || keys.has('KeyW') || touch.thrust, fire: keys.has('Space') || touch.fire
+        });
+        if (this.st.over) break;
+      }
+      if (this.st.lives < prevLives){ prevLives = this.st.lives; SFX.boom(); }
       draw();
       if (!this.st.over) this.raf = requestAnimationFrame(loop);
+      else if (!ended){ ended = true; const bst = BestStore.set('asteroids', this.st.score); EndBanner.show('game-asteroids', { title: '💀 Game over!', lines: `Score: ${this.st.score} · Best: ${bst} · Wave ${this.st.wave}`, lose: true, again: () => AsteroidsUI.start() }); }
     };
     this.raf = 0;
     activeCleanup = loopCleanup([() => { running = false; cancelAnimationFrame(this.raf); }, ...removers]);
@@ -4957,6 +5513,13 @@ const PacUI = {
     const removers = [];
     const dirs = { ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1], ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0] };
     removers.push(on(window, 'keydown', e => { const d = dirs[e.code]; if (d){ e.preventDefault(); this.st.want = { x: d[0], y: d[1] }; } }));
+    let swX = 0, swY = 0;
+    removers.push(on(cv, 'pointerdown', e => { swX = e.clientX; swY = e.clientY; }));
+    removers.push(on(cv, 'pointerup', e => {
+      const dx = e.clientX - swX, dy = e.clientY - swY;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
+      this.st.want = Math.abs(dx) > Math.abs(dy) ? { x: Math.sign(dx), y: 0 } : { x: 0, y: Math.sign(dy) };
+    }));
     let running = true;
     const T = 20, gcols = ['#ff5b4d', '#ff9de2', '#4de8e0', '#ffb84d'];
     const draw = () => {
@@ -4988,11 +5551,24 @@ const PacUI = {
         s.over ? `💀 Game over! Score: ${s.score}` :
         `Score: ${s.score} · Lives: ${'🟡'.repeat(Math.max(0, s.lives))} · Pellets left: ${s.pellets.size}`;
     };
-    const loop = () => {
+    const stepper = makeStepper(1000 / 60);
+    let paused = false, ended = false, prevScore = 0, prevLives = this.st.lives;
+    PauseSys.register('game-pacman', { isPaused: () => paused, setPaused: v => { paused = v; } });
+    const loop = ts => {
       if (!running) return;
-      pacTick(this.st);
+      if (paused){ stepper.reset(ts); draw(); drawPausedOverlay(ctx, this.st.w, this.st.h); this.raf = requestAnimationFrame(loop); return; }
+      const n = stepper.steps(ts);
+      for (let i = 0; i < n; i++){ pacTick(this.st); if (this.st.over || this.st.won) break; }
+      if (this.st.score > prevScore){ prevScore = this.st.score; SFX.tone(660, 0.05, 'sine', 0.03); }
+      if (this.st.lives < prevLives){ prevLives = this.st.lives; SFX.boom(); }
       draw();
       if (!this.st.over && !this.st.won) this.raf = requestAnimationFrame(loop);
+      else if (!ended){
+        ended = true;
+        const bst = BestStore.set('pacman', this.st.score);
+        if (this.st.won) EndBanner.show('game-pacman', { title: '🏆 Maze cleared!', lines: `Score: ${this.st.score} · Best: ${bst}`, win: true, again: () => PacUI.start() });
+        else EndBanner.show('game-pacman', { title: '💀 Game over!', lines: `Score: ${this.st.score} · Best: ${bst}`, lose: true, again: () => PacUI.start() });
+      }
     };
     this.raf = 0;
     activeCleanup = loopCleanup([() => { running = false; cancelAnimationFrame(this.raf); }, ...removers]);
@@ -5000,6 +5576,7 @@ const PacUI = {
   }
 };
 $('pac-restart').addEventListener('click', () => PacUI.start());
+document.querySelectorAll('[data-pac]').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); const [x, y] = b.dataset.pac.split(',').map(Number); if (PacUI.st) PacUI.st.want = { x, y }; }));
 
 /* ---------------- Frogger ---------------- */
 const FroggerUI = {
@@ -5010,7 +5587,7 @@ const FroggerUI = {
     const [cv, ctx] = canvasCtx('frog-canvas');
     const removers = [];
     const dirs = { ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1], ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0] };
-    removers.push(on(window, 'keydown', e => { const d = dirs[e.code]; if (d){ e.preventDefault(); frogMove(this.st, d[0], d[1]); } }));
+    removers.push(on(window, 'keydown', e => { const d = dirs[e.code]; if (d){ e.preventDefault(); frogMove(this.st, d[0], d[1]); SFX.jump(); } }));
     let running = true;
     const draw = () => {
       const s = this.st, rh = 40;
@@ -5041,17 +5618,24 @@ const FroggerUI = {
       ctx.beginPath(); ctx.arc(s.frog.x + 7, s.frog.y + 9, 2, 0, 7); ctx.arc(s.frog.x + 17, s.frog.y + 9, 2, 0, 7); ctx.fill();
       $('frog-status').textContent = s.over ? `💀 Game over! Score: ${s.score} · Reached level ${s.level}` : `Score: ${s.score} · Lives: ${'🐸'.repeat(Math.max(0, s.lives))} · Level ${s.level}`;
     };
-    const loop = () => {
+    const stepper = makeStepper(1000 / 60);
+    let paused = false, ended = false, prevLives = this.st.lives;
+    PauseSys.register('game-frogger', { isPaused: () => paused, setPaused: v => { paused = v; } });
+    const loop = ts => {
       if (!running) return;
-      frogTick(this.st);
+      if (paused){ stepper.reset(ts); draw(); drawPausedOverlay(ctx, this.st.w, this.st.h); this.raf = requestAnimationFrame(loop); return; }
+      const n = stepper.steps(ts);
+      for (let i = 0; i < n; i++){ frogTick(this.st); if (this.st.over) break; }
+      if (this.st.lives < prevLives){ prevLives = this.st.lives; SFX.boom(); }
       draw();
       if (!this.st.over) this.raf = requestAnimationFrame(loop);
+      else if (!ended){ ended = true; const bst = BestStore.set('frogger', this.st.score); EndBanner.show('game-frogger', { title: '💀 Game over!', lines: `Score: ${this.st.score} · Best: ${bst} · Reached level ${this.st.level}`, lose: true, again: () => FroggerUI.start() }); }
     };
     this.raf = 0;
     activeCleanup = loopCleanup([() => { running = false; cancelAnimationFrame(this.raf); }, ...removers]);
     draw(); loop();
   },
-  tap(dx, dy){ if (this.st) frogMove(this.st, dx, dy); }
+  tap(dx, dy){ if (this.st){ frogMove(this.st, dx, dy); SFX.jump(); } }
 };
 $('frog-restart').addEventListener('click', () => FroggerUI.start());
 document.querySelectorAll('[data-frog]').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); const [x, y] = b.dataset.frog.split(',').map(Number); FroggerUI.tap(x, y); }));
@@ -5062,6 +5646,7 @@ const DinoUI = {
   start(){
     stopActiveGames();
     this.st = dinoCreate();
+    this.best = BestStore.get('dino', 0);
     const [cv, ctx] = canvasCtx('dino-canvas');
     const { keys, removers } = trackKeys();
     let running = true, jumpQ = false;
@@ -5093,15 +5678,26 @@ const DinoUI = {
       ctx.fillRect(46 + dw - 12, top - (duck ? 2 : 8), 16, 12);
       ctx.fillStyle = '#0d1322'; ctx.fillRect(46 + dw + 1, top - (duck ? 0 : 6), 3, 3);
       if (!duck){ ctx.fillStyle = '#9aa7bd'; const leg = Math.floor(s.dist / 40) % 2; ctx.fillRect(50, s.ground - s.y - 2, 6, 4); ctx.fillRect(62 + (leg ? 2 : -2), s.ground - s.y - 2, 6, 4); }
-      if (s.score > this.best) this.best = s.score;
+      if (s.score > this.best){ this.best = s.score; BestStore.set('dino', this.best); }
       $('dino-status').textContent = s.over ? `💀 Game over! Score: ${s.score} · Best: ${this.best}` : `Score: ${s.score} · Best: ${this.best}`;
     };
-    const loop = () => {
+    const stepper = makeStepper(1000 / 60);
+    let paused = false, ended = false;
+    PauseSys.register('game-dino', { isPaused: () => paused, setPaused: v => { paused = v; } });
+    const loop = ts => {
       if (!running) return;
-      dinoTick(this.st, { jump: jumpQ, duck: keys.has('ArrowDown') || keys.has('KeyS') });
-      jumpQ = false;
+      if (paused){ stepper.reset(ts); draw(); drawPausedOverlay(ctx, this.st.w, this.st.h); this.raf = requestAnimationFrame(loop); return; }
+      const n = stepper.steps(ts);
+      for (let i = 0; i < n; i++){
+        const wasGround = this.st.y === 0;
+        dinoTick(this.st, { jump: jumpQ, duck: keys.has('ArrowDown') || keys.has('KeyS') });
+        if (jumpQ && wasGround && this.st.y > 0) SFX.jump();
+        jumpQ = false;
+        if (this.st.over) break;
+      }
       draw();
       if (!this.st.over) this.raf = requestAnimationFrame(loop);
+      else if (!ended){ ended = true; EndBanner.show('game-dino', { title: '💀 Game over!', lines: `Score: ${this.st.score} · Best: ${this.best}`, lose: true, again: () => DinoUI.start() }); }
     };
     this.raf = 0;
     activeCleanup = loopCleanup([() => { running = false; cancelAnimationFrame(this.raf); }, ...removers]);
@@ -5116,6 +5712,7 @@ const CubeUI = {
   start(){
     stopActiveGames();
     this.st = cubeCreate();
+    this.best = BestStore.get('cube', 0);
     const [cv, ctx] = canvasCtx('cube-canvas');
     const { keys, removers } = trackKeys();
     let running = true;
@@ -5147,14 +5744,30 @@ const CubeUI = {
       ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(170, 12, 300, 10);
       ctx.fillStyle = '#57d977'; ctx.fillRect(170, 12, 300 * pct / 100, 10);
       ctx.fillStyle = '#fff'; ctx.font = 'bold 15px system-ui'; ctx.textAlign = 'center'; ctx.fillText(pct + '%', 320, 40);
-      if (pct > this.best) this.best = pct;
+      if (pct > this.best){ this.best = pct; BestStore.set('cube', this.best); }
       $('cube-status').textContent = s.won ? `🏆 100% — level complete!` : s.over ? `💥 Crashed at ${pct}% · Best: ${this.best}%` : `${pct}% · Best: ${this.best}% — jump the spikes!`;
     };
-    const loop = () => {
+    const stepper = makeStepper(1000 / 60);
+    let paused = false, ended = false, prevY = 0;
+    PauseSys.register('game-cube', { isPaused: () => paused, setPaused: v => { paused = v; } });
+    const loop = ts => {
       if (!running) return;
-      cubeTick(this.st, keys.has('Space') || keys.has('ArrowUp') || keys.has('KeyW') || this.pressed);
+      if (paused){ stepper.reset(ts); draw(); drawPausedOverlay(ctx, this.st.w, this.st.h); this.raf = requestAnimationFrame(loop); return; }
+      const n = stepper.steps(ts);
+      for (let i = 0; i < n; i++){
+        cubeTick(this.st, keys.has('Space') || keys.has('ArrowUp') || keys.has('KeyW') || this.pressed);
+        if (prevY === 0 && this.st.y > 0) SFX.jump();
+        prevY = this.st.y;
+        if (this.st.over || this.st.won) break;
+      }
       draw();
       if (!this.st.over && !this.st.won) this.raf = requestAnimationFrame(loop);
+      else if (!ended){
+        ended = true;
+        const pct = Math.min(100, Math.floor(this.st.dist / this.st.total * 100));
+        if (this.st.won) EndBanner.show('game-cube', { title: '🏆 100% — level complete!', lines: `Best: ${this.best}%`, win: true, again: () => CubeUI.start() });
+        else EndBanner.show('game-cube', { title: `💥 Crashed at ${pct}%`, lines: `Best: ${this.best}%`, lose: true, again: () => CubeUI.start() });
+      }
     };
     this.raf = 0; this.pressed = false;
     removers.push(on(cv, 'pointerdown', () => { this.pressed = true; }), on(window, 'pointerup', () => { this.pressed = false; }));
@@ -5171,8 +5784,11 @@ const SudokuUI = {
     stopActiveGames();
     const gen = sudokuGenerate(currentDiff, undefined);
     this.st = { board: gen.puzzle.slice(), given: gen.puzzle.map(v => v !== 0), solution: gen.solution, wrong: new Set(), locked: new Set(), mistakes: 0, over: false };
-    this.sel = -1; this.secs = 0;
+    this.sel = -1; this.secs = 0; this._ended = false;
     const removers = [];
+    let paused = false;
+    PauseSys.register('game-sudoku', { isPaused: () => paused, setPaused: v => { paused = v; } });
+    this._isPaused = () => paused;
     removers.push(on(window, 'keydown', e => {
       if (this.st.over) return;
       if (/^[1-9]$/.test(e.key) && this.sel >= 0) this.enter(parseInt(e.key, 10));
@@ -5185,7 +5801,7 @@ const SudokuUI = {
         this.sel = r * 9 + c; this.render();
       }
     }));
-    this.timer = setInterval(() => { if (!this.st.over){ this.secs++; this.renderStatus(); } }, 1000);
+    this.timer = setInterval(() => { if (!this._isPaused() && !this.st.over){ this.secs++; this.renderStatus(); } }, 1000);
     activeCleanup = loopCleanup([() => clearInterval(this.timer), ...removers]);
     this.renderPad();
     this.render();
@@ -5208,9 +5824,9 @@ const SudokuUI = {
     if (s.over || i < 0 || s.given[i] || s.locked.has(i)) return;
     if (n === 0){ s.board[i] = 0; s.wrong.delete(i); this.render(); return; }
     s.board[i] = n;
-    if (n === s.solution[i]){ s.locked.add(i); s.wrong.delete(i); }
-    else { s.wrong.add(i); s.mistakes++; }
-    if (sudokuIsComplete(s.board, s.solution)){ s.over = true; }
+    if (n === s.solution[i]){ s.locked.add(i); s.wrong.delete(i); SFX.move(); }
+    else { s.wrong.add(i); s.mistakes++; SFX.capture(); }
+    if (sudokuIsComplete(s.board, s.solution)){ s.over = true; if (!this._ended){ this._ended = true; const bst = BestStore.set('sudoku-' + currentDiff, this.secs, 'min'); EndBanner.show('game-sudoku', { title: '🏆 Solved!', lines: `Time: ${this.secs}s · Mistakes: ${s.mistakes} · Best: ${bst}s`, win: true, again: () => SudokuUI.start() }); } }
     this.render();
   },
   renderStatus(){
@@ -5241,12 +5857,16 @@ const MazeUI = {
     this.maze = mazeGenerate(seed === undefined ? Math.floor(Math.random() * 900000) + 1 : seed);
     this.px = this.maze.start.x; this.py = this.maze.start.y;
     this.secs = 0; this.started = false; this.won = false;
+    this.best = BestStore.get('maze', null);
     const removers = [];
+    let paused = false;
+    PauseSys.register('game-maze', { isPaused: () => paused, setPaused: v => { paused = v; } });
+    this._isPaused = () => paused;
     removers.push(on(window, 'keydown', e => {
       const d = { ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1], ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0] }[e.code];
       if (d){ e.preventDefault(); this.move(d[0], d[1]); }
     }));
-    this.timer = setInterval(() => { if (this.started && !this.won){ this.secs++; this.draw(); } }, 1000);
+    this.timer = setInterval(() => { if (!this._isPaused() && this.started && !this.won){ this.secs++; this.draw(); } }, 1000);
     activeCleanup = loopCleanup([() => clearInterval(this.timer), ...removers]);
     this.draw();
   },
@@ -5257,7 +5877,8 @@ const MazeUI = {
     this.px = nx; this.py = ny; this.started = true;
     if (nx === this.maze.exit.x && ny === this.maze.exit.y){
       this.won = true;
-      if (this.best === null || this.secs < this.best) this.best = this.secs;
+      if (this.best === null || this.secs < this.best){ this.best = this.secs; BestStore.set('maze', this.best, 'min'); }
+      EndBanner.show('game-maze', { title: '🏆 Escaped!', lines: `Maze #${this.maze.seed} in ${this.secs}s · Best: ${this.best}s`, win: true, again: () => MazeUI.start() });
     }
     this.draw();
   },
@@ -5291,6 +5912,7 @@ const WordleUI = {
     stopActiveGames();
     activeCleanup = null;
     this.st = wordleCreate();
+    this._ended = false;
     this.keyState = {};
     const removers = [];
     removers.push(on(window, 'keydown', e => {
@@ -5305,6 +5927,7 @@ const WordleUI = {
   addLetter(ch){
     if (this.st.over || this.st.cur.length >= 5) return;
     this.st.cur += ch;
+    SFX.click();
     this.render();
   },
   submit(){
@@ -5358,6 +5981,7 @@ const WordleUI = {
     $('wg-status').textContent = s.won ? `🎉 Got it in ${s.guesses.length} ${s.guesses.length === 1 ? 'try' : 'tries'}! The word was ${s.answer.toUpperCase()}.` :
       s.over ? `💀 Out of tries — the word was ${s.answer.toUpperCase()}.` :
       `Guess ${s.guesses.length + 1} of 6 — type a 5-letter word and press Enter.`;
+    if ((s.won || s.over) && !this._ended){ this._ended = true; EndBanner.show('game-wordle', { title: s.won ? '🎉 Got it!' : '💀 Out of tries', lines: `The word was ${s.answer.toUpperCase()}.`, win: s.won, lose: !s.won, again: () => WordleUI.start() }); }
   }
 };
 $('wg-new').addEventListener('click', () => WordleUI.start());
@@ -5368,8 +5992,10 @@ const FruitUI = {
   start(){
     stopActiveGames();
     this.st = fruitCreate();
+    this.best = BestStore.get('fruit', 0);
     const [cv, ctx] = canvasCtx('fruit-canvas');
     let running = true, trail = [];
+    const parts = makeParticles();
     const removers = [];
     const toGame = e => {
       const r = cv.getBoundingClientRect();
@@ -5378,7 +6004,12 @@ const FruitUI = {
     const slice = e => {
       const p = toGame(e);
       trail.push({ ...p, t: Date.now() });
-      fruitSliceAt(this.st, p.x, p.y);
+      const prevLives = this.st.lives;
+      const n = fruitSliceAt(this.st, p.x, p.y);
+      if (n > 0){
+        if (this.st.lives < prevLives){ SFX.boom(); parts.burst(p.x, p.y, '#17181c', 12, 150); }
+        else { SFX.capture(); parts.burst(p.x, p.y, '#ffd740', 10, 140); }
+      }
     };
     removers.push(on(cv, 'pointerdown', e => { e.preventDefault(); slice(e); }));
     removers.push(on(cv, 'pointermove', e => { if (e.buttons || e.pointerType === 'touch') slice(e); }));
@@ -5404,14 +6035,21 @@ const FruitUI = {
         trail.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
         ctx.stroke(); ctx.lineWidth = 1;
       }
-      if (s.score > this.best) this.best = s.score;
+      if (s.score > this.best){ this.best = s.score; BestStore.set('fruit', this.best); }
       $('fruit-status').textContent = s.over ? `⏱ Game over! Score: ${s.score} · Best: ${this.best}` : `Score: ${s.score} · Lives: ${'❤️'.repeat(Math.max(0, s.lives))} · ⏱ ${Math.ceil(s.timeLeft)}s`;
     };
-    const loop = () => {
+    const stepper = makeStepper(1000 / 60);
+    let paused = false, ended = false;
+    PauseSys.register('game-fruit', { isPaused: () => paused, setPaused: v => { paused = v; } });
+    const loop = ts => {
       if (!running) return;
-      fruitTick(this.st);
-      draw();
+      if (paused){ stepper.reset(ts); draw(); drawPausedOverlay(ctx, this.st.w, this.st.h); this.raf = requestAnimationFrame(loop); return; }
+      const n = stepper.steps(ts);
+      for (let i = 0; i < n; i++){ fruitTick(this.st); if (this.st.over) break; }
+      parts.update(1 / 60);
+      draw(); parts.draw(ctx);
       if (!this.st.over) this.raf = requestAnimationFrame(loop);
+      else if (!ended){ ended = true; EndBanner.show('game-fruit', { title: '⏱ Game over!', lines: `Score: ${this.st.score} · Best: ${this.best}`, lose: true, again: () => FruitUI.start() }); }
     };
     this.raf = 0;
     activeCleanup = loopCleanup([() => { running = false; cancelAnimationFrame(this.raf); }, ...removers]);
@@ -5426,6 +6064,7 @@ const CopterUI = {
   start(){
     stopActiveGames();
     this.st = copterCreate();
+    this.best = BestStore.get('copter', 0);
     const [cv, ctx] = canvasCtx('copter-canvas');
     const { keys, removers } = trackKeys();
     let running = true, holding = false;
@@ -5453,14 +6092,20 @@ const CopterUI = {
       ctx.fillStyle = '#ffb84d'; ctx.fillRect(-26, -3, 11, 5);
       ctx.strokeStyle = '#e8ecf4'; ctx.beginPath(); ctx.moveTo(-13, -13); ctx.lineTo(13, -13); ctx.stroke();
       ctx.restore();
-      if (s.dist > this.best) this.best = s.dist;
+      if (s.dist > this.best){ this.best = s.dist; BestStore.set('copter', this.best); }
       $('copter-status').textContent = s.over ? `💥 Crashed! Distance: ${s.dist} · Best: ${this.best}` : `Distance: ${s.dist} · Best: ${this.best}`;
     };
-    const loop = () => {
+    const stepper = makeStepper(1000 / 60);
+    let paused = false, ended = false;
+    PauseSys.register('game-copter', { isPaused: () => paused, setPaused: v => { paused = v; } });
+    const loop = ts => {
       if (!running) return;
-      copterTick(this.st, holding || keys.has('Space') || keys.has('ArrowUp'));
+      if (paused){ stepper.reset(ts); draw(); drawPausedOverlay(ctx, this.st.w, this.st.h); this.raf = requestAnimationFrame(loop); return; }
+      const n = stepper.steps(ts);
+      for (let i = 0; i < n; i++){ copterTick(this.st, holding || keys.has('Space') || keys.has('ArrowUp')); if (this.st.over) break; }
       draw();
       if (!this.st.over) this.raf = requestAnimationFrame(loop);
+      else if (!ended){ ended = true; SFX.boom(); EndBanner.show('game-copter', { title: '💥 Crashed!', lines: `Distance: ${this.st.dist} · Best: ${this.best}`, lose: true, again: () => CopterUI.start() }); }
     };
     this.raf = 0;
     activeCleanup = loopCleanup([() => { running = false; cancelAnimationFrame(this.raf); }, ...removers]);
@@ -6028,7 +6673,7 @@ function racerStep(s, dt, input){
   s.x = clamp(s.x, -1.25, 1.25);
   s.dist += s.speed*dt; s.score = Math.floor(s.dist);
   s.spawn -= dt * (0.4 + s.speed/40);
-  if(s.spawn<=0 && s.speed>5){ s.spawn = 1.1 + s.rnd()*1.4;
+  if(s.spawn<=0 && s.speed>5){ s.spawn = (1.1 + s.rnd()*1.4) * Math.max(0.45, 1 - s.dist / 4000);
     s.traffic.push({ x:(s.rnd()*2-1)*0.95, z:240, speed:16+s.rnd()*10 }); }
   for(const t of s.traffic) t.z -= (s.speed - t.speed)*dt;
   for(const t of s.traffic){
@@ -6503,6 +7148,7 @@ function renderBowling(s){
 
 // ===================== GAME DEFINITIONS =====================
 const bests = {};
+try { const BS = window.BestStore; if (BS){ const r = BS.get('u3d-runner', 0), j = BS.get('u3d-jumper', 0), m = BS.get('u3d-maze', null); if (r) bests.runner = r; if (j) bests.jumper = j; if (m) bests.maze = m; } } catch (e){}
 function seedNow(){ return (Date.now()%90000)+7; }
 const GAMES = [
  { id:'runner', name:'3D Endless Runner', desc:'Dodge the red blocks in 3 lanes. Speed keeps rising — how far can you get?',
@@ -6574,6 +7220,7 @@ function pongInputMerge(i){
 
 // ===================== HUB + LOOP MANAGEMENT =====================
 let active = null, rafId = null, lastTs = 0;
+let paused3d = false, wasOver3d = false;
 const hubEl = document.getElementById('u3d_hub'), hubHeader = document.getElementById('u3d_hubHeader');
 const screenEl = document.getElementById('u3d_gameScreen'), statusEl = document.getElementById('u3d_status');
 const grid = document.getElementById('u3d_hubGrid');
@@ -6594,11 +7241,15 @@ function startGame(id){
   document.getElementById('u3d_help').textContent = def.help;
   document.getElementById('u3d_crosshair').style.display = def.crosshair? 'block':'none';
   buildTouch(def);
+  paused3d = false; wasOver3d = false;
+  const pb = document.getElementById('u3d_btnPause'); if (pb) pb.textContent = '⏸ Pause';
+  try { if (window.PauseSys) window.PauseSys.register('game-u3d', { isPaused: () => paused3d, setPaused: v => { paused3d = v; const b = document.getElementById('u3d_btnPause'); if (b) b.textContent = v ? '▶ Resume' : '⏸ Pause'; } }); } catch (e){}
   lastTs = 0;
   rafId = requestAnimationFrame(loop);
 }
 function toMenu(){
-  stopLoop(); active = null;
+  stopLoop(); active = null; paused3d = false;
+  try { if (window.PauseSys) window.PauseSys.unregister('game-u3d'); } catch (e){}
   screenEl.style.display='none'; hubEl.style.display='block'; hubHeader.style.display='block';
   document.getElementById('u3d_crosshair').style.display='none';
 }
@@ -6620,17 +7271,38 @@ function loop(ts){
   if(!lastTs) lastTs = ts;
   const dt = Math.min((ts-lastTs)/1000, 0.05); lastTs = ts;
   const s = active.state, def = active.def;
+  if (paused3d){
+    def.render(s);
+    statusEl.textContent = '⏸ PAUSED — press Resume to keep playing';
+    rafId = requestAnimationFrame(loop);
+    return;
+  }
   def.step(s, dt, def.input());
   clearEdges();
-  // best tracking
-  if(active.id==='runner' && s.score > (bests.runner||0)) bests.runner = s.score;
-  if(active.id==='jumper' && s.score > (bests.jumper||0)) bests.jumper = s.score;
-  if(active.id==='maze' && s.won && (!bests.maze || s.time < bests.maze)) bests.maze = s.time;
+  // best tracking (+ persistence)
+  try {
+    const BS = window.BestStore;
+    if(active.id==='runner' && s.score > (bests.runner||0)){ bests.runner = s.score; if (BS) BS.set('u3d-runner', bests.runner); }
+    if(active.id==='jumper' && s.score > (bests.jumper||0)){ bests.jumper = s.score; if (BS) BS.set('u3d-jumper', bests.jumper); }
+    if(active.id==='maze' && s.won && (!bests.maze || s.time < bests.maze)){ bests.maze = s.time; if (BS) BS.set('u3d-maze', bests.maze, 'min'); }
+  } catch (e){}
   def.render(s);
   statusEl.textContent = def.status(s);
+  const overNow = !!(s.dead || s.over || s.won);
+  if (overNow && !wasOver3d){
+    wasOver3d = true;
+    try {
+      const won3d = !!s.won || (active.id === 'pong' && s.winner === 'You');
+      if (window.SFX){ if (won3d) window.SFX.win(); else if (s.won === undefined || !s.won) window.SFX.lose(); }
+      if (window.EndBanner) window.EndBanner.show('game-u3d', { title: (won3d ? '🏆 ' : '💥 ') + def.name, lines: def.status(s), win: won3d, lose: !won3d, again: () => startGame(active.id) });
+    } catch (e){}
+  }
+  if (!overNow) wasOver3d = false;
   rafId = requestAnimationFrame(loop);
 }
 document.getElementById('u3d_btnMenu').onclick = toMenu;
+const u3dPauseBtn = document.getElementById('u3d_btnPause');
+if (u3dPauseBtn) u3dPauseBtn.onclick = () => { if (!active) return; paused3d = !paused3d; u3dPauseBtn.textContent = paused3d ? '▶ Resume' : '⏸ Pause'; };
 document.getElementById('u3d_btnRestart').onclick = ()=>{ if(active) startGame(active.id); };
 initGL();
 window.U3D = { enter: toMenu, stop: toMenu };
@@ -6902,7 +7574,12 @@ function key2(cat,inst){return cat+'-'+inst;}
 let cleanups=[];
 function onCleanup(fn){cleanups.push(fn);}
 function runCleanups(){cleanups.forEach(f=>{try{f();}catch(e){}});cleanups=[];}
-function every(ms,fn){const id=setInterval(fn,ms);onCleanup(()=>clearInterval(id));return id;}
+function mpSfx(n){try{if(window.SFX)window.SFX[n]();}catch(e){}}
+let mpPaused=false,mpPauseT0=0,mpPausedAccum=0;
+function mpPausedMs(){return mpPausedAccum+(mpPaused?Date.now()-mpPauseT0:0);}
+function mpSetPaused(v){if(v===mpPaused)return;if(v){mpPauseT0=Date.now();}else{mpPausedAccum+=Date.now()-mpPauseT0;}mpPaused=v;const b=$('mp_btn-pause');if(b)b.textContent=v?'▶ Resume':'⏸ Pause';}
+function mpBest(catId,inst,val,mode){try{if(window.BestStore)return window.BestStore.set('mp-'+catId+'-'+inst,val,mode);}catch(e){}return val;}
+function every(ms,fn){const id=setInterval(()=>{if(mpPaused)return;fn();},ms);onCleanup(()=>clearInterval(id));return id;}
 function later(ms,fn){const id=setTimeout(fn,ms);onCleanup(()=>clearTimeout(id));return id;}
 function addKey(fn){const h=e=>fn(e);window.addEventListener('keydown',h);onCleanup(()=>window.removeEventListener('keydown',h));}
 document.addEventListener('keydown',e=>{if(!$('mp_scr-game').classList.contains('hidden')&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();});
@@ -6911,6 +7588,7 @@ let curCat=-1,curInst=1;
 function show(id){runCleanups();['mp_scr-hub','mp_scr-cat','mp_scr-game'].forEach(s=>$(s).classList.toggle('hidden',s!==id));window.scrollTo(0,0);}
 function status(t){$('mp_game-status').textContent=t;}
 function complete(){
+  mpSfx('win');
   solved[key2(curCat,curInst)]=true;persist();
   $('mp_banner').style.display='block';$('mp_banner').textContent='Solved ✓ — recorded! Try Next Game.';
   renderOverall();
@@ -6955,12 +7633,15 @@ $('mp_cat-back').onclick=()=>{show('mp_scr-hub');renderHub();};
 // ---------- Game shell ----------
 function launch(cat,inst){
   curCat=cat;curInst=inst;show('mp_scr-game');
+  mpPaused=false;mpPausedAccum=0;const pb=$('mp_btn-pause');if(pb)pb.textContent='⏸ Pause';
+  try{if(window.PauseSys)window.PauseSys.register('game-megapack',{isPaused:()=>mpPaused,setPaused:v=>mpSetPaused(v)});}catch(e){}
   $('mp_banner').style.display='none';
   $('mp_game-title').textContent=CATEGORIES[cat].name+' — Game #'+inst+(solved[key2(cat,inst)]?' (solved ✓)':'');
   status('');$('mp_game-area').innerHTML='';
   const starters=[startMaze,startSudoku,startMines,startMemory,startSliding,startSnake,startWord,startTarget,startStack,startSimon];
   starters[cat]($('mp_game-area'),cat,inst);
 }
+$('mp_btn-pause').onclick=()=>mpSetPaused(!mpPaused);
 $('mp_btn-restart').onclick=()=>launch(curCat,curInst);
 $('mp_btn-next').onclick=()=>launch(curCat,curInst%50+1);
 $('mp_btn-tocat').onclick=()=>showCategory(curCat);
@@ -6991,7 +7672,7 @@ function startMaze(area,cat,inst){
     const nr=pr+dr,nc=pc+dc;
     if(nr<0||nc<0||nr>=m.size||nc>=m.size||m.grid[nr][nc]===0)return;
     pr=nr;pc=nc;draw();
-    if(pr===m.exit[0]&&pc===m.exit[1]){over=true;status('Escaped in '+secs+'s!');complete();}
+    if(pr===m.exit[0]&&pc===m.exit[1]){over=true;const bst=mpBest('maze',inst,secs,'min');status('Escaped in '+secs+'s! Best: '+bst+'s');complete();}
   }
   addKey(e=>{const k=e.key;if(k==='ArrowUp')move(-1,0);else if(k==='ArrowDown')move(1,0);else if(k==='ArrowLeft')move(0,-1);else if(k==='ArrowRight')move(0,1);});
   dpad(area,move);
@@ -7182,14 +7863,16 @@ function startSnake(area,cat,inst){
     st.snake.forEach((s,i)=>{ctx.fillStyle=i===0?'#ffd740':'#7ee787';ctx.fillRect(s[1]*cell+1,s[0]*cell+1,cell-2,cell-2);});
   }
   draw();
+  let prevEaten=0;
   every(data.speedMs,()=>{
     if(over)return;
     if(!(pending[0]===-st.dir[0]&&pending[1]===-st.dir[1]))st.dir=pending;
     snakeStep(st,st.dir);
+    if(st.eaten>prevEaten){prevEaten=st.eaten;mpSfx('score');}
     draw();
-    if(!st.alive){over=true;status('Crashed at '+st.eaten+' / '+st.target+' food. Restart to retry.');return;}
+    if(!st.alive){over=true;mpSfx('boom');const bst=mpBest('snake',inst,st.eaten);status('Crashed at '+st.eaten+' / '+st.target+' food. Best: '+bst+'. Restart to retry.');return;}
     status('Eat '+st.target+' food to complete. Score: '+st.eaten);
-    if(st.won){over=true;status('Target reached — '+st.target+' food eaten!');complete();}
+    if(st.won){over=true;mpBest('snake',inst,st.eaten);status('Target reached — '+st.target+' food eaten!');complete();}
   });
   addKey(e=>{const k=e.key;if(k==='ArrowUp'||k==='w')pending=[-1,0];else if(k==='ArrowDown'||k==='s')pending=[1,0];else if(k==='ArrowLeft'||k==='a')pending=[0,-1];else if(k==='ArrowRight'||k==='d')pending=[0,1];});
   dpad(area,d=>{pending=d;});
@@ -7238,7 +7921,7 @@ function startTarget(area,cat,inst){
   const ctx=cv.getContext('2d');
   const hit=new Set();let hits=0,misses=0,penalty=0,over=false,t0=Date.now();
   status('Hit '+data.need+' targets before 30s runs out! Miss = +1s penalty.');
-  function elapsed(){return Date.now()-t0+penalty;}
+  function elapsed(){return Date.now()-t0+penalty-mpPausedMs();}
   function draw(){
     const el=elapsed();
     ctx.fillStyle='#11162e';ctx.fillRect(0,0,400,300);
@@ -7250,7 +7933,7 @@ function startTarget(area,cat,inst){
     });
     const left=Math.max(0,Math.ceil((data.duration-el)/1000));
     status('Hits: '+hits+' / '+data.need+' · Misses: '+misses+' · Time left: '+left+'s');
-    if(el>=data.duration&&!over){over=true;status('Time up! '+hits+' / '+data.need+' targets. Restart to retry.');}
+    if(el>=data.duration&&!over){over=true;const bst=mpBest('target',inst,hits);status('Time up! '+hits+' / '+data.need+' targets. Best: '+bst+' hits. Restart to retry.');}
   }
   const iv=every(50,()=>{if(!over)draw();});
   cv.addEventListener('pointerdown',e=>{
@@ -7260,7 +7943,7 @@ function startTarget(area,cat,inst){
     const el=elapsed();
     let found=-1;
     for(let i=data.targets.length-1;i>=0;i--){const t=data.targets[i];if(hit.has(i)||el<t.at||el>t.at+900)continue;const dx=x-t.x,dy=y-t.y;if(dx*dx+dy*dy<=t.r*t.r){found=i;break;}}
-    if(found>=0){hit.add(found);hits++;if(hits>=data.need){over=true;draw();status('Target smashed — '+hits+' hits!');complete();}}
+    if(found>=0){hit.add(found);hits++;mpSfx('capture');if(hits>=data.need){over=true;mpBest('target',inst,hits);draw();status('Target smashed — '+hits+' hits!');complete();}}
     else {misses++;penalty+=1000;}
     draw();
   });
@@ -7298,11 +7981,12 @@ function startStack(area,cat,inst){
     st.baseX=prevBase.x;
     const before={w:st.width,bx:st.baseX};
     stackDrop(st);
-    if(st.gameOver){over=true;draw();status('Missed the stack at height '+st.height+' / '+st.target+'. Restart to retry.');return;}
+    if(st.gameOver){over=true;mpSfx('boom');draw();const bst=mpBest('stack',inst,st.height);status('Missed the stack at height '+st.height+' / '+st.target+'. Best: '+bst+'. Restart to retry.');return;}
+    mpSfx('score');
     placed.push({x:st.baseX,w:st.width});
     draw();
     status('Height: '+st.height+' / '+st.target);
-    if(st.won){over=true;status('Tower complete at height '+st.target+'!');complete();}
+    if(st.won){over=true;mpBest('stack',inst,st.height);status('Tower complete at height '+st.target+'!');complete();}
   }
   cv.addEventListener('pointerdown',drop);
   addKey(e=>{if(e.key===' ')drop();});

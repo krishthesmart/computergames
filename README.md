@@ -4,6 +4,16 @@ Everything lives in the single `index.html` — no downloads, no dependencies: *
 
 The hub is organized **Poki-style**: every game is a tile with an original code-drawn picture and the game's name under it, grouped under the usual headings, with a **search box** at the top that filters tiles as you type. The 3D Games menu and the Mega Pack category screen use the same tile style. Everything except online multiplayer (below) works fully offline.
 
+## Improvements (quality pass)
+
+- **Sound** — a tiny built-in WebAudio synth plays clicks, moves, captures, scores, jumps, explosions and win/lose jingles across the hub games, 3D games and Mega Pack engines. No audio files. The **🔊 Sound** button in the hub header mutes everything, and your choice is remembered between visits.
+- **Saved best scores** — best scores/times are now stored on the device and survive closing the page (arcade scores, Tetris, 2048, Stack, runners, shooters, puzzle times, 3D bests, and Mega Pack per-game bests).
+- **Pause** — every real-time game can be paused with its ⏸ Pause button or the **P** / **Esc** keys, and games auto-pause when the window loses focus. Pausing is local-only in online games (disabled there so matches stay in sync).
+- **Touch controls** — on-screen buttons or swipe for the keyboard games (Snake, Dino, Cube Runner, Copter, Asteroids, Maze Chase, Doodle Jump, Tank Duel P1, Racing Duel P1, and more), on top of the touch support several games already had.
+- **How to play** — every game screen now shows a one-line "How to play:" hint.
+- **Game-over banners** — a consistent banner shows your final score, your best, and a Play Again button.
+- **Smoother play** — the arcade loops now run on frame-rate-independent timing (same speed on 60 Hz and 120 Hz screens), with particle bursts on brick breaks, kills, slices and perfect Stack drops. Balance tuned: the Pong computer no longer loses to a barely-moving paddle, Maze Chase ghosts each hunt differently (chaser, ambusher, patroller, coward), Space Shooter enemies return fire from wave 2, and 3D Racer traffic gets denser the further you drive.
+
 ## How to run
 
 - **Locally:** just open `index.html` in any browser (double-click it — it works from `file://`, fully offline).
