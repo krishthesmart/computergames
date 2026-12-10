@@ -1,6 +1,6 @@
-# Game Hub — 546 Games on One Page
+# Game Hub — 551 Games + 6 Software Apps on One Page
 
-Everything lives in the single `index.html` — no downloads, no dependencies: **37 hub games** (board games vs the computer, local 2-player duels, arcade classics, puzzles), **9 WebGL 3D games**, and the **500-game Mega Pack**. The 3D Games and Mega Pack used to be separate pages (`unity.html`, `megapack.html`); they are now merged into `index.html`, so the one page is the whole site.
+Everything lives in the single `index.html` — no downloads, no dependencies: **42 hub games** (board games vs the computer, local 2-player duels, arcade classics, puzzles, a voxel sandbox, lane/kart/racing games), **9 WebGL 3D games**, the **500-game Mega Pack**, and **6 software apps** (Piano, Drum Pad, Paint, Pixel Art, Step Sequencer, Calculator). The 3D Games and Mega Pack used to be separate pages (`unity.html`, `megapack.html`); they are now merged into `index.html`, so the one page is the whole site.
 
 The hub is organized **Poki-style**: every game is a tile with an original code-drawn picture and the game's name under it, grouped under the usual headings, with a **search box** at the top that filters tiles as you type. The 3D Games menu and the Mega Pack category screen use the same tile style. Everything except online multiplayer (below) works fully offline.
 
@@ -13,6 +13,35 @@ The hub is organized **Poki-style**: every game is a tile with an original code-
 - **How to play** — every game screen now shows a one-line "How to play:" hint.
 - **Game-over banners** — a consistent banner shows your final score, your best, and a Play Again button.
 - **Smoother play** — the arcade loops now run on frame-rate-independent timing (same speed on 60 Hz and 120 Hz screens), with particle bursts on brick breaks, kills, slices and perfect Stack drops. Balance tuned: the Pong computer no longer loses to a barely-moving paddle, Maze Chase ghosts each hunt differently (chaser, ambusher, patroller, coward), Space Shooter enemies return fire from wave 2, and 3D Racer traffic gets denser the further you drive.
+
+## Fixes & harder difficulty ramps (latest pass)
+
+- **Chess pieces** — White's pieces are now bright white with a dark outline and Black's are near-black with a light outline, on the board *and* in the captured-pieces tray, so the two armies are easy to tell apart at a glance.
+- **Whack-a-Mole** — the mole lifecycle was rewritten: a mole can never vanish mid-pop or get stuck, every pop runs its full up-and-down animation, and clicks register cleanly for the whole time a mole is up. You can now pick the round length: **30 / 60 / 90 seconds**.
+- **Space Shooter** — three new enemy types join the waves: **kamikaze** divers that home in on your ship, **weavers** that snake down the screen, and **tanks** that take 3 hits. Later waves mix in more of them (and the classic invaders have shot back since the quality pass).
+- **Doodle Jump** — new hazards on the way up: **monsters** and **black holes** end your run on contact, and **breakable platforms** crack away after one bounce.
+- **Cube Runner** — rebuilt as a Geometry-Dash-style level game (see below): the old endless pattern runner is gone.
+- **Harder late-game ramps** — the nine games with no difficulty choice now get noticeably harder the longer you play, while their *starting* difficulty is unchanged: Snake's speed floor drops further, Flappy's pipes get faster and tighter, Breakout's ball accelerates more per brick, Dino Runner runs faster with denser obstacles, Stack's block speeds up more per drop, Copter's cave narrows further and speeds up, Fruit Slice throws more bombs and faster fruit, Asteroids spawns more rocks per wave that split faster, and Mega Pack Target Rush targets live shorter at high instance numbers.
+
+## New games (latest pass)
+
+- **Voxel Craft** *(new, Arcade)* — an original first-person voxel sandbox: a small generated block world (32×32, up to 16 blocks high, seeded hills and trees). WASD + mouse look (click the view for pointer lock, drag to look without it), Space to jump, click to break blocks, right-click or **F** to place, block palette (grass, dirt, stone, wood, leaves, brick) as buttons or keys 1–6. On touch devices there are on-screen move/jump/break/place buttons; precise aiming is still easier with a mouse. The world is deliberately small so it stays smooth.
+- **Rail Runner** *(new, Arcade)* — an original 3-lane endless runner on rail tracks: arrow keys / WASD, swipe, or the on-screen buttons to switch lanes, jump low barriers and slide under high ones, dodge parked and oncoming trains, and grab coins (+15 each). Speed ramps up over time; distance + coins is your score, with a saved best.
+- **Kart Battle** *(new, Arcade)* — an original top-down arena kart brawler: you vs 3 computer karts. Bump a slower kart at speed to score and spin it out; item boxes grant a **boost** or a **shield** (a shield eats one bump). **First to 10 points wins, or the highest score when the 2:00 clock runs out** (a tie at the top is a draw) — the rule is shown on screen. Arrow keys / WASD + Shift to drift, on-screen buttons on touch.
+- **Cube Runner — GD-style levels** — three hand-authored courses instead of the old endless runner: **Level 1 · First Steps (Easy)**, **Level 2 · Spike Yard (Normal)**, **Level 3 · Overdrive (Hard)**, each about 60–70 seconds long. The cube auto-runs; click / Space / tap to jump spikes and blocks, ride yellow **jump pads**, and tap mid-air through yellow **jump orbs**. A % progress bar runs across the top, deaths restart the level almost instantly, and the page tracks attempts and your best % per level. Every level was verified beatable by a scripted planner that derives jump timings from the course data and plays all three to 100%.
+- **Turbo Cars** *(new, 2 Players section)* — top-down circuit racing: 3 laps around a closed loop with checkpoints. Play **vs the computer**, **local 2P** (P1 arrows, P2 WASD), or **🌐 Online 2P**.
+- **Moto Dash** *(new, 2 Players section)* — top-down bike racing on a tighter, winding track. Bikes lean into turns; leave the track at high speed and you **crash** (a short respawn stop) instead of just slowing down. Same three modes: vs computer, local 2P, 🌐 Online 2P.
+
+## LAN play (WiFi, no internet)
+
+Online games normally use the internet (PeerJS). If you're all on the **same WiFi**, you can play with **no internet at all** using the little server that ships next to this page:
+
+1. Install **Node.js** (free, from nodejs.org) on one computer — that computer becomes the host.
+2. In the folder with `index.html`, run: `node lan-server.js`
+3. The host computer prints an address like `192.168.1.5:8765` (with `http://` in front). Everyone on the same WiFi opens that address in their browser.
+4. In any online-capable game choose **🌐 Play Online → 🏠 LAN (WiFi)**, then Create Room / Join Room with the usual 5-letter code — the game traffic now goes through the host computer instead of the internet.
+
+The server is a single dependency-free file (no `npm install`): it serves the page over HTTP and relays room-code messages between the two players over a hand-rolled WebSocket. The page only shows the LAN option when it was opened through the server (the server tells the page it's there); on GitHub Pages the LAN button is disabled with a note pointing here. The **🖥️ LAN Server** tile in the Software section explains the same steps inside the page. All 12 online games work over LAN unchanged.
 
 ## How to run
 
@@ -30,10 +59,12 @@ The hub is organized **Poki-style**: every game is a tile with an original code-
 
 ## Online Multiplayer — play a friend on a different device
 
-Ten games can be played **online against a friend on another device**, over WebRTC (PeerJS, library included in the page — the free public PeerJS broker at `0.peerjs.com` introduces the two browsers, then the game traffic goes directly device-to-device; no account, no server of ours):
+Twelve games can be played **online against a friend on another device**, over WebRTC (PeerJS, library included in the page — the free public PeerJS broker at `0.peerjs.com` introduces the two browsers, then the game traffic goes directly device-to-device; no account, no server of ours):
 
 - **Turn-based:** Tic-Tac-Toe, Connect Four, Chess, Checkers, Reversi, Battleship, Dots and Boxes — moves are sent as messages, checked by the same engines the local game uses, and the host sends a full-state resync when the game starts (and on request).
-- **Real-time:** Tank Duel, Tron Light Cycles, Snake Duel — the host runs the simulation and streams the state about 15–60 times a second; the guest sends its key inputs and draws the host's state.
+- **Real-time:** Tank Duel, Tron Light Cycles, Snake Duel, Turbo Cars, Moto Dash — the host runs the simulation and streams the state about 15–60 times a second; the guest sends its key inputs and draws the host's state.
+
+The same 12 games also work over **LAN (WiFi) with no internet** — see the LAN section below.
 
 **How it works:** open one of those games and choose **🌐 Play Online**. One player taps **Create Room** and gets a short 5-character room code; the other taps **Join Room** and types the code. The game starts automatically when both are connected, with a status bar showing who is Player 1 / Player 2 and a **Leave** button. The host is always Player 1 (White / first to move). If a code is wrong you'll see "Room not found — check the code". Battleship placement stays private — each device only ever sends shots, and answers them honestly against its own hidden board.
 
@@ -51,6 +82,7 @@ Two people can also share this device — same keyboard, or pass-and-play taking
 - **Dots and Boxes** — pass-and-play. Click lines to draw them; completing a box scores it **and** gives you another turn. Most boxes wins.
 - **Battleship** — pass-and-play with hidden boards. Each player clicks to place 5 ships (Rotate button for vertical), a "pass the device" screen hides the boards between turns, then take shots on the enemy grid. Sink all 5 ships to win.
 - **Reversi, Tic-Tac-Toe, Connect Four** — pick **2 Players** on their difficulty screens to play a friend on the same boards instead of the computer.
+- **Turbo Cars** and **Moto Dash** — circuit racers with local 2P (P1 arrow keys, P2 WASD) alongside their vs-computer and online modes; see "New games" above.
 
 ## Arcade (start right away from the home hub)
 
@@ -58,15 +90,15 @@ Two people can also share this device — same keyboard, or pass-and-play taking
 - **Flappy** — click, tap, or Space to flap through the pipes. Score + best.
 - **Breakout** — mouse, touch, or arrow keys move the paddle. 3 lives; clear all 40 bricks to win.
 - **Pong** — you vs the computer, mouse / touch / arrow keys. First to 7 wins.
-- **Space Shooter** — arrow keys (or hold buttons) to move, Space / FIRE to shoot. Waves of invaders, 3 lives — don't let them land. (The invaders don't shoot back.)
-- **Doodle Jump** — steer with arrow keys, hold-buttons, or the mouse. Bounce on platforms, climb as high as you can; falling off the bottom ends it.
+- **Space Shooter** — arrow keys (or hold buttons) to move, Space / FIRE to shoot. Waves of invaders (plus kamikaze divers, weavers and 3-hit tanks in later waves), 3 lives — don't let them land, and dodge their return fire.
+- **Doodle Jump** — steer with arrow keys, hold-buttons, or the mouse. Bounce on platforms, climb as high as you can; avoid monsters and black holes, and don't trust brown breakable platforms — falling off the bottom ends it.
 - **Stack** — click or Space to drop the sliding block. Overhang is trimmed away; build the tallest tower you can.
 - **Tetris** *(new)* — 10×20 well, all 7 tetrominoes (7-bag), rotation with simple wall kicks, ghost piece, next-piece preview, classic line-clear scoring (100/300/500/800), levels speed up every 10 lines. Arrow keys + Space to hard-drop, on-screen buttons on touch.
 - **Asteroids** *(new)* — rotate / thrust / shoot. Big asteroids split in two; lives, score, and escalating waves.
 - **Maze Chase** *(new)* — Pac-Man style: eat every pellet in the maze while 4 ghosts hunt you (they alternate chase/scatter). 3 lives. One maze — clear all pellets to win it.
 - **Frogger (Crossing)** *(new)* — dodge 5 lanes of traffic, ride the logs across the river, reach a home bay. Levels speed up; 3 lives.
 - **Dino Runner** *(new)* — endless runner: Space / tap to jump cacti, ↓ to duck under birds. Speed ramps; distance score + best.
-- **Cube Runner** *(new)* — Geometry-Dash-style auto-runner with original art: click / Space to jump the spikes, progress % shown, one fixed level to 100%.
+- **Cube Runner** — GD-style level runner (see "New games" above): 3 authored levels, jump pads and orbs, % progress, per-level best %.
 - **Fruit Slice** *(new)* — swipe mouse/touch through tossed fruit to slice it. Bombs and dropped fruit cost a life (3 lives); 60 seconds on the clock. Score + best.
 - **Copter** *(new)* — hold Space / press to rise, release to fall, thread the narrowing cave. Distance score + best.
 
@@ -78,13 +110,17 @@ Two people can also share this device — same keyboard, or pass-and-play taking
 - **Simon** — watch the colour sequence and repeat it. One wrong pad ends the game; best round is tracked.
 - **15-Puzzle** — click a tile next to the gap to slide it. Every shuffle is generated by random legal moves, so it is always solvable. Move counter and win detection.
 - **Hangman** — words from fun categories (food, animals, space, sports…). On-screen keyboard; 6 wrong guesses and it's over.
-- **Whack-a-Mole** — 30 seconds, moles pop up at random; click them to score. Best score tracked.
+- **Whack-a-Mole** — pick a round length (30 / 60 / 90 seconds), moles pop up at random; click them to score. Best score tracked per round length.
 - **Maze Escape** *(new)* — a procedurally generated maze from a seed (the seed # is shown; **New Maze** generates another — effectively unlimited unique mazes, each guaranteed solvable). Arrow keys / WASD / on-screen pad; timer + best time.
 - **Word Guess** *(new)* — Wordle style: 5 letters, 6 tries, on-screen keyboard, green/yellow/grey feedback with correct duplicate-letter handling. The answer is revealed if you run out of tries.
 
 ## 3D Games (WebGL) — hub section "3D Games"
 
 Nine real-time 3D games rendered with raw WebGL, each with its own hub, touch controls on mobile, and a Restart / Main Menu bar: **3D Endless Runner**, **3D Racer**, **Ring Flyer**, **FPS Maze** (new maze every run), **3D Snake**, **Cube Jumper 3D**, **Target Shooter 3D**, **3D Pong**, **Bowling 3D**. Best scores/times are kept for the visit.
+
+## Software — hub section "Software"
+
+Six real working mini-apps, not games: **Piano** (2 octaves, click/tap or keyboard A–K, octave shift), **Drum Pad** (9 pads — kick, snare, hi-hat, clap, tom, crash, cowbell, shaker, bass — tap or press 1–9), **Paint** (freehand canvas with colours and brush sizes, Save PNG), **Pixel Art** (16×16 grid with palette and eraser, Save PNG at 256×256), **Step Sequencer** (4 drum tracks × 16 steps, tempo 80–180 BPM, starts with a beat loaded), and **Calculator** (+ − × ÷, % as percent, keyboard support, no `eval()` — a real tokenizer + shunting-yard evaluator). All sounds are made live with the page's WebAudio synth; Paint/Pixel Art save locally as PNG downloads.
 
 ## Mega Pack — 500 Games — hub section "Mega Pack"
 
@@ -108,10 +144,12 @@ For Sudoku, Easy / Medium / Impossible instead mean more / fewer starting number
 
 ## Simplifications & notes
 
-- Local multiplayer is same-device only; cross-device play uses the online mode above (WebRTC via the free public PeerJS broker — no TURN server of our own, so very strict networks may fail to connect; no reconnect if a connection drops mid-game).
+- Local multiplayer is same-device only; cross-device play uses the online mode above (WebRTC via the free public PeerJS broker — no TURN server of our own, so very strict networks may fail to connect; no reconnect if a connection drops mid-game) or the LAN relay above (needs Node.js on the host computer; everyone must be on the same WiFi).
+- Voxel Craft's world is a fixed small size (32×32×16) and is not saved between visits; pointer lock needs a mouse/trackpad, so on touch devices you build with the on-screen buttons and drag-look.
+- Kart Battle items are only boost and shield, by design.
 - Chess promotion is always to a queen (no underpromotion picker). The move list uses long notation (e.g. `Ng1-f3`), not full SAN disambiguation.
 - Checkers uses short-range kings (American rules), and kinging ends a jump chain, per the standard rules.
-- Maze Chase is one fixed maze with no power pellets/fright mode; Space Shooter's invaders don't shoot back.
+- Maze Chase is one fixed maze with no power pellets/fright mode.
 - Sudoku generation removes as many numbers as it can while keeping the solution unique, so a puzzle can occasionally keep a few more givens than the tier's target.
-- Best scores in the hub games and 3D games are per-visit only; Mega Pack solved-progress is the exception — it persists in `localStorage`.
+- Best scores persist in `localStorage` (hub games, 3D games and Mega Pack alike), as does Mega Pack solved-progress.
 - `unity.html` and `megapack.html` are kept in the repo as the original standalone pages; everything in them also lives inside `index.html` now.
