@@ -237,7 +237,7 @@
 .mp-scope #mp_banner { display: none; text-align: center; background: #14532d; border: 2px solid #22c55e; color: #bbf7d0; font-size: 19px; font-weight: 700; border-radius: 10px; padding: 12px; margin: 10px 0; }
 .mp-scope #mp_game-area { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .mp-scope .hidden { display: none !important; }
-.mp-scope canvas.game { background: #11162e; border: 2px solid #46538f; border-radius: 8px; max-width: 100%; touch-action: none; }
+.mp-scope canvas.game { display: block; background: #11162e; border: 2px solid #46538f; border-radius: 8px; max-width: 100%; touch-action: none; }
 .mp-scope .maze-grid { display: grid; gap: 0; border: 2px solid #46538f; }
 .mp-scope .maze-grid div { width: 100%; aspect-ratio: 1; }
 .mp-scope .cellgrid { display: grid; gap: 3px; }
@@ -277,6 +277,12 @@
   .tile .pic{display:block; aspect-ratio:4/3; line-height:0; background:#101826;}
   .tile .pic svg{width:100%; height:100%; display:block;}
   .tile .tname{display:block; padding:8px 6px 10px; font-size:15px; font-weight:700; text-align:center; line-height:1.2;}
+  /* --- All 1,250 games on the main page --- */
+  .hub-cat{font-size:14px; font-weight:700; color:var(--text); margin:20px auto 10px; max-width:720px; text-align:left;}
+  .hub-cat .hub-cat-n{color:var(--muted); font-weight:600;}
+  .hub-cat-block{content-visibility:auto; contain-intrinsic-size:auto 700px;}
+  .tile .done-badge{display:block; padding:0 6px 9px; font-size:12px; font-weight:700; color:#57d977; text-align:center;}
+  .tile.solved{border-color:#2e7d4f;}
   /* --- Online multiplayer --- */
   #online-bar{position:fixed; left:0; right:0; bottom:0; z-index:60; display:none; align-items:center; justify-content:center; gap:14px; padding:9px 12px; background:#12233d; border-top:2px solid var(--accent); font-size:14px; font-weight:600;}
   #online-bar.show{display:flex;}
@@ -551,14 +557,21 @@
       <button class="tile" data-start="golf" data-art="golf" data-name="Mini Golf"><span class="pic"></span><span class="tname">Mini Golf</span></button>
     </div>
     </div>
-    <div class="hub-section">
-    <div class="hub-group">🕹️ Big Collections</div>
-    <div class="tiles">
-      <button class="tile" data-start="u3d" data-art="u3d" data-name="3D Games"><span class="pic"></span><span class="tname">3D Games</span></button>
-      <button class="tile" data-start="megapack" data-art="megapack" data-name="Mega Pack — 500 Games"><span class="pic"></span><span class="tname">Mega Pack — 500 Games</span></button>
-      <button class="tile" data-start="megapack2" data-art="megapack2" data-name="Mega Pack 2 — 600 Games"><span class="pic"></span><span class="tname">Mega Pack 2 — 600 Games</span></button>
-      <button class="tile" data-start="blitzpack" data-art="blitzpack" data-name="Blitz Pack — 84 Games"><span class="pic"></span><span class="tname">Blitz Pack — 84 Games</span></button>
+    <div class="hub-section" id="hub-sec-3d">
+    <div class="hub-group">🕹️ 3D Games — 9 games</div>
+    <div class="tiles" id="hub-tiles-3d"></div>
     </div>
+    <div class="hub-section" id="hub-sec-mp">
+    <div class="hub-group">📦 Mega Pack — 500 games</div>
+    <div id="hub-cats-mp"></div>
+    </div>
+    <div class="hub-section" id="hub-sec-mp2">
+    <div class="hub-group">📦 Mega Pack 2 — 600 games</div>
+    <div id="hub-cats-mp2"></div>
+    </div>
+    <div class="hub-section" id="hub-sec-bz">
+    <div class="hub-group">⚡ Blitz Pack — 84 games</div>
+    <div id="hub-cats-bz"></div>
     </div>
     <div class="hub-section">
     <div class="hub-group">💻 Software</div>
@@ -1456,7 +1469,7 @@
       <button class="btn btn-main-menu">Main Menu</button>
     </div>
     <div class="jw-board" id="jewel-board"></div>
-    <p class="hint">How to play: Click a jewel, then an adjacent jewel to swap them. Match 3+ in a row to score — matches cascade for bonus points. You have 30 moves to reach 1,100 points. Moves mode: 30 moves, target 1,100.</p>
+    <p class="hint">How to play: Click a jewel, then an adjacent jewel to swap them. Match 3+ in a row to score — matches cascade for bonus points. You have 30 moves to reach 2,000 points. Moves mode: 30 moves, target 2,000.</p>
   </section>
 
   <!-- ================= BUBBLE POP ================= -->
@@ -1777,7 +1790,7 @@ const CHESS_PST = {
   N:[-50,-40,-30,-30,-30,-30,-40,-50, -40,-20,0,0,0,0,-20,-40, -30,0,10,15,15,10,0,-30, -30,5,15,20,20,15,5,-30, -30,0,15,20,20,15,0,-30, -30,5,10,15,15,10,5,-30, -40,-20,0,5,5,0,-20,-40, -50,-40,-30,-30,-30,-30,-40,-50],
   B:[-20,-10,-10,-10,-10,-10,-10,-20, -10,0,0,0,0,0,0,-10, -10,0,5,10,10,5,0,-10, -10,5,5,10,10,5,5,-10, -10,0,10,10,10,10,0,-10, -10,10,10,10,10,10,10,-10, -10,5,0,0,0,0,5,-10, -20,-10,-10,-10,-10,-10,-10,-20],
   R:[0,0,0,0,0,0,0,0, 5,10,10,10,10,10,10,5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, -5,0,0,0,0,0,0,-5, 0,0,0,5,5,0,0,0],
-  Q:[-20,-10,-10,-5,-5,-10,-10,-20, -10,0,0,0,0,0,0,-10, -10,0,5,5,5,5,0,-10, -5,0,5,5,5,5,0,-5, 0,0,5,5,5,5,0,-5, -10,5,5,5,5,5,-10, -10,0,5,0,0,0,-10, -20,-10,-10,-5,-5,-10,-10,-20],
+  Q:[-20,-10,-10,-5,-5,-10,-10,-20, -10,0,0,0,0,0,0,-10, -10,0,5,5,5,5,0,-10, -5,0,5,5,5,5,0,-5, 0,0,5,5,5,5,0,-5, -10,5,5,5,5,5,0,-10, -10,0,5,0,0,0,0,-10, -20,-10,-10,-5,-5,-10,-10,-20],
   K:[-30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -30,-40,-40,-50,-50,-40,-40,-30, -20,-30,-30,-40,-40,-30,-30,-20, -10,-20,-20,-20,-20,-20,-20,-10, 20,20,0,0,0,0,20,20, 20,30,10,0,0,10,30,20]
 };
 function chessColorOf(p){ return p ? (p === p.toUpperCase() ? 'w' : 'b') : null; }
@@ -1791,7 +1804,7 @@ function chessInitialState(){
     b[f] = back[f].toLowerCase(); b[8 + f] = 'p';
     b[48 + f] = 'P'; b[56 + f] = back[f];
   }
-  return { b, turn:'w', castling:{K:true,Q:true,k:true,q:true}, ep:-1 };
+  return { b, turn:'w', castling:{K:true,Q:true,k:true,q:true}, ep:-1, halfmove:0 };
 }
 function chessIsAttacked(b, sq, by){
   const r = Math.floor(sq / 8), c = sq % 8;
@@ -1906,7 +1919,8 @@ function chessMakeMove(st, m){
   if (m.from === 56 || m.to === 56) castling.Q = false;
   if (m.from === 7 || m.to === 7) castling.k = false;
   if (m.from === 0 || m.to === 0) castling.q = false;
-  return { b, turn: chessOpp(st.turn), castling, ep: m.double ? (m.from + m.to) / 2 : -1 };
+  const irreversible = m.piece.toUpperCase() === 'P' || m.captured || m.epCapture;
+  return { b, turn: chessOpp(st.turn), castling, ep: m.double ? (m.from + m.to) / 2 : -1, halfmove: irreversible ? 0 : (st.halfmove || 0) + 1 };
 }
 function chessLegalMoves(st){
   return chessPseudoMoves(st).filter(m => {
@@ -1915,14 +1929,40 @@ function chessLegalMoves(st){
   });
 }
 function chessEval(b){
-  let s = 0;
+  let s = 0, matW = 0, matB = 0, kingW = -1, kingB = -1;
   for (let i = 0; i < 64; i++){
     const p = b[i]; if (!p) continue;
     const up = p.toUpperCase();
     const v = CHESS_VALUES[up] + CHESS_PST[up][chessColorOf(p) === 'w' ? i : (7 - Math.floor(i / 8)) * 8 + (i % 8)];
-    s += chessColorOf(p) === 'w' ? v : -v;
+    if (chessColorOf(p) === 'w'){ s += v; if (up !== 'K') matW += CHESS_VALUES[up]; else kingW = i; }
+    else { s -= v; if (up !== 'K') matB += CHESS_VALUES[up]; else kingB = i; }
   }
+  // Mop-up: when one side is winning big against a near-bare king, reward
+  // driving that king to the edge/corner and bringing our king closer, so
+  // the computer actually finishes won endgames instead of shuffling.
+  const mopUp = (loserKing, winnerKing) => {
+    const lr = Math.floor(loserKing / 8), lc = loserKing % 8;
+    const wr = Math.floor(winnerKing / 8), wc = winnerKing % 8;
+    const edge = Math.max(Math.abs(lr - 3.5), Math.abs(lc - 3.5)); // 0.5 centre .. 3.5 corner
+    const dist = Math.abs(lr - wr) + Math.abs(lc - wc);
+    return edge * 14 + (14 - dist) * 6;
+  };
+  if (matW - matB >= 400 && matB <= 330 && kingW >= 0 && kingB >= 0) s += mopUp(kingB, kingW);
+  else if (matB - matW >= 400 && matW <= 330 && kingW >= 0 && kingB >= 0) s -= mopUp(kingW, kingB);
   return s;
+}
+// Draw by insufficient material or the fifty-move rule. Returns reason or null.
+function chessDrawReason(st){
+  if ((st.halfmove || 0) >= 100) return 'fifty-move rule';
+  const pieces = [];
+  for (let i = 0; i < 64; i++){ const p = st.b[i]; if (p && p.toUpperCase() !== 'K') pieces.push([p, i]); }
+  if (pieces.length === 0) return 'insufficient material';
+  if (pieces.length === 1 && 'BN'.includes(pieces[0][0].toUpperCase())) return 'insufficient material';
+  if (pieces.length === 2 && pieces.every(([p]) => p.toUpperCase() === 'B')){
+    const colours = pieces.map(([, i]) => (Math.floor(i / 8) + i % 8) % 2);
+    if (colours[0] === colours[1]) return 'insufficient material';
+  }
+  return null;
 }
 function chessOrderMoves(moves){
   moves.sort((a, b2) => ((b2.captured ? CHESS_VALUES[b2.captured.toUpperCase()] * 10 - CHESS_VALUES[b2.piece.toUpperCase()] : 0) + (b2.promo ? 900 : 0)) - ((a.captured ? CHESS_VALUES[a.captured.toUpperCase()] * 10 - CHESS_VALUES[a.piece.toUpperCase()] : 0) + (a.promo ? 900 : 0)));
@@ -1955,12 +1995,10 @@ function chessBestMove(st, difficulty){
     else if (Math.abs(sc - best) <= 1e-9) bestMoves.push(m);
     if (sc > alpha) alpha = sc;
   }
-  if (difficulty === 'easy'){
-    // pick randomly among moves within 120cp of best — beatable but not silly
-    const scored = bestMoves; void scored;
-    return bestMoves[Math.floor(Math.random() * bestMoves.length)];
-  }
-  return bestMoves[0];
+  // Random tie-break among equally best moves at every difficulty, so
+  // games vary and the computer doesn't shuffle deterministically forever.
+  if (!bestMoves.length) return moves[0];
+  return bestMoves[Math.floor(Math.random() * bestMoves.length)];
 }
 function chessMoveLabel(m){
   if (m.castle === 'K' || m.castle === 'k') return 'O-O';
@@ -1977,7 +2015,7 @@ function checkersInitialState(){
   const b = new Array(64).fill(null);
   for (let r = 0; r < 3; r++) for (let c = 0; c < 8; c++) if ((r + c) % 2 === 1) b[r * 8 + c] = 'b';
   for (let r = 5; r < 8; r++) for (let c = 0; c < 8; c++) if ((r + c) % 2 === 1) b[r * 8 + c] = 'r';
-  return { b, turn: 'r' };
+  return { b, turn: 'r', halfmove: 0 };
 }
 function checkersDirs(p){
   if (checkersIsKing(p)) return [[-1,-1],[-1,1],[1,-1],[1,1]];
@@ -2025,7 +2063,11 @@ function checkersLegalMoves(st){
   return captures.length ? captures : quiet; // captures are forced
 }
 function checkersMakeMove(st, m){
-  return { b: m.board.slice(), turn: st.turn === 'r' ? 'b' : 'r' };
+  // Progress = a capture or moving a non-king. 80 plies without progress
+  // (kings shuffling) is a draw, so games always end.
+  const piece = st.b[m.from];
+  const progress = m.captures.length > 0 || !checkersIsKing(piece);
+  return { b: m.board.slice(), turn: st.turn === 'r' ? 'b' : 'r', halfmove: progress ? 0 : (st.halfmove || 0) + 1 };
 }
 function checkersEval(b){
   let s = 0;
@@ -2060,15 +2102,17 @@ function checkersBestMove(st, difficulty){
   if (moves.length === 0) return null;
   if (difficulty === 'easy' && Math.random() < 0.32) return moves[Math.floor(Math.random() * moves.length)];
   const depth = difficulty === 'easy' ? 2 : difficulty === 'medium' ? 5 : 8;
-  let best = -Infinity, bestMove = moves[0], alpha = -Infinity;
+  let best = -Infinity, bestMoves = [moves[0]], alpha = -Infinity;
   for (const m of moves){
     const sc = -checkersSearch(checkersMakeMove(st, m), depth - 1, -Infinity, -alpha);
-    if (sc > best){ best = sc; bestMove = m; }
+    if (sc > best + 1e-9){ best = sc; bestMoves = [m]; }
+    else if (Math.abs(sc - best) <= 1e-9) bestMoves.push(m);
     if (sc > alpha) alpha = sc;
   }
-  return bestMove;
+  return bestMoves[Math.floor(Math.random() * bestMoves.length)];
 }
 function checkersGameOver(st){
+  if ((st.halfmove || 0) >= 80) return 'draw';
   const moves = checkersLegalMoves(st);
   if (moves.length === 0) return st.turn === 'r' ? 'b' : 'r';
   let hasR = false, hasB = false;
@@ -2225,7 +2269,9 @@ function breakoutTick(s){
   if (b.vy > 0 && b.y + b.r >= PY && b.y - b.r < PY + 10 && b.x >= s.paddle.x - b.r && b.x <= s.paddle.x + s.paddle.w + b.r){
     const rel = Math.max(-1, Math.min(1, (b.x - (s.paddle.x + s.paddle.w / 2)) / (s.paddle.w / 2)));
     const sp = Math.max(3.4, Math.hypot(b.vx, b.vy));
-    b.vx = rel * sp * 0.85; b.vy = -Math.sqrt(Math.max(4, sp * sp - b.vx * b.vx));
+    b.vx = rel * sp * 0.85;
+    if (Math.abs(b.vx) < 0.9) b.vx = (rel !== 0 ? Math.sign(rel) : (s.broken % 2 ? 1 : -1)) * 0.9;
+    b.vy = -Math.sqrt(Math.max(4, sp * sp - b.vx * b.vx));
     b.y = PY - b.r;
   }
   for (const br of s.bricks){
@@ -2286,8 +2332,8 @@ function pongTick(s){
   b.x += b.vx; b.y += b.vy;
   if (b.y < 6){ b.y = 6; b.vy = Math.abs(b.vy); }
   if (b.y > s.h - 6){ b.y = s.h - 6; b.vy = -Math.abs(b.vy); }
-  if (b.vx < 0 && b.x - 6 <= 16 && b.x > 4 && b.y >= s.py - 6 && b.y <= s.py + s.ph + 6){ b.x = 22; b.vx = Math.abs(b.vx) * 1.04; b.vy += (b.y - (s.py + s.ph / 2)) * 0.04; }
-  if (b.vx > 0 && b.x + 6 >= s.w - 16 && b.x < s.w - 4 && b.y >= s.ay - 6 && b.y <= s.ay + s.ph + 6){ b.x = s.w - 22; b.vx = -Math.abs(b.vx) * 1.04; b.vy += (b.y - (s.ay + s.ph / 2)) * 0.04; }
+  if (b.vx < 0 && b.x - 6 <= 16 && b.x > 4 && b.y >= s.py - 6 && b.y <= s.py + s.ph + 6){ b.x = 22; b.vx = Math.min(12, Math.abs(b.vx) * 1.04); b.vy += (b.y - (s.py + s.ph / 2)) * 0.04; }
+  if (b.vx > 0 && b.x + 6 >= s.w - 16 && b.x < s.w - 4 && b.y >= s.ay - 6 && b.y <= s.ay + s.ph + 6){ b.x = s.w - 22; b.vx = -Math.min(12, Math.abs(b.vx) * 1.04); b.vy += (b.y - (s.ay + s.ph / 2)) * 0.04; }
   b.vy = Math.max(-6, Math.min(6, b.vy));
   if (b.x < -12){ s.cpuScore++; if (s.cpuScore >= 7){ s.over = true; s.winner = 'cpu'; } else pongResetBall(s, false); }
   else if (b.x > s.w + 12){ s.playerScore++; if (s.playerScore >= 7){ s.over = true; s.winner = 'player'; } else pongResetBall(s, true); }
@@ -2447,7 +2493,8 @@ function spaceTick(s){
 function doodleCreate(){
   const plats = [{ x: 150, y: 440, w: 60, kind: 'normal' }];
   for (let i = 1; i < 9; i++) plats.push({ x: Math.random() * 300, y: 440 - i * 56, w: 60, kind: 'normal' });
-  return { w:360, h:480, x:180, y:404, vx:0, vy:-9.5, plats, monsters:[], holes:[], camY:0, minY:404, score:0, bonus:0, alive:true, deathCause:null, lastStomp:null };
+  return { w:360, h:480, x:180, y:404, vx:0, vy:-9.5, plats, monsters:[], holes:[], camY:0, minY:404, score:0, bonus:0, alive:true, deathCause:null, lastStomp:null,
+           genPrevKind:'normal', genPrevCx:plats[plats.length-1].x+30, genPrevY:plats[plats.length-1].y };
 }
 function doodleTick(s, move){
   if (!s.alive) return s;
@@ -2496,11 +2543,50 @@ function doodleTick(s, move){
   let genGuard = 0;
   while (topY > s.camY - 60 && genGuard++ < 40){
     topY -= 55 + Math.random() * 16;
-    const np = { x: Math.random() * (s.w - 60), y: topY, w: 60, kind: Math.random() < 0.18 ? 'break' : 'normal' };
+    /* Reachable-chain guarantee (jump height is ~173px, rows are 55–71px
+       apart): never two breakables in a row, so normal platforms are at
+       most ~142px apart vertically and always reachable. A monster never
+       guards the critical normal platform right after a breakable, and a
+       black hole is shifted away from the jump column of the platforms
+       around it — hazards can threaten the path, never remove it. */
+    let kind = Math.random() < 0.18 ? 'break' : 'normal';
+    if (kind === 'break' && s.genPrevKind === 'break') kind = 'normal';
+    const np = { x: Math.random() * (s.w - 60), y: topY, w: 60, kind };
+    /* A platform generated above an existing black hole must not land
+       right under it — the hole would block the platform's landing zone
+       and strand the player bouncing below it. Shift the platform clear. */
+    const wrapDist = (a, b) => { const d = Math.abs(a - b); return Math.min(d, s.w - d); };
+    {
+      let bestX = np.x, bestClear = -1;
+      for (let tries = 0; tries < 10; tries++){
+        const candX = (np.x + tries * 30) % (s.w - 60);
+        let clear = 999;
+        for (const hz of s.holes) if (hz.y < np.y && np.y - hz.y < 85) clear = Math.min(clear, wrapDist(hz.x, candX + 30));
+        if (clear > bestClear){ bestClear = clear; bestX = candX; }
+        if (clear >= 64) break;
+      }
+      np.x = bestX;
+    }
     s.plats.push(np);
     const roll = Math.random();
-    if (roll < 0.11) s.monsters.push({ x: np.x + np.w / 2, y: topY - 15, r: 13, alive: true });
-    else if (roll < 0.17) s.holes.push({ x: 30 + Math.random() * (s.w - 60), y: topY - 64 - Math.random() * 30, r: 16 });
+    if (roll < 0.11 && kind === 'normal' && s.genPrevKind === 'normal'){
+      s.monsters.push({ x: np.x + np.w / 2, y: topY - 15, r: 13, alive: true });
+    } else if (roll < 0.17){
+      let hx = 30 + Math.random() * (s.w - 60);
+      const hy = topY - 64 - Math.random() * 30;
+      const wrapD = (a, b) => { let d = Math.abs(a - b); return Math.min(d, s.w - d); };
+      /* Keep the hole out of the jump column of every existing platform
+         below it (the arc up from those platforms must stay flyable). */
+      let clear = false;
+      for (let tries = 0; tries < 15; tries++){
+        const clash = s.plats.some(p => p.y >= hy && p.y - hy < 195 && wrapD(hx, p.x + 30) < 56);
+        if (!clash){ clear = true; break; }
+        hx = (hx + 24) % s.w;
+      }
+      // No clear spot: skip this hole rather than block a jump column.
+      if (clear) s.holes.push({ x: hx, y: hy, r: 16 });
+    }
+    s.genPrevKind = kind; s.genPrevCx = np.x + 30; s.genPrevY = topY;
   }
   if (s.y > s.camY + s.h + 10) s.alive = false;
   return s;
@@ -2526,7 +2612,7 @@ function stackDrop(s){
   s.score++;
   // Difficulty ramp: the per-drop speed-up itself grows every 8 blocks,
   // so a tall tower moves much faster than the old flat +0.16/drop.
-  s.speed += 0.176 + Math.floor(s.score / 8) * 0.05;
+  s.speed = Math.min(13, s.speed + 0.176 + Math.floor(s.score / 8) * 0.05);
   s.cur = { x: s.cur.dir > 0 ? 0 : s.w - (end - start), w: end - start, dir: s.cur.dir };
   return s;
 }
@@ -2758,11 +2844,10 @@ function c4Winner(b){
   return b.every(x => x) ? { winner: -1, cells: [] } : null; // -1 = draw
 }
 function c4LegalCols(b){ const out = []; for (let c = 0; c < 7; c++) if (c4DropRow(b, c) >= 0) out.push(c); return out; }
-function c4WindowScore(window, player){
+function c4WindowScore(a, b2, c, d, player){
   const opp = player === 1 ? 2 : 1;
-  const mine = window.filter(v => v === player).length;
-  const theirs = window.filter(v => v === opp).length;
-  const empty = window.filter(v => v === 0).length;
+  let mine = 0, theirs = 0, empty = 0;
+  for (const v of [a, b2, c, d]){ if (v === player) mine++; else if (v === opp) theirs++; else empty++; }
   if (mine === 4) return 100000;
   if (mine === 3 && empty === 1) return 132;
   if (mine === 2 && empty === 2) return 12;
@@ -2770,31 +2855,59 @@ function c4WindowScore(window, player){
   if (theirs === 4) return -100000;
   return 0;
 }
+// Did the disc just placed at idx complete a four?
+function c4WinAt(b, idx){
+  const v = b[idx]; if (!v) return false;
+  const r = Math.floor(idx / 7), c = idx % 7;
+  for (const [dr, dc] of [[0, 1], [1, 0], [1, 1], [1, -1]]){
+    let n = 1;
+    for (const sgn of [1, -1]){
+      let rr = r + dr * sgn, cc = c + dc * sgn;
+      while (rr >= 0 && rr < 6 && cc >= 0 && cc < 7 && b[rr * 7 + cc] === v){ n++; rr += dr * sgn; cc += dc * sgn; }
+    }
+    if (n >= 4) return true;
+  }
+  return false;
+}
+const C4_COL_ORDER = [3, 2, 4, 1, 5, 0, 6]; // centre-first: much better alpha-beta pruning
 function c4ScoreBoard(b, player){
   let s = 0;
   for (let r = 0; r < 6; r++){ // horizontal + center bonus
-    for (let c = 0; c < 4; c++) s += c4WindowScore([b[r*7+c], b[r*7+c+1], b[r*7+c+2], b[r*7+c+3]], player);
+    for (let c = 0; c < 4; c++) s += c4WindowScore(b[r*7+c], b[r*7+c+1], b[r*7+c+2], b[r*7+c+3], player);
     if (b[r * 7 + 3] === player) s += 9;
   }
-  for (let c = 0; c < 7; c++) for (let r = 0; r < 3; r++) s += c4WindowScore([b[r*7+c], b[(r+1)*7+c], b[(r+2)*7+c], b[(r+3)*7+c]], player);
-  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) s += c4WindowScore([b[r*7+c], b[(r+1)*7+c+1], b[(r+2)*7+c+2], b[(r+3)*7+c+3]], player);
-  for (let r = 3; r < 6; r++) for (let c = 0; c < 4; c++) s += c4WindowScore([b[r*7+c], b[(r-1)*7+c+1], b[(r-2)*7+c+2], b[(r-3)*7+c+3]], player);
+  for (let c = 0; c < 7; c++) for (let r = 0; r < 3; r++) s += c4WindowScore(b[r*7+c], b[(r+1)*7+c], b[(r+2)*7+c], b[(r+3)*7+c], player);
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) s += c4WindowScore(b[r*7+c], b[(r+1)*7+c+1], b[(r+2)*7+c+2], b[(r+3)*7+c+3], player);
+  for (let r = 3; r < 6; r++) for (let c = 0; c < 4; c++) s += c4WindowScore(b[r*7+c], b[(r-1)*7+c+1], b[(r-2)*7+c+2], b[(r-3)*7+c+3], player);
   return s;
 }
-function c4Minimax(b, depth, alpha, beta, maximizing, player){
-  const w = c4Winner(b);
-  if (w){ if (w.winner === player) return 1000000 + depth; if (w.winner === -1) return 0; return -1000000 - depth; }
+function c4Minimax(b, depth, alpha, beta, maximizing, player, lastIdx){
+  if (lastIdx >= 0 && c4WinAt(b, lastIdx)){
+    return b[lastIdx] === player ? 1000000 + depth : -1000000 - depth;
+  }
   if (depth === 0) return c4ScoreBoard(b, player);
-  const cols = c4LegalCols(b);
   const side = maximizing ? player : (player === 1 ? 2 : 1);
+  let any = false;
   if (maximizing){
     let best = -Infinity;
-    for (const c of cols){ const nb = b.slice(); nb[c4DropRow(nb, c) * 7 + c] = side; best = Math.max(best, c4Minimax(nb, depth - 1, alpha, beta, false, player)); alpha = Math.max(alpha, best); if (alpha >= beta) break; }
-    return best;
+    for (const c of C4_COL_ORDER){
+      const r = c4DropRow(b, c); if (r < 0) continue; any = true;
+      const idx = r * 7 + c; b[idx] = side;
+      best = Math.max(best, c4Minimax(b, depth - 1, alpha, beta, false, player, idx));
+      b[idx] = 0;
+      alpha = Math.max(alpha, best); if (alpha >= beta) break;
+    }
+    return any ? best : 0; // full board = draw
   }
   let best = Infinity;
-  for (const c of cols){ const nb = b.slice(); nb[c4DropRow(nb, c) * 7 + c] = side; best = Math.min(best, c4Minimax(nb, depth - 1, alpha, beta, true, player)); beta = Math.min(beta, best); if (alpha >= beta) break; }
-  return best;
+  for (const c of C4_COL_ORDER){
+    const r = c4DropRow(b, c); if (r < 0) continue; any = true;
+    const idx = r * 7 + c; b[idx] = side;
+    best = Math.min(best, c4Minimax(b, depth - 1, alpha, beta, true, player, idx));
+    b[idx] = 0;
+    beta = Math.min(beta, best); if (alpha >= beta) break;
+  }
+  return any ? best : 0;
 }
 // CPU is player 2. difficulty: 'easy' | 'medium' | 'impossible'
 function c4BestMove(b, difficulty){
@@ -2809,13 +2922,27 @@ function c4BestMove(b, difficulty){
     for (const c of cols){ const nb = b.slice(); nb[c4DropRow(nb, c) * 7 + c] = 1; const w = c4Winner(nb); if (w && w.winner === 1) return c; }
     if (difficulty === 'easy') return cols[Math.floor(Math.random() * cols.length)];
     // medium: shallow minimax (depth 3)
-    let best = -Infinity, bestCol = cols[0];
-    for (const c of cols){ const nb = b.slice(); nb[c4DropRow(nb, c) * 7 + c] = 2; const sc = c4Minimax(nb, 3, -Infinity, Infinity, false, 2); if (sc > best){ best = sc; bestCol = c; } }
+    let best = -Infinity, bestCol = cols[0], alpha = -Infinity;
+    for (const c of C4_COL_ORDER){
+      const r = c4DropRow(b, c); if (r < 0) continue;
+      const idx = r * 7 + c; b[idx] = 2;
+      const sc = c4Minimax(b, 3, alpha, Infinity, false, 2, idx);
+      b[idx] = 0;
+      if (sc > best){ best = sc; bestCol = c; }
+      alpha = Math.max(alpha, best);
+    }
     return bestCol;
   }
   // impossible: depth 6 minimax
-  let best = -Infinity, bestCol = cols[0];
-  for (const c of cols){ const nb = b.slice(); nb[c4DropRow(nb, c) * 7 + c] = 2; const sc = c4Minimax(nb, 6, -Infinity, Infinity, false, 2); if (sc > best){ best = sc; bestCol = c; } }
+  let best = -Infinity, bestCol = cols[0], alpha = -Infinity;
+  for (const c of C4_COL_ORDER){
+    const r = c4DropRow(b, c); if (r < 0) continue;
+    const idx = r * 7 + c; b[idx] = 2;
+    const sc = c4Minimax(b, 6, alpha, Infinity, false, 2, idx);
+    b[idx] = 0;
+    if (sc > best){ best = sc; bestCol = c; }
+    alpha = Math.max(alpha, best);
+  }
   return bestCol;
 }
 
@@ -2968,10 +3095,13 @@ function duelResetRound(s){
   duelPlaceFood(s);
 }
 function duelPlaceFood(s){
-  while (true){
+  for (let tries = 0; tries < 10000; tries++){
     const f = { x: Math.floor(Math.random() * s.w), y: Math.floor(Math.random() * s.h) };
     if (!s.snakes.some(sn => sn.some(p => p.x === f.x && p.y === f.y))){ s.food = f; return; }
   }
+  // Board effectively full: take the first free cell, else leave food put.
+  for (let y = 0; y < s.h; y++) for (let x = 0; x < s.w; x++)
+    if (!s.snakes.some(sn => sn.some(p => p.x === x && p.y === y))){ s.food = { x, y }; return; }
 }
 function duelSetDir(s, i, x, y){
   const d = s.dirs[i];
@@ -3065,10 +3195,18 @@ function hockeyTick(s, in1, in2){
       if (sp > max){ pk.vx = pk.vx / sp * max; pk.vy = pk.vy / sp * max; }
     }
   }
-  if (pk.y < -s.puckR){ // P1 (bottom) scored in top goal
+  // Paddle contact must never pin the puck outside the arena.
+  pk.x = Math.max(s.puckR, Math.min(s.w - s.puckR, pk.x));
+  if (!(Math.abs(pk.x - s.w / 2) < s.goalW / 2)){
+    pk.y = Math.max(s.puckR, Math.min(s.h - s.puckR, pk.y));
+  }
+  // Anti-stall: a puck that has basically stopped gets nudged back into play.
+  if (Math.hypot(pk.vx, pk.vy) < 0.35){ s.stallT = (s.stallT || 0) + 1; } else s.stallT = 0;
+  if (s.stallT > 240){ s.stallT = 0; pk.vy = pk.y < s.h / 2 ? 2.6 : -2.6; pk.vx = (Math.random() * 2 - 1) * 1.5; }
+  if (pk.y <= -s.puckR){ // P1 (bottom) scored in top goal
     s.scores[0]++;
     if (s.scores[0] >= 7){ s.over = true; s.winner = 0; } else hockeyResetPuck(s, 1);
-  } else if (pk.y > s.h + s.puckR){
+  } else if (pk.y >= s.h + s.puckR){
     s.scores[1]++;
     if (s.scores[1] >= 7){ s.over = true; s.winner = 1; } else hockeyResetPuck(s, -1);
   }
@@ -3113,7 +3251,7 @@ function raceTick(s, inputs){
     let d = theta - car.lastTheta;
     while (d > Math.PI) d -= Math.PI * 2;
     while (d < -Math.PI) d += Math.PI * 2;
-    car.prog += d;
+    if (on) car.prog += d;
     car.lastTheta = theta;
     const laps = Math.floor(car.prog / (Math.PI * 2));
     if (laps > car.laps){
@@ -3263,15 +3401,17 @@ function revEval(b, player){
 function revSearch(b, player, root, depth, alpha, beta){
   const moves = revLegalMoves(b, player);
   const opp = 3 - player;
-  if (depth === 0 || (moves.length === 0 && revLegalMoves(b, opp).length === 0)){
-    if (moves.length === 0 && revLegalMoves(b, opp).length === 0){
+  if (moves.length === 0){
+    if (revLegalMoves(b, opp).length === 0){
       const [n1, n2] = revCount(b);
       const diff = root === 1 ? n1 - n2 : n2 - n1;
       return diff * 10 + revEval(b, root) * 0.01;
     }
-    return revEval(b, root);
+    if (depth === 0) return revEval(b, root);
+    return revSearch(b, opp, root, depth - 1, alpha, beta); // pass
   }
-  if (moves.length === 0) return revSearch(b, opp, root, depth - 1, alpha, beta); // pass
+  if (depth === 0) return revEval(b, root);
+  moves.sort((x, y) => REV_WEIGHTS[y] - REV_WEIGHTS[x]); // corners first: better pruning
   if (player === root){
     let best = -Infinity;
     for (const m of moves){ best = Math.max(best, revSearch(revApply(b, player, m), opp, root, depth - 1, alpha, beta)); alpha = Math.max(alpha, best); if (beta <= alpha) break; }
@@ -3294,10 +3434,12 @@ function revBestMove(b, player, difficulty){
   const empties = b.filter(v => !v).length;
   let depth = difficulty === 'medium' ? 4 : 6;
   if (difficulty === 'impossible' && empties <= 10) depth = empties; // exact endgame solve
-  let best = -Infinity, pick = moves[0];
+  moves.sort((x, y) => REV_WEIGHTS[y] - REV_WEIGHTS[x]);
+  let best = -Infinity, pick = moves[0], alpha = -Infinity;
   for (const m of moves){
-    const sc = revSearch(revApply(b, player, m), 3 - player, player, depth - 1, -Infinity, Infinity);
+    const sc = revSearch(revApply(b, player, m), 3 - player, player, depth - 1, alpha, Infinity);
     if (sc > best){ best = sc; pick = m; }
+    alpha = Math.max(alpha, best);
   }
   return pick;
 }
@@ -3665,7 +3807,7 @@ function dinoTick(s, inp){
   if (--s.spawnIn <= 0){
     const bird = Math.random() < 0.28 && s.dist > 900;
     s.obstacles.push({ x: s.w + 30, w: bird ? 34 : 18 + Math.random() * 22, h: bird ? 16 : 26 + Math.random() * 22, bird, by: bird ? 42 : 0 });
-    s.spawnIn = dinoSpawnBase(s.dist, s.speed) + Math.random() * 55;
+    s.spawnIn = Math.max(34, dinoSpawnBase(s.dist, s.speed) + Math.random() * 55);
   }
   for (const o of s.obstacles) o.x -= s.speed;
   s.obstacles = s.obstacles.filter(o => o.x + o.w > -10);
@@ -3878,16 +4020,25 @@ function sudokuGenerate(difficulty, seed){
   const order = Array.from({ length: 81 }, (_, i) => i);
   for (let k = order.length - 1; k > 0; k--){ const j = Math.floor(rng() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; }
   let givens = 81;
-  for (const idx of order){
-    if (givens <= target) break;
-    // remove in symmetric pairs to keep it pretty (falls back to single removal)
-    const mirror = 80 - idx;
-    const cells = mirror !== idx && puzzle[mirror] ? [idx, mirror] : [idx];
+  const tryRemove = cells => {
     const saved = cells.map(ci => puzzle[ci]);
     cells.forEach(ci => { puzzle[ci] = 0; });
-    const test = puzzle.slice();
-    if (sudokuCountSolutions(test, 2) !== 1){ cells.forEach((ci, k) => { puzzle[ci] = saved[k]; }); }
-    else givens -= cells.length;
+    if (sudokuCountSolutions(puzzle.slice(), 2) !== 1){ cells.forEach((ci, k) => { puzzle[ci] = saved[k]; }); return false; }
+    givens -= cells.length;
+    return true;
+  };
+  for (const idx of order){
+    if (givens <= target) break;
+    if (!puzzle[idx]) continue; // already removed as another cell's mirror
+    // remove in symmetric pairs to keep it pretty
+    const mirror = 80 - idx;
+    const cells = mirror !== idx && puzzle[mirror] && givens - 2 >= target ? [idx, mirror] : [idx];
+    tryRemove(cells);
+  }
+  // Second pass: single removals to reach the target givens count.
+  for (const idx of order){
+    if (givens <= target) break;
+    if (puzzle[idx]) tryRemove([idx]);
   }
   return { puzzle, solution, givens };
 }
@@ -3955,9 +4106,11 @@ function wordleEvaluate(guess, answer){
 function wordleCreate(answer){
   return { answer: answer || WORDLE_WORDS[Math.floor(Math.random() * WORDLE_WORDS.length)], guesses: [], evals: [], cur: '', over: false, won: false };
 }
+const WORDLE_GUESSES = new Set([...WORDLE_WORDS, 'about','above','abuse','actor','acute','admit','adopt','adore','adult','after','again','agent','agile','agree','ahead','aisle','alarm','album','alert','alien','align','alike','alive','alley','allow','alone','aloud','alpha','altar','alter','amber','amend','ample','amuse','angel','anger','angle','angry','ankle','annoy','anvil','apart','apply','apron','arbor','arena','argue','arise','armed','armor','aroma','arose','array','arrow','arson','ashen','aside','aspen','asset','atlas','atone','attic','audio','audit','aunty','avail','avert','avoid','await','awake','award','aware','awful','awoke','axiom','azure','bacon','badge','badly','bagel','baker','balmy','banal','banjo','barge','baron','basal','basic','basil','basin','basis','bathe','baton','bawdy','bayou','beady','beard','beast','beech','beefy','began','begin','begun','beige','being','belch','belle','belly','below','bench','beret','berry','berth','beset','bevel','bible','bicep','biddy','bidet','bigot','biker','bilge','billy','bingo','binge','biome','birch','birth','bison','black','blade','blame','blank','blare','blast','blaze','bleak','bleat','bleed','blend','bless','blimp','blind','blink','bliss','blitz','bloat','block','bloke','blond','blood','blots','blown','blues','bluff','blunt','blurt','blush','board','boast','bobby','bogey','bogus','bonus','booby','boost','booth','booty','booze','borne','bosom','bossy','botch','bough','bound','bowel','boxer','brace','braid','brain','brake','brand','brash','brass','bravo','brawl','brawn','bread','break','breed','briar','bribe','brick','bride','brief','brine','bring','brink','briny','brisk','broad','broil','broke','brood','brook','broom','broth','brown','brunt','brush','brute','buddy','budge','bugle','build','built','bulge','bulky','bully','bunch','bunny','burly','burnt','burst','bushy','busty','butte','buxom','buyer','bylaw','cabal','cabin','cable','cacao','cache','cadet','cagey','cairn','camel','cameo','canal','canny','canoe','canon','caper','carat','cargo','carol','carry','carte','carve','caste','catch','cater','catty','caulk','cause','cease','cedar','cello','cense','chafe','chaff','chain','chair','chalk','champ','chant','chaos','chard','charm','chart','chase','chasm','cheap','cheat','check','cheek','cheer','chess','chest','chewy','chick','chide','chief','child','chili','chill','chime','chimp','china','chink','chirp','chive','chock','choir','choke','chomp','chord','chore','chose','chuck','chunk','churn','chute','cider','cigar','cinch','circa','civic','civil','claim','clamp','clang','clank','clash','clasp','class','clave','claws','clean','clear','cleat','cleft','clerk','click','cliff','climb','cling','clink','clint','cloak','clock','clone','close','cloth','cloud','clout','clove','clown','cluck','clump','clung','coach','coast','cobra','cocoa','codas','codex','cogon','coign','coins','coirs','cokes','colas','colds','coles','colic','colin','colls','colon','color','colts','comas','combe','combs','comed','comer','comes','comfy','comic','comma','comps','conch','condo','cones','conga','conic','conks','conns','const','conta','conte','conto','cooch','cooed','cooee','cooer','cooky','cools','coomb','coons','coops','coopt','coots','copal','coped','copen','coper','copes','copra','copse','coral','corby','cords','cored','corer','cores','corgi','coria','corio','corky','corls','corns','cornu','corny']);
 function wordleSubmit(s){
   if (s.over || s.cur.length !== 5) return null;
   const g = s.cur.toLowerCase();
+  if (!WORDLE_GUESSES.has(g)) return 'invalid';
   const ev = wordleEvaluate(g, s.answer);
   s.guesses.push(g); s.evals.push(ev); s.cur = '';
   if (g === s.answer){ s.won = true; s.over = true; }
@@ -4029,13 +4182,17 @@ function copterCreate(seed){
   return s;
 }
 function copterTopAt(s, worldX){
+  if (s.topBase === undefined) s.topBase = 0;
   const idx = Math.max(0, Math.floor(worldX / 8));
-  while (s.tops.length <= idx + 2){
+  while (s.topBase + s.tops.length <= idx + 2){
     let top = s.tops[s.tops.length - 1] + (s.rng() * 2 - 1) * 13;
     top = Math.max(16, Math.min(210, top));
     s.tops.push(top);
   }
-  return s.tops[idx];
+  // Prune terrain far behind the camera so the array stays bounded.
+  const drop = Math.min(s.tops.length - 60, Math.max(0, Math.floor((s.camX - 400) / 8) - s.topBase));
+  if (drop > 0){ s.tops.splice(0, drop); s.topBase += drop; }
+  return s.tops[Math.max(0, idx - s.topBase)];
 }
 function copterTick(s, holding){
   if (s.over) return s;
@@ -4731,6 +4888,7 @@ let currentDiff = 'medium';  // 'easy' | 'medium' | 'impossible'
 function showScreen(id){
   stopActiveGames();
   clearOnlineFlags();
+  if (id === 'screen-home' && window.__hubRefreshSolved) window.__hubRefreshSolved();
   ['screen-home', 'screen-difficulty', 'game-chess', 'game-checkers', 'game-ttt', 'game-c4', 'game-snake', 'game-flappy', 'game-breakout', 'game-pong', 'game-space', 'game-doodle', 'game-stack', 'game-g2048', 'game-mines', 'game-memory', 'game-simon', 'game-puzzle15', 'game-hangman', 'game-whack', 'game-reversi', 'game-sudoku', 'game-tanks', 'game-tron', 'game-snakeduel', 'game-hockey', 'game-racing', 'game-dots', 'game-battleship', 'game-tetris', 'game-asteroids', 'game-pacman', 'game-frogger', 'game-dino', 'game-cube', 'game-maze', 'game-wordle', 'game-fruit', 'game-copter', 'game-voxel', 'game-rail', 'game-kart', 'game-turbo', 'game-moto', 'game-laninfo', 'game-u3d', 'game-megapack', 'game-sw-piano', 'game-sw-drums', 'game-sw-paint', 'game-sw-pixel', 'game-sw-seq', 'game-sw-calc', 'game-jewel', 'game-bubble', 'game-td', 'game-pinball', 'game-pool', 'game-solitaire', 'game-blackjack', 'game-yacht', 'game-mastermind', 'game-lightsout', 'game-flow', 'game-nonogram', 'game-wordsearch', 'game-golf', 'game-coinquest', 'game-megapack2', 'game-blitzpack', 'game-leaderboards', 'screen-online'].forEach(s => {
     $(s).classList.toggle('active', s === id);
   });
@@ -4893,9 +5051,17 @@ document.querySelectorAll('#screen-home .tile').forEach(t => {
 });
 function hubSearch(q){
   q = (q || '').trim().toLowerCase();
+  /* Pack tiles render lazily as you scroll; a search must find games that
+     have not rendered yet, so render any category that could match. */
+  if (q && window.__hubRenderForSearch) window.__hubRenderForSearch(q);
   document.querySelectorAll('#screen-home .tile').forEach(t => {
-    const name = (t.dataset.name || '').toLowerCase();
+    const name = (t.dataset.search || t.dataset.name || '').toLowerCase();
     t.style.display = (!q || name.includes(q)) ? '' : 'none';
+  });
+  document.querySelectorAll('#screen-home .hub-cat-block').forEach(block => {
+    let any = false;
+    block.querySelectorAll('.tile').forEach(t => { if (t.style.display !== 'none') any = true; });
+    block.style.display = any ? '' : 'none';
   });
   document.querySelectorAll('#screen-home .hub-section').forEach(sec => {
     let any = false;
@@ -4909,10 +5075,12 @@ $('hub-search').addEventListener('input', e => hubSearch(e.target.value));
 /* ---------------- Chess UI ---------------- */
 const ChessUI = {
   st: chessInitialState(), selected: -1, legal: [], targets: new Map(),
-  history: [], capYou: [], capCpu: [], over: false, lastMove: null, online: null,
+  history: [], capYou: [], capCpu: [], over: false, lastMove: null, online: null, posCounts: {},
+  posKey(){ return this.st.b.map(p => p || '.').join('') + this.st.turn; },
   reset(){
     this.st = chessInitialState(); this.selected = -1; this.legal = []; this.targets = new Map();
     this.history = []; this.capYou = []; this.capCpu = []; this.over = false; this.lastMove = null;
+    this.posCounts = {}; this.posCounts[this.posKey()] = 1;
     this.render(); this.setStatus(this.online ? (this.online.my === 'w' ? 'Your move.' : 'Waiting for opponent…') : 'Your move.');
   },
   setStatus(t){ $('chess-status').textContent = t; },
@@ -4966,6 +5134,9 @@ const ChessUI = {
     const captured = m.epCapture ? (this.st.turn === 'w' ? 'p' : 'P') : this.st.b[m.to];
     if (captured){ if (this.st.turn === 'w') this.capYou.push(captured); else this.capCpu.push(captured); }
     this.st = chessMakeMove(this.st, m);
+    this.posCounts = this.posCounts || {};
+    const pk = this.posKey();
+    this.posCounts[pk] = (this.posCounts[pk] || 0) + 1;
     this.history.push(chessMoveLabel(m) + (chessInCheck(this.st.b, this.st.turn) ? '+' : ''));
     this.selected = -1; this.targets = new Map(); this.lastMove = m;
     if (captured) SFX.capture(); else SFX.move();
@@ -4989,8 +5160,17 @@ const ChessUI = {
   },
   finishIfOver(){
     const moves = chessLegalMoves(this.st);
-    if (moves.length > 0) return false;
+    const drawReason = moves.length > 0
+      ? (chessDrawReason(this.st) || ((this.posCounts && this.posCounts[this.posKey()] >= 3) ? 'threefold repetition' : null))
+      : null;
+    if (moves.length > 0 && !drawReason) return false;
     this.over = true;
+    if (drawReason){
+      this.setStatus('Draw — ' + drawReason + '.');
+      EndBanner.show('game-chess', { title: $('chess-status').textContent, again: () => $('chess-new').click() });
+      this.render();
+      return true;
+    }
     if (chessInCheck(this.st.b, this.st.turn)){
       this.setStatus(this.online ? (this.st.turn === this.online.my ? 'Checkmate — your opponent wins.' : 'Checkmate — you win! 🎉') : (this.st.turn === 'w' ? 'Checkmate — the computer wins.' : 'Checkmate — you win! 🎉'));
       if (this.history.length) this.history[this.history.length - 1] += '#';
@@ -5094,7 +5274,7 @@ const CheckersUI = {
     const lr = Math.floor(dest / 8);
     const promotes = !checkersIsKing(piece) && ((piece === 'r' && lr === 0) || (piece === 'b' && lr === 7));
     b[dest] = promotes ? piece.toUpperCase() : piece;
-    this.st = { b, turn: this.st.turn };
+    this.st = { b, turn: this.st.turn, halfmove: this.st.halfmove || 0, _stepProgress: info.capture || !checkersIsKing(piece) };
     if (this.online && !remote) this.online.session.send({ t: 'step', from, to: dest });
     this.lastMove = { from, to: dest };
     // Can the same piece jump again? (Kinging ends the turn.)
@@ -5113,7 +5293,8 @@ const CheckersUI = {
     this.endTurn();
   },
   endTurn(){
-    this.st = { b: this.st.b, turn: this.st.turn === 'r' ? 'b' : 'r' };
+    this.st = { b: this.st.b, turn: this.st.turn === 'r' ? 'b' : 'r',
+      halfmove: this.st._stepProgress ? 0 : (this.st.halfmove || 0) + 1 };
     this.render();
     if (this.finishIfOver()) return;
     if (this.online){
@@ -5139,6 +5320,12 @@ const CheckersUI = {
     const winner = checkersGameOver(this.st);
     if (!winner) return false;
     this.over = true;
+    if (winner === 'draw'){
+      this.setStatus('Draw — no capture or pawn move for 40 moves.');
+      EndBanner.show('game-checkers', { title: $('checkers-status').textContent, again: () => $('checkers-new').click() });
+      this.render();
+      return true;
+    }
     this.setStatus(this.online ? (winner === this.online.my ? 'You win! Your opponent has no moves left. 🎉' : 'Your opponent wins — you have no moves left.') : (winner === 'r' ? 'You win! The computer has no moves left. 🎉' : 'The computer wins — you have no moves left.'));
     { const msg = $('checkers-status').textContent; const yw = msg.includes('You win'); EndBanner.show('game-checkers', { title: msg, win: yw, lose: !yw, again: () => $('checkers-new').click() }); }
     this.render();
@@ -7546,6 +7733,7 @@ const WordleUI = {
     const guess = s.cur;
     const ev = wordleSubmit(s);
     if (!ev) return;
+    if (ev === 'invalid'){ $('wg-status').textContent = '"' + guess.toUpperCase() + '" is not in the word list — try another word.'; return; }
     ev.forEach((res, i) => {
       const ch = guess[i];
       const pri = { exact: 3, present: 2, absent: 1 };
@@ -8193,6 +8381,155 @@ function openNewGame(key){
 }
 document.querySelectorAll('[data-start]').forEach(btn => btn.addEventListener('click', () => openNewGame(btn.dataset.start)));
 
+/* ===== ALL 1,250 GAMES ON THE MAIN PAGE =====
+   Every game gets its own tile: 57 hub games (static HTML above) + 9 WebGL
+   3D games + 500 Mega Pack + 600 Mega Pack 2 + 84 Blitz Pack instances.
+   Pack category tiles render lazily (IntersectionObserver) so 1,250 SVG
+   tiles never slow first paint; search renders matching categories on
+   demand. Clicking a tile goes straight into that game/instance. */
+const HUB_3D_GAMES = [
+  { id:'runner', name:'3D Endless Runner' }, { id:'racer', name:'3D Racer' },
+  { id:'flyer', name:'Ring Flyer' }, { id:'maze', name:'FPS Maze' },
+  { id:'snake', name:'3D Snake' }, { id:'jumper', name:'Cube Jumper 3D' },
+  { id:'shooter', name:'Target Shooter 3D' }, { id:'pong', name:'3D Pong' },
+  { id:'bowling', name:'Bowling 3D' }
+];
+const HUB_MP1_CATS = [
+  { id:'maze', name:'Maze Escape' }, { id:'sudoku', name:'Sudoku' },
+  { id:'mines', name:'Minesweeper' }, { id:'memory', name:'Memory Match' },
+  { id:'sliding', name:'Sliding Puzzle' }, { id:'snake', name:'Snake Arena' },
+  { id:'word', name:'Word Scramble' }, { id:'target', name:'Target Rush' },
+  { id:'stack', name:'Stack Challenge' }, { id:'simon', name:'Simon Sequence' }
+];
+function hubReadSolved(key){ try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { return {}; } }
+const HUB_PACKS = [
+  { key:'mp', title:'Mega Pack', per:50, artPrefix:'mp-', container:'hub-cats-mp',
+    cats: () => HUB_MP1_CATS,
+    isSolved: (ci, inst, cat) => !!hubReadSolved('megapack_solved_v1')[ci + '-' + inst],
+    open: (ci, inst) => { showScreen('game-megapack'); window.MP.launch(ci, inst); activeCleanup = () => window.MP.stop(); } },
+  { key:'mp2', title:'Mega Pack 2', per:50, artPrefix:'m2-', container:'hub-cats-mp2',
+    cats: () => window.MP2.CATEGORIES,
+    isSolved: (ci, inst, cat) => { const s = hubReadSolved('megapack2_solved_v1'); return !!(s[cat.id] && s[cat.id][inst]); },
+    open: (ci, inst) => { showScreen('game-megapack2'); window.MP2.launch(ci, inst); activeCleanup = () => window.MP2.stop(); } },
+  { key:'bz', title:'Blitz Pack', per:7, artPrefix:'bz-', container:'hub-cats-bz',
+    cats: () => window.BZ.CATEGORIES,
+    isSolved: (ci, inst, cat) => { const s = hubReadSolved('blitzpack_solved_v1'); return !!(s[cat.id] && s[cat.id][inst]); },
+    open: (ci, inst) => { showScreen('game-blitzpack'); window.BZ.launch(ci, inst); activeCleanup = () => window.BZ.stop(); } }
+];
+const hubCatBlocks = []; // {pack, ci, cat, block, tilesEl, rendered}
+function hubRenderCatTiles(entry){
+  if (entry.rendered) return;
+  entry.rendered = true;
+  const { pack, ci, cat, tilesEl } = entry;
+  const frag = document.createDocumentFragment();
+  for (let inst = 1; inst <= pack.per; inst++){
+    const name = cat.name + ' #' + inst;
+    const b = document.createElement('button');
+    b.className = 'tile game-tile';
+    b.dataset.name = name;
+    b.dataset.search = (pack.title + ' ' + name).toLowerCase();
+    b.dataset.packTile = pack.key;
+    b.dataset.ci = ci;
+    b.dataset.inst = inst;
+    const solved = pack.isSolved(ci, inst, cat);
+    if (solved) b.classList.add('solved');
+    b.innerHTML = '<span class="pic">' + (TILE_ART[pack.artPrefix + cat.id] || '') + '</span>' +
+      '<span class="tname">' + name + '</span>' +
+      (solved ? '<span class="done-badge">✓ solved</span>' : '');
+    frag.appendChild(b);
+  }
+  tilesEl.appendChild(frag);
+}
+window.__hubRenderForSearch = function(q){
+  for (const entry of hubCatBlocks){
+    if (entry.rendered) continue;
+    const hay = (entry.pack.title + ' ' + entry.cat.name).toLowerCase();
+    if (hay.includes(q) || q.includes('#')) hubRenderCatTiles(entry);
+  }
+};
+window.__hubRefreshSolved = function(){
+  for (const entry of hubCatBlocks){
+    if (!entry.rendered) continue;
+    entry.tilesEl.querySelectorAll('.tile').forEach(t => {
+      const solved = entry.pack.isSolved(entry.ci, +t.dataset.inst, entry.cat);
+      t.classList.toggle('solved', solved);
+      let badge = t.querySelector('.done-badge');
+      if (solved && !badge){
+        badge = document.createElement('span');
+        badge.className = 'done-badge';
+        badge.textContent = '✓ solved';
+        t.appendChild(badge);
+      } else if (!solved && badge) badge.remove();
+    });
+  }
+};
+window.__buildAllGamesHub = function(){
+  if (window.__hubBuilt) return;
+  window.__hubBuilt = true;
+  /* Mark the 57 static hub game tiles (Software tiles are not games). */
+  document.querySelectorAll('#screen-home .hub-section .tile').forEach(t => {
+    if (!t.closest('#hub-sec-3d') && !t.closest('#hub-sec-mp') && !t.closest('#hub-sec-mp2') && !t.closest('#hub-sec-bz') &&
+        !['sw-piano','sw-drums','sw-paint','sw-pixel','sw-seq','sw-calc','laninfo','leaderboards'].includes(t.dataset.start))
+      t.classList.add('game-tile');
+  });
+  /* 9 WebGL 3D game tiles. */
+  const tiles3d = $('hub-tiles-3d');
+  for (const g of HUB_3D_GAMES){
+    const b = document.createElement('button');
+    b.className = 'tile game-tile';
+    b.dataset.name = g.name;
+    b.dataset.search = ('3d games ' + g.name).toLowerCase();
+    b.dataset.u3dTile = g.id;
+    b.innerHTML = '<span class="pic">' + (TILE_ART['u3d-' + g.id] || '') + '</span><span class="tname">' + g.name + '</span>';
+    tiles3d.appendChild(b);
+  }
+  /* Pack category blocks (tiles lazy-rendered). */
+  for (const pack of HUB_PACKS){
+    const container = $(pack.container);
+    pack.cats().forEach((cat, ci) => {
+      const block = document.createElement('div');
+      block.className = 'hub-cat-block';
+      const head = document.createElement('div');
+      head.className = 'hub-cat';
+      head.innerHTML = cat.name + ' <span class="hub-cat-n">— ' + pack.per + ' games</span>';
+      const tilesEl = document.createElement('div');
+      tilesEl.className = 'tiles';
+      block.appendChild(head);
+      block.appendChild(tilesEl);
+      container.appendChild(block);
+      hubCatBlocks.push({ pack, ci, cat, block, tilesEl, rendered: false });
+    });
+  }
+  if ('IntersectionObserver' in window){
+    const io = new IntersectionObserver(entries => {
+      for (const e of entries){
+        if (!e.isIntersecting) continue;
+        const entry = hubCatBlocks.find(x => x.block === e.target);
+        if (entry){ hubRenderCatTiles(entry); io.unobserve(e.target); }
+      }
+    }, { rootMargin: '900px 0px' });
+    hubCatBlocks.forEach(entry => io.observe(entry.block));
+  } else {
+    hubCatBlocks.forEach(hubRenderCatTiles);
+  }
+  /* Click-through: straight into the game/instance. */
+  $('screen-home').addEventListener('click', e => {
+    const pt = e.target.closest('[data-pack-tile]');
+    if (pt){
+      const pack = HUB_PACKS.find(p => p.key === pt.dataset.packTile);
+      if (pack) pack.open(+pt.dataset.ci, +pt.dataset.inst);
+      return;
+    }
+    const ut = e.target.closest('[data-u3d-tile]');
+    if (ut){
+      openNewGame('u3d');
+      window.U3D.start(ut.dataset.u3dTile);
+    }
+  });
+  window.__hubGameTileTotal = 57 + HUB_3D_GAMES.length +
+    HUB_PACKS.reduce((n, p) => n + p.cats().length * p.per, 0);
+};
+
 
 // ---------- Rail Runner (original 3-lane track runner) ----------
 function railCreate(){
@@ -8202,11 +8539,31 @@ function railCreate(){
 function railSpawnObstacle(s){
   const r = Math.random();
   const type = r < 0.28 ? 'train' : r < 0.52 ? 'mtrain' : r < 0.78 ? 'low' : 'high';
-  let lane = Math.floor(Math.random() * 3) - 1;
-  // never wall off all three lanes at the same depth: reuse the lane of a
-  // near-depth obstacle instead of adding a second one beside it
-  for (const o of s.obs) if (Math.abs(o.z - 130) < 9 && o.lane !== lane) lane = o.lane;
-  s.obs.push({ lane, z: 130, type, len: type === 'train' || type === 'mtrain' ? 14 : 0 });
+  const isTrain = type === 'train' || type === 'mtrain';
+  const len = isTrain ? 14 : 0;
+  // Arrival window [enter, exit] at the player for an obstacle at depth z.
+  const win = (z, l, t) => {
+    const c = s.speed + (t === 'mtrain' ? 9 : 0);
+    return [(z - 1) / c, (z + l + 1) / c];
+  };
+  const cand = win(130, len, type);
+  const MARGIN = 0.38; // time to cross a lane boundary safely
+  const laneBlocked = lane => s.obs.some(o => {
+    if (o.lane !== lane || (o.type !== 'train' && o.type !== 'mtrain')) return false;
+    const w = win(o.z, o.len || 0, o.type);
+    return w[0] < cand[1] + MARGIN && cand[0] - MARGIN < w[1];
+  });
+  const order = [-1, 0, 1].sort(() => Math.random() - 0.5);
+  for (const lane of order){
+    // A train may only spawn if at least one other lane stays train-free
+    // for its whole arrival window — a reachable lane always exists.
+    if (isTrain && [-1, 0, 1].filter(l => l !== lane).every(laneBlocked)) continue;
+    // Don't drop a barrier inside a train's window in the same lane.
+    if (!isTrain && laneBlocked(lane)) continue;
+    s.obs.push({ lane, z: 130, type, len });
+    return;
+  }
+  // No fair lane this tick: skip the spawn rather than wall off the track.
 }
 function railStep(s, dt){
   if (s.over) return s;
@@ -8411,6 +8768,16 @@ function kartCreate(seed){
 }
 function kartAIInput(s, i){
   const me = s.karts[i];
+  // Unstick: if barely moving (pinned on a block/wall), reverse out while
+  // steering, then resume. Without this AI karts deadlock against blocks.
+  if (me.reverseT > 0){
+    me.reverseT -= 1 / 60;
+    return { up: false, down: true, left: me.reverseDir > 0, right: me.reverseDir <= 0, drift: false };
+  }
+  if (Math.abs(me.v) < 28 && me.spinT <= 0){
+    me.stuckT = (me.stuckT || 0) + 1 / 60;
+    if (me.stuckT > 0.65){ me.stuckT = 0; me.reverseT = 0.55; me.reverseDir = (i % 2 ? 1 : -1); }
+  } else me.stuckT = 0;
   let target = null, bestD = 1e12;
   for (const b of s.boxes) if (b.active){ const d = (b.x - me.x) ** 2 + (b.y - me.y) ** 2; if (d < bestD){ bestD = d; target = b; } }
   if (!target){
@@ -8443,7 +8810,7 @@ function kartStep(s, inputs, dt){
       k.v -= k.v * 0.55 * dt;
       k.v = Math.max(-70, Math.min(maxV, k.v));
       const steer = (inp.right ? 1 : 0) - (inp.left ? 1 : 0);
-      const sf = Math.max(-1, Math.min(1, k.v / 90));
+      const sf = k.v === 0 ? 0 : Math.sign(k.v) * Math.max(0.38, Math.min(1, Math.abs(k.v) / 90));
       k.a += steer * 2.7 * sf * dt * (inp.drift ? 1.45 : 1);
       k.slip = steer * (inp.drift ? 0.55 : 0.18) * Math.min(1, Math.abs(k.v) / 150);
     }
@@ -8459,7 +8826,10 @@ function kartStep(s, inputs, dt){
       const dx = k.x - nx, dy = k.y - ny, d2 = dx * dx + dy * dy;
       if (d2 < 15 * 15){
         const d = Math.sqrt(d2) || 1;
-        k.x = nx + dx / d * 15; k.y = ny + dy / d * 15; k.v *= 0.6;
+        k.x = nx + dx / d * 15; k.y = ny + dy / d * 15;
+        // Only bleed speed when actually driving into the block, so a kart
+        // scraping along a face can still accelerate and steer away.
+        if ((Math.cos(k.a) * dx / d + Math.sin(k.a) * dy / d) * k.v < 0) k.v *= 0.6;
       }
     }
     // item boxes
@@ -9710,7 +10080,7 @@ function startOnlineGame(session){
 // ================= BATCH 4: 15 NEW GAMES (pure logic) =================
 
 // ---------- Jewel Match (match-3, moves mode) ----------
-const JEWEL_TYPES = 6, JEWEL_N = 8, JEWEL_TARGET = 1100, JEWEL_MOVES = 30;
+const JEWEL_TYPES = 6, JEWEL_N = 8, JEWEL_TARGET = 2000, JEWEL_MOVES = 30;
 function jewelFindMatches(b){
   const n = JEWEL_N, out = new Set();
   for (let r = 0; r < n; r++){ let run = 1;
@@ -10028,6 +10398,7 @@ function pinLaunch(st, power){
   st.ball = { x: 336, y: 516, vx: 0, vy: -(600 + 520 * power), r: 9 };
   st.plunging = false;
   st._defl = false;
+  st._entered = false;
   return true;
 }
 function pinFlipperSeg(st, side){
@@ -10062,6 +10433,7 @@ function pinTick(st, dt, input){
   if (b.y > 128 && b.x < 322 && b.x + b.r > 322){ b.x = 322 - b.r; b.vx = -Math.abs(b.vx) * 0.8; }
   // lane-top deflector: a launched ball crossing the top of the lane tips into the playfield
   if (b.x > 322 && b.y < 132 && !st._defl){ st._defl = true; if (b.vx > -160) b.vx = -160; }
+  if (b.x < 315) st._entered = true;
   for (const bp of st.bumpers) if (pinCircleBounce(b, bp.x, bp.y, bp.r, 270)){ st.score += 100; bp.flash = 0.18; st._bump = true; }
   for (const p of st.posts) pinCircleBounce(b, p.x, p.y, p.r, 0);
   for (const t of st.targets){
@@ -10091,7 +10463,8 @@ function pinTick(st, dt, input){
     }
   }
   if (b.y > 560){
-    st.balls--;
+    // A launch too weak to reach the playfield doesn't cost a ball.
+    if (st._entered) st.balls--;
     st.ball = null;
     if (st.balls <= 0){ st.over = true; st.balls = 0; }
     else st.plunging = true;
@@ -10152,7 +10525,21 @@ function poolTick(st, dt){
     }
   }
   const cue = st.balls[0];
-  if (cue.potted){ cue.potted = false; cue.x = 120; cue.y = 135; cue.vx = 0; cue.vy = 0; }
+  if (cue.potted){
+    cue.potted = false; cue.vx = 0; cue.vy = 0;
+    // Respawn at the head spot, nudged to the nearest free space so the
+    // cue never lands exactly on top of another ball.
+    let placed = false;
+    for (let ring = 0; ring < 12 && !placed; ring++){
+      for (let a = 0; a < 16 && !placed; a++){
+        const x = 120 + Math.cos(a / 16 * Math.PI * 2) * ring * 14;
+        const y = 135 + Math.sin(a / 16 * Math.PI * 2) * ring * 14;
+        if (x < 14 || x > 466 || y < 14 || y > 256) continue;
+        if (st.balls.slice(1).every(b => b.potted || Math.hypot(b.x - x, b.y - y) > 22)){ cue.x = x; cue.y = y; placed = true; }
+      }
+    }
+    if (!placed){ cue.x = 120; cue.y = 135; }
+  }
   if (!st.over && st.balls.slice(1).every(b => b.potted)){ st.over = true; st.won = true; }
   return pottedNow;
 }
@@ -10258,6 +10645,36 @@ function solMoveTabToTab(st, from, idx, to){
   for (const m of moving) dest.push(m);
   solAfterMove(st); return true;
 }
+// Any productive move available (including any stock/waste card, since the
+// whole stock cycles through the waste)? If not, the deal is deadlocked.
+function solHasAnyMove(st){
+  if (st.over) return true;
+  const tops = st.tab.map(p => p[p.length - 1]);
+  const canPlace = card => {
+    for (let f = 0; f < 4; f++) if (solCanFound(st, card, f)) return true;
+    for (const top of tops) if (top ? solCanStack(card, top) : card.r === 13) return true;
+    return false;
+  };
+  for (const c of [...st.stock, ...st.waste]) if (canPlace(c)) return true;
+  for (let col = 0; col < 7; col++){
+    const pile = st.tab[col];
+    for (let idx = 0; idx < pile.length; idx++){
+      const card = pile[idx];
+      if (!card.up) continue;
+      if (idx === pile.length - 1) for (let f = 0; f < 4; f++) if (solCanFound(st, card, f)) return true;
+      for (let to = 0; to < 7; to++){
+        if (to === col) continue;
+        const top = tops[to];
+        if (top ? solCanStack(card, top) : (card.r === 13 && idx > 0)) return true;
+      }
+    }
+  }
+  for (let f = 0; f < 4; f++){
+    const c = st.found[f][st.found[f].length - 1];
+    if (c) for (const top of tops) if (top && solCanStack(c, top)) return true;
+  }
+  return false;
+}
 function solMoveFoundToTab(st, fi, col){
   const f = st.found[fi], c = f[f.length - 1];
   if (!c) return false;
@@ -10278,7 +10695,10 @@ function bjCreate(bankroll){
   return { bankroll: bankroll === undefined ? 180 : bankroll, bet: 0, phase: 'bet', shoe: [], player: [], dealer: [], msg: 'Place your bet.', lastWin: 0, broke: false };
 }
 function bjShoe(st){
-  st.shoe = solShuffle(solNewDeck());
+  // Fresh shoe excludes cards currently in play, so a mid-hand reshuffle
+  // can never deal a duplicate of a card already on the table.
+  const inPlay = new Set([...(st.player || []), ...(st.dealer || [])].map(c => c.s + '-' + c.r));
+  st.shoe = solShuffle(solNewDeck().filter(c => !inPlay.has(c.s + '-' + c.r)));
 }
 function bjDraw(st){
   if (st.shoe.length < 10) bjShoe(st);
@@ -10310,7 +10730,7 @@ function bjHit(st){
   if (st.phase !== 'player') return false;
   st.player.push(bjDraw(st));
   const v = bjHandValue(st.player).total;
-  if (v > 21){ st.phase = 'done'; st.lastWin = -st.bet; st.msg = 'Bust with ' + v + '! You lose ' + st.bet + '.'; st.bet = 0; bjSyncBest(st); if (st.bankroll <= 0) st.broke = true; }
+  if (v > 21){ st.phase = 'done'; st.lastWin = -st.bet; st.msg = 'Bust with ' + v + '! You lose ' + st.bet + '.'; st.bet = 0; bjSyncBest(st); if (st.bankroll < 10) st.broke = true; }
   else if (v === 21) bjStand(st);
   return true;
 }
@@ -10327,7 +10747,7 @@ function bjStand(st){
   else if (pv < dv){ st.lastWin = -st.bet; st.msg = 'Dealer wins ' + dv + ' vs ' + pv + '.'; }
   else { st.bankroll += st.bet; st.lastWin = 0; st.msg = 'Push at ' + pv + ' — bet returned.'; }
   st.bet = 0; bjSyncBest(st);
-  if (st.bankroll <= 0) st.broke = true;
+  if (st.bankroll < 10) st.broke = true;
   return true;
 }
 function bjDouble(st){
@@ -10336,7 +10756,7 @@ function bjDouble(st){
   st.player.push(bjDraw(st));
   if (bjHandValue(st.player).total > 21){
     st.phase = 'done'; st.lastWin = -st.bet; st.msg = 'Bust after doubling! You lose ' + st.bet + '.'; st.bet = 0; bjSyncBest(st);
-    if (st.bankroll <= 0) st.broke = true;
+    if (st.bankroll < 10) st.broke = true;
     return true;
   }
   return bjStand(st);
@@ -11014,7 +11434,7 @@ const BubbleUI = {
     const aim = e => {
       const p = b4Pos(cv, e);
       let dx = p.x - 210, dy = p.y - 492;
-      if (dy > -24) dy = -24;
+      if (dy > -70) dy = -70;
       this.st.angle = Math.atan2(dy, dx);
     };
     removers.push(on(cv, 'pointermove', aim));
@@ -11425,7 +11845,8 @@ const SolUI = {
     this.render();
     const st = this.st;
     SaveGame.sync('solitaire', (!st.over && st.moves > 0) ? { st } : null);
-    $('sol-status').textContent = (st.easy ? 'Easy Deal (guaranteed solvable) · ' : '') + 'Moves: ' + st.moves + ' · Time: ' + b4Elapsed(st.startedAt) + ' · Foundations: ' + st.found.reduce((a, f) => a + f.length, 0) + '/52';
+    $('sol-status').textContent = (st.easy ? 'Easy Deal (guaranteed solvable) · ' : '') + 'Moves: ' + st.moves + ' · Time: ' + b4Elapsed(st.startedAt) + ' · Foundations: ' + st.found.reduce((a, f) => a + f.length, 0) + '/52'
+      + (!st.over && !solHasAnyMove(st) ? ' · 💀 No moves left — this deal is stuck. Start a new game!' : '');
     if (st.over){
       BestStore.set('solitaire', st.moves, 'min');
       EndBanner.show('game-solitaire', { title: '🏆 You win!', lines: 'Moves: ' + st.moves + ' · Time: ' + b4Elapsed(st.startedAt), win: true, again: () => SolUI.start(st.easy) });
@@ -11482,7 +11903,7 @@ const BjUI = {
         SaveGame.note('game-blackjack', true);
       } else this.st = bjCreate();
     }
-    if (this.st.broke){ this.st = bjCreate(); SaveGame.clear('blackjack'); }
+    if (this.st.broke || (this.st.bankroll < 10 && this.st.phase !== 'player')){ this.st = bjCreate(); SaveGame.clear('blackjack'); }
     activeCleanup = loopCleanup([]);
     this.render();
   },
@@ -12295,9 +12716,9 @@ const M2 = (() => {
   let cleanups = [];
   function onCleanup(fn){ cleanups.push(fn); }
   function runCleanups(){ const cs = cleanups; cleanups = []; for (const fn of cs) try { fn(); } catch (e) {} }
-  function every(ms, fn){ const id = setInterval(fn, ms); onCleanup(() => clearInterval(id)); return id; }
-  function later(ms, fn){ const id = setTimeout(fn, ms); onCleanup(() => clearTimeout(id)); return id; }
-  function addKey(fn){ const h = e => fn(e); window.addEventListener('keydown', h); onCleanup(() => window.removeEventListener('keydown', h)); return h; }
+  function every(ms, fn){ const id = setInterval(() => { if (!paused) fn(); }, ms); onCleanup(() => clearInterval(id)); return id; }
+  function later(ms, fn){ let id; const fire = () => { if (paused) id = setTimeout(fire, 60); else fn(); }; id = setTimeout(fire, ms); onCleanup(() => clearTimeout(id)); return id; }
+  function addKey(fn){ const h = e => { if (!paused) fn(e); }; window.addEventListener('keydown', h); onCleanup(() => window.removeEventListener('keydown', h)); return h; }
   function rngFor(cat, inst){ return mulberry32((cat + 7) * 100003 + inst * 131 + 777); }
   function shuffle(rng, arr){ for (let i = arr.length - 1; i > 0; i--){ const j = Math.floor(rng() * (i + 1)); const t = arr[i]; arr[i] = arr[j]; arr[j] = t; } return arr; }
   function status(t){ gameStatus.textContent = t; }
@@ -12473,10 +12894,11 @@ const M2 = (() => {
     const sv = SaveGame.get(saveKey);
     if (sv && Array.isArray(sv.grid) && sv.grid.length === n * n){
       for (let i = 0; i < n * n; i++) grid[i] = sv.grid[i] | 0;
-      status('💾 Resumed your saved game — Restart to start over.');
     }
     let sel = -1, over = false;
-    status('Fill 1–' + n + ' in every row and column; each cage must make its target.');
+    status(sv && Array.isArray(sv.grid) && sv.grid.length === n * n
+      ? '💾 Resumed your saved game — Restart to start over.'
+      : 'Fill 1–' + n + ' in every row and column; each cage must make its target.');
     const wrap = document.createElement('div');
     wrap.className = 'cellgrid';
     wrap.style.gridTemplateColumns = 'repeat(' + n + ', 52px)';
@@ -12941,7 +13363,8 @@ const M2 = (() => {
     const data = gen2048(rng, inst);
     let board = data.start.slice();
     let moves = 0, over = false, won = false;
-    const playRng = mulberry32(data.seed ^ 0x9e37);
+    const playRng = mulberry32(data.seed);
+    playRng(); playRng(); playRng(); playRng(); // skip the 2 initial spawns so play spawns match the solver's proven stream
     status('Reach a ' + data.target + ' tile within ' + data.limit + ' moves. Moves: 0');
     const gridEl = document.createElement('div');
     gridEl.style.display = 'grid';
@@ -13618,7 +14041,7 @@ const M2 = (() => {
     { id: 'calcudoku', name: 'Calcudoku', blurb: 'Latin grids with cage arithmetic — 50 games' },
     { id: 'lightsout', name: 'Lights Out', blurb: 'Toggle the grid dark — 50 games' },
     { id: 'nonogram', name: 'Nonogram', blurb: '8×8 generated picross — 50 games' },
-    { id: 'wordsearch', name: 'Word Search', blurb: 'Find 6 hidden words — 50 games' },
+    { id: 'wordsearch', name: 'Word Search', blurb: 'Find 7 hidden words — 50 games' },
     { id: 'flow', name: 'Flow Connect', blurb: 'Pipe every pair, fill the grid — 50 games' },
     { id: 'g2048', name: '2048 Challenge', blurb: 'Reach the target tile within the move limit — 50 games' },
     { id: 'breakout', name: 'Breakout Levels', blurb: 'Seeded brick layouts — clear them all — 50 games' },
@@ -13665,9 +14088,9 @@ const BZ = (() => {
   let cleanups = [];
   function onCleanup(fn){ cleanups.push(fn); }
   function runCleanups(){ const cs = cleanups; cleanups = []; for (const fn of cs) try { fn(); } catch (e) {} }
-  function every(ms, fn){ const id = setInterval(fn, ms); onCleanup(() => clearInterval(id)); return id; }
-  function later(ms, fn){ const id = setTimeout(fn, ms); onCleanup(() => clearTimeout(id)); return id; }
-  function addKey(fn){ const h = e => fn(e); window.addEventListener('keydown', h); onCleanup(() => window.removeEventListener('keydown', h)); return h; }
+  function every(ms, fn){ const id = setInterval(() => { if (!paused) fn(); }, ms); onCleanup(() => clearInterval(id)); return id; }
+  function later(ms, fn){ let id; const fire = () => { if (paused) id = setTimeout(fire, 60); else fn(); }; id = setTimeout(fire, ms); onCleanup(() => clearTimeout(id)); return id; }
+  function addKey(fn){ const h = e => { if (!paused) fn(e); }; window.addEventListener('keydown', h); onCleanup(() => window.removeEventListener('keydown', h)); return h; }
   function rngFor(cat, inst){ return mulberry32((cat + 31) * 90001 + inst * 389 + 4242); }
   function shuffle(rng, arr){ for (let i = arr.length - 1; i > 0; i--){ const j = Math.floor(rng() * (i + 1)); const t = arr[i]; arr[i] = arr[j]; arr[j] = t; } return arr; }
   function status(t){ gameStatus.textContent = t; }
@@ -13801,12 +14224,12 @@ const BZ = (() => {
     every(130, () => {
       if (done || paused) return;
       snakeTick(st);
-      detail = 'Food: ' + st.score + '/' + target;
+      detail = 'Food: ' + (st.score / 10) + '/' + target;
       draw();
       if (!st.alive){
         done = true; timer.stop();
         status('💥 Snake crashed! ' + detail + ' — Restart to retry.');
-      } else if (st.score >= target){
+      } else if (st.score / 10 >= target){
         done = true; timer.stop();
         status('Target smashed — ' + detail + ' with ' + Math.ceil(timer.left()) + 's to spare!');
         complete(Math.ceil(timer.left()));
@@ -14224,7 +14647,7 @@ const BZ = (() => {
 
   // ---------- 9. Blitz Mines (180s) ----------
   function startMines(area, rng, inst){
-    const st = mineCreate(9, 9, 11);
+    const st = mineCreate(9, 9, 10);
     let done = false;
     let detail = 'Clear all safe cells!';
     const timer = blitzTimer(180, left => status('⏱ ' + Math.ceil(left) + 's · ' + detail), () => {
@@ -14252,7 +14675,7 @@ const BZ = (() => {
       const idx = i;
       b.addEventListener('click', () => {
         if (done || st.flag[idx]) return;
-        if (!st.started) minePlace(st, idx);
+        if (!st.started) withRng(rng, () => minePlace(st, idx));
         mineReveal(st, idx);
         draw();
         if (st.over){
@@ -15311,7 +15734,7 @@ if (gl){
   hubNote.className = 'hint'; hubNote.textContent = msg;
   if (hubEl) hubEl.appendChild(hubNote);
 }
-window.U3D = { enter: toMenu, stop: toMenu };
+window.U3D = { enter: toMenu, stop: toMenu, start: startGame, games: GAMES.map(g => ({ id: g.id, name: g.name })) };
 })();
 </script>
 <script>
@@ -15373,11 +15796,41 @@ function genSudoku(cat,inst){
   const stacks=shuffle(rng,[0,1,2]);
   sol=sol.map(row=>{const nr=[];for(let s=0;s<3;s++)for(let c=0;c<3;c++)nr.push(row[stacks[s]*3+c]);return nr;});
   if(rng()<0.5){const t=[];for(let r=0;r<9;r++){t.push([]);for(let c=0;c<9;c++)t[r].push(sol[c][r]);}sol=t;}
-  // remove givens by seed
+  // remove givens by seed, keeping exactly one solution
   const removeCount=30+Math.floor(inst*0.5);
   const cells=shuffle(rng,Array.from({length:81},(_,i)=>i));
   const puzzle=sol.map(r=>r.slice());
-  for(let i=0;i<removeCount;i++){const idx=cells[i];puzzle[Math.floor(idx/9)][idx%9]=0;}
+  function countSolutions(cap){
+    const g=puzzle.map(r=>r.slice());
+    let count=0;
+    function ok(r,c,v){
+      for(let i=0;i<9;i++){if(g[r][i]===v||g[i][c]===v)return false;}
+      const br=Math.floor(r/3)*3,bc=Math.floor(c/3)*3;
+      for(let i=0;i<3;i++)for(let j=0;j<3;j++)if(g[br+i][bc+j]===v)return false;
+      return true;
+    }
+    (function bt(){
+      if(count>=cap)return;
+      let best=null,bestOpts=null;
+      for(let r=0;r<9;r++)for(let c=0;c<9;c++){
+        if(g[r][c])continue;
+        const opts=[];
+        for(let v=1;v<=9;v++)if(ok(r,c,v))opts.push(v);
+        if(!opts.length)return;
+        if(!bestOpts||opts.length<bestOpts.length){best=[r,c];bestOpts=opts;if(opts.length===1)break;}
+      }
+      if(!best){count++;return;}
+      const [r,c]=best;
+      for(const v of bestOpts){g[r][c]=v;bt();g[r][c]=0;if(count>=cap)return;}
+    })();
+    return count;
+  }
+  let removed=0;
+  for(let i=0;i<cells.length&&removed<removeCount;i++){
+    const idx=cells[i],r=Math.floor(idx/9),c=idx%9,keep=puzzle[r][c];
+    puzzle[r][c]=0;
+    if(countSolutions(2)!==1)puzzle[r][c]=keep; else removed++;
+  }
   return {puzzle:puzzle,solution:sol};
 }
 function sudokuValidComplete(g){
@@ -15490,8 +15943,14 @@ function snakeStep(st,dir){
   st.snake.unshift([nr,nc]);
   if(ate){
     st.eaten++;
-    st.foodIdx++;
-    st.food=st.foodSeq[st.foodIdx%st.foodSeq.length];
+    /* Next food must land on a free cell — never on the snake's body or an
+       obstacle (the seeded sequence alone doesn't know where the body is). */
+    for(let tries=0;tries<st.foodSeq.length;tries++){
+      st.foodIdx++;
+      const cand=st.foodSeq[st.foodIdx%st.foodSeq.length];
+      if(!st.obstacles.has(cand[0]+','+cand[1])&&!st.snake.some(s=>s[0]===cand[0]&&s[1]===cand[1])){st.food=cand;break;}
+      st.food=cand;
+    }
     if(st.eaten>=st.target)st.won=true;
   } else st.snake.pop();
   st.dir=dir;
@@ -15590,8 +16049,8 @@ function mpPausedMs(){return mpPausedAccum+(mpPaused?Date.now()-mpPauseT0:0);}
 function mpSetPaused(v){if(v===mpPaused)return;if(v){mpPauseT0=Date.now();}else{mpPausedAccum+=Date.now()-mpPauseT0;}mpPaused=v;const b=$('mp_btn-pause');if(b)b.textContent=v?'▶ Resume':'⏸ Pause';}
 function mpBest(catId,inst,val,mode){try{if(window.BestStore)return window.BestStore.set('mp-'+catId+'-'+inst,val,mode);}catch(e){}return val;}
 function every(ms,fn){const id=setInterval(()=>{if(mpPaused)return;fn();},ms);onCleanup(()=>clearInterval(id));return id;}
-function later(ms,fn){const id=setTimeout(fn,ms);onCleanup(()=>clearTimeout(id));return id;}
-function addKey(fn){const h=e=>fn(e);window.addEventListener('keydown',h);onCleanup(()=>window.removeEventListener('keydown',h));}
+function later(ms,fn){let id;const fire=()=>{if(mpPaused)id=setTimeout(fire,60);else fn();};id=setTimeout(fire,ms);onCleanup(()=>clearTimeout(id));return id;}
+function addKey(fn){const h=e=>{if(!mpPaused)fn(e);};window.addEventListener('keydown',h);onCleanup(()=>window.removeEventListener('keydown',h));}
 document.addEventListener('keydown',e=>{if(!$('mp_scr-game').classList.contains('hidden')&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();});
 
 let curCat=-1,curInst=1;
@@ -15999,7 +16458,9 @@ function startStack(area,cat,inst){
   const stepPer=data.speed/60;
   function draw(){
     ctx.fillStyle='#11162e';ctx.fillRect(0,0,300,360);
-    const bh=22,baseY=338;
+    /* Block height shrinks for tall targets so the whole tower (and the
+       moving block) always fits on the 360px canvas. */
+    const bh=Math.min(22,Math.floor(322/(st.target+2))),baseY=338;
     placed.forEach((p,i)=>{ctx.fillStyle=i===0?'#46538f':'#8b5cf6';const y=baseY-(i+1)*bh;ctx.fillRect(p.x,y,p.w,bh-2);});
     if(!over){ctx.fillStyle='#ffd740';const y=baseY-(placed.length+1)*bh;ctx.fillRect(st.curX,y,st.width,bh-2);}
   }
@@ -16067,8 +16528,12 @@ function startSimon(area,cat,inst){
 
 renderHub();
 show('mp_scr-hub');
-window.MP = { enter: function(){ show('mp_scr-hub'); }, stop: runCleanups };
+window.MP = { enter: function(){ show('mp_scr-hub'); }, stop: runCleanups, launch: launch, CATEGORIES: CATEGORIES };
 })();
+</script>
+<script>
+/* Build the all-1,250-games main page now that every pack registry exists. */
+if (window.__buildAllGamesHub) window.__buildAllGamesHub();
 </script>
 
 </body>

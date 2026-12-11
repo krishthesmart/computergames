@@ -2,7 +2,22 @@
 
 Everything lives in the single `index.html` — no downloads, no dependencies: **57 hub games** (board games vs the computer, local 2-player duels, arcade classics, puzzles, card games, a voxel sandbox, lane/kart/racing games), **9 WebGL 3D games**, the **500-game Mega Pack**, the **600-game Mega Pack 2**, the **84-game Blitz Pack**, and **6 software apps** (Piano, Drum Pad, Paint, Pixel Art, Step Sequencer, Calculator). The 3D Games and Mega Pack used to be separate pages (`unity.html`, `megapack.html`); they are now merged into `index.html`, so the one page is the whole site.
 
-The hub is organized **Poki-style**: every game is a tile with an original code-drawn picture and the game's name under it, grouped under the usual headings, with a **search box** at the top that filters tiles as you type. The 3D Games menu and the Mega Pack category screen use the same tile style. Everything except online multiplayer (below) works fully offline.
+The hub is organized **Poki-style**: **all 1,250 games are visible on the main page**, every game its own tile with an original code-drawn picture and the game's name under it — the 57 hub games under their usual headings, then the 9 WebGL 3D games, then every Mega Pack, Mega Pack 2 and Blitz Pack game under its pack heading and category (e.g. "Maze Escape #37"), with **✓ solved** marks on pack games you've finished. Clicking any tile goes straight into that game. Pack tiles render as you scroll so the page stays fast, and the **search box** at the top filters all 1,250 tiles as you type (including games not scrolled to yet). Everything except online multiplayer (below) works fully offline.
+
+## Playtest pass — every game played, faults fixed (latest)
+
+All 1,250 games were actually played with bots/solvers (not just launched): every hub and 3D game bot-played, and every Mega Pack / Mega Pack 2 / Blitz instance solver-played to completion or target. Faults found and fixed include:
+
+- **Doodle Jump stuck spots** — platform generation could create unreachable gaps (consecutive breakables, monster-guarded sole platforms, black holes in jump columns or over landing zones). Generation now guarantees a reachable chain: never two breakables in a row, hazards never remove the only path. Bot stuck rate went from ~36% of runs to zero generation-invariant violations across 168,000 generated platforms.
+- **Invisible pack canvases** — Mega Pack Snake/Target/Stack, Mega Pack 2 Breakout/Flappy and Blitz Snake/Stack/Maze canvases were hidden by a CSS class clash (271 games unplayable). Fixed; all verified visible via main-page tiles.
+- **Kart Battle AI** karts deadlocked against blocks within seconds (matches ended 0-0); AI now reverses out when pinned — AI matches now score ~19 points on average.
+- **Rail Runner / Dino Runner** could spawn unavoidable obstacle patterns; spawn guards now guarantee a survivable path (exhaustive planner: 0 unavoidable seeds, was ~1 in 6 and ~1 in 5).
+- **Chess / Checkers never-ending games** — added draw rules (insufficient material, fifty-move, threefold repetition; checkers 40-move no-progress), endgame mop-up evaluation, and random tie-breaks. Also fixed a piece-square table with 62 of 64 entries that could crash the chess computer.
+- **Blackjack softlock** at bankroll 1–9 (below the minimum bet) — now counts as broke and refills; mid-hand reshuffles no longer duplicate cards in play.
+- **Sudoku givens** — generator stopped removing too early (easy averaged 41 givens vs the intended 38); difficulties now hit 38/29/24 exactly. Mega Pack Sudoku puzzles are now guaranteed unique-solution too.
+- **Connect Four / Reversi "Impossible" freezes** — search optimized (centre-first ordering, incremental win check): Connect Four's worst move went from ~2.2 s to ~20 ms, Reversi to ~200 ms max, same depth/strength.
+- **Blitz Snake** completed after 1–2 foods (score counted ×10 against a food target); **Mega Pack 2 2048** solver guarantee was false (play spawns differed from solver spawns — replay wins went 6/50 → 50/50); **Blitz Mines** had 11 mines vs the stated 10 and wasn't seeded per instance; pack **pause** now pauses timers and input everywhere; Mega Pack **Stack** tower no longer grows off the top of the canvas; Snake food no longer spawns on the snake's body.
+- **Air Hockey** puck could be pinned outside the arena forever; **Pong** ball could tunnel through paddles at high speed; **Breakout** ball could bounce vertically forever; **Pinball** weak launches no longer cost a ball; **Racing Duel** lap progress only counts on the track (infield-circle exploit closed); **Pool** cue respawn avoids landing on another ball; **Solitaire** now tells you when a deal is deadlocked; **Word Guess** rejects non-words; **Jewel Match** target raised to 2,000 (the lose path was unreachable — random play averaged ~2,220).
 
 ## Improvements (quality pass)
 
@@ -34,7 +49,7 @@ The hub is organized **Poki-style**: every game is a tile with an original code-
 
 ## Batch 4 — 15 more hub games (latest pass)
 
-- **Jewel Match** *(Puzzle & Brain)* — 8×8 match-3: swap adjacent jewels, matches cascade with a chain multiplier. **Moves mode: 30 moves to reach 1,100 points.** Dead boards are reshuffled automatically.
+- **Jewel Match** *(Puzzle & Brain)* — 8×8 match-3: swap adjacent jewels, matches cascade with a chain multiplier. **Moves mode: 30 moves to reach 2,000 points.** Dead boards are reshuffled automatically.
 - **Bubble Pop** *(Arcade)* — bubble shooter: aim with mouse/touch, clusters of 3+ same-colour bubbles pop (flood fill), unsupported bubbles drop for bonus points, and the ceiling lowers every 8 shots — if bubbles cross the line at the bottom, you lose.
 - **Tower Defense** *(More Classics)* — one winding path, 10 waves, three tower types (arrow / frost / cannon) bought with gold and placed on the grid. Enemy HP scales each wave; leaks cost lives; clear wave 10 to win.
 - **Pinball** *(Arcade)* — one table: hold/release plunger, Z and / flippers (or the on-screen buttons), 3 bumpers and 3 lit targets (light all three for a bonus), 3 balls.
