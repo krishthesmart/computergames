@@ -438,6 +438,10 @@
   .save-note{color:var(--accent2);font-weight:600;}
   .lb-panel .lb-empty{text-align:center;color:var(--muted);font-size:13px;}
   .lb-panel .lb-meta{color:var(--muted);font-size:12px;}
+  .lb-panel .lb-note{text-align:center;color:var(--muted);font-size:13px;margin-top:8px;}
+  #name-banner{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;background:#121828;border:1px solid #2c3852;border-radius:12px;padding:10px 14px;margin:12px auto;max-width:560px;}
+  #name-banner label{font-size:15px;}
+  #name-banner input{background:#0f1420;color:var(--text);border:1px solid #2c3852;border-radius:8px;padding:8px 10px;font-size:15px;max-width:180px;text-align:center;}
   .lb-row{display:flex;gap:10px;justify-content:space-between;align-items:center;width:100%;max-width:560px;margin:6px auto;padding:10px 14px;background:var(--panel2);color:var(--text);border:1px solid #354362;border-radius:10px;cursor:pointer;font-size:15px;text-align:left;}
   .lb-row:hover{border-color:var(--accent);}
   .lb-name-wrap{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:12px 0;}
@@ -455,6 +459,12 @@
 <main>
   <!-- ================= HOME / GAME MENU ================= -->
   <section class="screen active" id="screen-home">
+    <div id="name-banner" style="display:none">
+      <label for="name-banner-input">👋 What's your name?</label>
+      <input id="name-banner-input" type="text" maxlength="24" placeholder="Your name" autocomplete="off">
+      <button class="btn primary" id="name-banner-save">Save</button>
+      <button class="btn" id="name-banner-skip">Skip</button>
+    </div>
     <h2>Pick a game</h2>
     <p>Board games are you against the computer — pick one, then a difficulty. Games marked 2 Players are local multiplayer on this device, and many games also have a 🌐 Play Online mode for a friend on a different device. Arcade and puzzle games start right away.</p>
     <div class="hub-search-wrap"><input id="hub-search" type="text" placeholder="🔍 Search games…" autocomplete="off"></div>
@@ -1128,6 +1138,7 @@
     <div class="status" id="voxel-status">Click the world to look around — WASD to move.</div>
     <div class="controls">
       <button class="btn primary" id="voxel-restart">New World</button>
+      <button class="btn" id="voxel-finish">🏆 Finish &amp; Leaderboard</button>
       <button class="btn btn-main-menu">Main Menu</button>
     </div>
     <div class="canvas-wrap"><canvas class="game-canvas" id="voxel-canvas" width="640" height="400"></canvas></div>
@@ -4083,6 +4094,7 @@ const Leaderboard = {
       this._data = (v && typeof v === 'object' && v.boards && typeof v.boards === 'object')
         ? v : { name: 'Player', boards: {} };
       if (typeof this._data.name !== 'string' || !this._data.name) this._data.name = 'Player';
+      if (typeof this._data.nameSet !== 'boolean') this._data.nameSet = this._data.name !== 'Player';
     }
     return this._data;
   },
@@ -4092,7 +4104,8 @@ const Leaderboard = {
     return c || 'Player';
   },
   getName(){ return this._load().name; },
-  setName(n){ this._load().name = this.cleanName(n); this._save(); return this._data.name; },
+  setName(n){ this._load().name = this.cleanName(n); this._data.nameSet = true; this._save(); return this._data.name; },
+  hasName(){ return !!this._load().nameSet; },
   isLan(){ try { return typeof window !== 'undefined' && !!window.LAN_RELAY; } catch (e) { return false; } },
   _sort(entries, dir){
     return entries.slice().sort((a, b) => (dir === 'low' ? a.s - b.s : b.s - a.s) || (a.d - b.d)).slice(0, 10);
@@ -4198,12 +4211,13 @@ const Leaderboard = {
   _panelEls: [],
   /* Build a top-10 panel element for a game. highlight = entry object
      to mark as the just-recorded one (or null). */
-  panel(id, gameName, highlight){
+  panel(id, gameName, highlight, opts){
+    opts = opts || {};
     const b = this.boardFor(id);
     const d = document.createElement('div');
     d.className = 'lb-panel'; d.dataset.lbId = id;
     const h = document.createElement('h4');
-    h.textContent = '🏆 Leaderboard ' + (b.shared ? '(WiFi — shared)' : '(this device)') + (gameName ? ' — ' + gameName : '');
+    h.textContent = '🏆 Leaderboard' + (gameName ? ' — ' + gameName : '') + ' ' + (b.shared ? '(WiFi — shared)' : '(this device)');
     d.appendChild(h);
     if (!b.entries.length){
       const p = document.createElement('div'); p.className = 'lb-empty';
@@ -4226,8 +4240,13 @@ const Leaderboard = {
       });
       d.appendChild(ol);
     }
+    if (opts.note){
+      const np = document.createElement('div'); np.className = 'lb-note';
+      np.textContent = opts.note; d.appendChild(np);
+    }
     d._lbHighlight = highlight || null;
     d._lbGameName = gameName || '';
+    d._lbOpts = opts;
     this._panelEls = this._panelEls.filter(el => el.isConnected);
     this._panelEls.push(d);
     return d;
@@ -4236,7 +4255,7 @@ const Leaderboard = {
     this._panelEls = this._panelEls.filter(el => el.isConnected);
     for (const el of this._panelEls.slice()){
       try {
-        const fresh = this.panel(el.dataset.lbId, el._lbGameName, el._lbHighlight);
+        const fresh = this.panel(el.dataset.lbId, el._lbGameName, el._lbHighlight, el._lbOpts || {});
         el.replaceWith(fresh);
       } catch (e) {}
     }
@@ -4244,11 +4263,11 @@ const Leaderboard = {
     if (sec && sec.classList.contains('active')) this.renderSection();
   },
   /* Show (or replace) the panel inside a game section. */
-  showInSection(sectionId, id, gameName, highlight){
+  showInSection(sectionId, id, gameName, highlight, opts){
     try {
       const sec = document.getElementById(sectionId); if (!sec) return null;
       sec.querySelectorAll('.lb-panel').forEach(el => el.remove());
-      const p = this.panel(id, gameName, highlight);
+      const p = this.panel(id, gameName, highlight, opts);
       sec.appendChild(p);
       if (this.isLan()) this.fetchShared();
       return p;
@@ -4296,6 +4315,22 @@ const Leaderboard = {
 };
 window.Leaderboard = Leaderboard;
 try {
+  /* Ask the player's name ONCE when the website is opened. Non-modal
+     banner on the hub: Save stores the name for every leaderboard
+     entry; Skip keeps the previously saved name (or "Player"). It
+     never reappears during the visit — end-of-game panels just show
+     the board. The name can still be changed in 🏆 Leaderboards. */
+  const banner = document.getElementById('name-banner');
+  if (banner){
+    const input = document.getElementById('name-banner-input');
+    if (input) input.value = Leaderboard.hasName() ? Leaderboard.getName() : '';
+    banner.style.display = '';
+    const close = () => { banner.style.display = 'none'; };
+    const doSave = () => { Leaderboard.setName(input ? input.value : ''); close(); };
+    document.getElementById('name-banner-save').addEventListener('click', doSave);
+    document.getElementById('name-banner-skip').addEventListener('click', close);
+    if (input) input.addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); doSave(); } });
+  }
   const saveBtn = document.getElementById('lb-name-save');
   if (saveBtn) saveBtn.addEventListener('click', () => {
     const input = document.getElementById('lb-name-input');
@@ -4603,13 +4638,16 @@ const EndBanner = {
         let lb = opts.lb || null;
         if (!lb && typeof window !== 'undefined' && window.__lbHook) lb = window.__lbHook(sectionId, opts);
         if (lb && typeof Leaderboard !== 'undefined'){
-          let highlight = null;
+          let highlight = null, note = '';
           if (lb.score !== null && lb.score !== undefined){
             const res = Leaderboard.record(lb.id, lb.name, lb.score, lb.dir, lb.unit, lb.label);
-            if (res) highlight = res.entry;
+            if (res){
+              highlight = res.entry;
+              if (!res.improved) note = 'Your best is still ' + Leaderboard.formatScore(res.entry.s, lb.unit) + ' — beat it to move up.';
+            }
           }
           sec.querySelectorAll('.lb-panel').forEach(el => el.remove());
-          sec.appendChild(Leaderboard.panel(lb.id, lb.name, highlight));
+          sec.appendChild(Leaderboard.panel(lb.id, lb.name, highlight, { note }));
           if (Leaderboard.isLan()) Leaderboard.fetchShared();
         }
       } catch (e) {}
@@ -7316,7 +7354,8 @@ const CubeUI = {
           try {
             const pct = Math.min(100, Math.floor(this.st.dist / this.st.lvl.length * 100));
             const res = Leaderboard.record('cube', 'Cube Runner', pct, 'high', '%', 'Level ' + (lvl + 1));
-            Leaderboard.showInSection('game-cube', 'cube', 'Cube Runner', res ? res.entry : null);
+            Leaderboard.showInSection('game-cube', 'cube', 'Cube Runner', res ? res.entry : null,
+              { note: res && !res.improved ? 'Your best is still ' + Leaderboard.formatScore(res.entry.s, '%') + ' — beat it to move up.' : '' });
           } catch (e) {}
         }
         // GD-style: death restarts the level almost instantly
@@ -9095,6 +9134,14 @@ const VoxelUI = {
   }
 };
 $('voxel-restart').addEventListener('click', () => VoxelUI.start());
+$('voxel-finish').addEventListener('click', () => {
+  const edits = VoxelUI.edits || 0;
+  let res = null;
+  try { res = Leaderboard.record('voxel', 'Voxel Craft', edits, 'high', 'blocks edited', ''); } catch (e) {}
+  VoxelUI.edits = 0;
+  Leaderboard.showInSection('game-voxel', 'voxel', 'Voxel Craft', res ? res.entry : null,
+    { note: res && !res.improved ? 'Your best is still ' + Leaderboard.formatScore(res.entry.s, 'blocks edited') + ' — beat it to move up.' : '' });
+});
 
 /* ================= ONLINE MULTIPLAYER (WebRTC via PeerJS) =================
    Cross-device play: one player creates a room (gets a 5-char code), the
@@ -11426,16 +11473,16 @@ const BjUI = {
   st: null,
   start(fresh){
     stopActiveGames();
-    if (fresh){ this.st = bjCreate(200); SaveGame.clear('blackjack'); SaveGame.note('game-blackjack', false); }
+    if (fresh){ this.st = bjCreate(); SaveGame.clear('blackjack'); SaveGame.note('game-blackjack', false); }
     else if (!this.st){
       const sv = SaveGame.get('blackjack');
       if (sv && sv.st && typeof sv.st.bankroll === 'number'){
         this.st = sv.st;
         this._lbHands = this.st.hands || 0;
         SaveGame.note('game-blackjack', true);
-      } else this.st = bjCreate(200);
+      } else this.st = bjCreate();
     }
-    if (this.st.broke){ this.st = bjCreate(200); SaveGame.clear('blackjack'); }
+    if (this.st.broke){ this.st = bjCreate(); SaveGame.clear('blackjack'); }
     activeCleanup = loopCleanup([]);
     this.render();
   },
@@ -11464,7 +11511,8 @@ const BjUI = {
         this._lbHands = st.hands;
         const res = Leaderboard.record('blackjack', 'Blackjack', st.bankroll, 'high', 'chips',
           st.lastWin > 0 ? 'Won +' + st.lastWin : st.lastWin < 0 ? 'Lost ' + (-st.lastWin) : 'Push');
-        Leaderboard.showInSection('game-blackjack', 'blackjack', 'Blackjack', res ? res.entry : null);
+        Leaderboard.showInSection('game-blackjack', 'blackjack', 'Blackjack', res ? res.entry : null,
+          { note: res && !res.improved ? 'Your best is still ' + Leaderboard.formatScore(res.entry.s, 'chips') + ' — beat it to move up.' : '' });
       }
     } catch (e) {}
   }
@@ -12278,7 +12326,8 @@ const M2 = (() => {
         const lbName = 'Mega Pack 2 · ' + CATEGORIES[cur.ci].name + ' #' + cur.inst;
         const res = Leaderboard.record(lbId, lbName, secs, 'low', 's', '');
         const old = scrGame.querySelector('.lb-panel'); if (old) old.remove();
-        banner.after(Leaderboard.panel(lbId, lbName, res ? res.entry : null));
+        banner.after(Leaderboard.panel(lbId, lbName, res ? res.entry : null,
+          { note: res && !res.improved ? 'Your best is still ' + Leaderboard.formatScore(res.entry.s, 's') + ' — beat it to move up.' : '' }));
         if (Leaderboard.isLan()) Leaderboard.fetchShared();
       } catch (e) {}
     }
@@ -13645,7 +13694,8 @@ const BZ = (() => {
         const lbName = 'Blitz Pack · ' + CATEGORIES[cur.ci].name + ' #' + cur.inst;
         const res = Leaderboard.record(lbId, lbName, Math.max(0, Math.round(score)), 'high', 's to spare', '');
         const old = scrGame.querySelector('.lb-panel'); if (old) old.remove();
-        banner.after(Leaderboard.panel(lbId, lbName, res ? res.entry : null));
+        banner.after(Leaderboard.panel(lbId, lbName, res ? res.entry : null,
+          { note: res && !res.improved ? 'Your best is still ' + Leaderboard.formatScore(res.entry.s, 's to spare') + ' — beat it to move up.' : '' }));
         if (Leaderboard.isLan()) Leaderboard.fetchShared();
       } catch (e) {}
     }
@@ -15150,7 +15200,8 @@ function recordRacerRun(){
     if (active && active.id === 'racer' && active.state && active.state.score > 0 && !active.state._lbDone){
       active.state._lbDone = true;
       const res = window.Leaderboard.record('u3d-racer', '3D Racer', active.state.score, 'high', 'm', active.state.crashes + ' crashes');
-      window.Leaderboard.showInSection('game-u3d', 'u3d-racer', '3D Racer', res ? res.entry : null);
+      window.Leaderboard.showInSection('game-u3d', 'u3d-racer', '3D Racer', res ? res.entry : null,
+        { note: res && !res.improved ? 'Your best is still ' + window.Leaderboard.formatScore(res.entry.s, 'm') + ' — beat it to move up.' : '' });
     }
   } catch (e){}
 }
@@ -15562,7 +15613,8 @@ function complete(){
       const lbName='Mega Pack · '+CATEGORIES[curCat].name+' #'+curInst;
       const res=Leaderboard.record(lbId,lbName,secs,'low','s','');
       const scr=$('mp_scr-game');const old=scr.querySelector('.lb-panel');if(old)old.remove();
-      $('mp_banner').after(Leaderboard.panel(lbId,lbName,res?res.entry:null));
+      $('mp_banner').after(Leaderboard.panel(lbId,lbName,res?res.entry:null,
+        { note: res && !res.improved ? 'Your best is still ' + Leaderboard.formatScore(res.entry.s,'s') + ' — beat it to move up.' : '' }));
       if(Leaderboard.isLan())Leaderboard.fetchShared();
     }catch(e){}
   }
