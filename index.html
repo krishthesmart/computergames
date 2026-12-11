@@ -428,7 +428,20 @@
 .mp-scope .pipe-btn{font-size:24px;line-height:1;}
 .mp-scope .nono-clue-row{font-size:11px;color:#9aa5d6;text-align:center;line-height:1.2;}
 .mp-scope .wsq-cell{width:34px;height:34px;font-weight:800;font-size:15px;}
-.mp-scope .big-score{font-size:22px;font-weight:800;color:#ffd740;text-align:center;}
+  .mp-scope .big-score{font-size:22px;font-weight:800;color:#ffd740;text-align:center;}
+  /* Leaderboards */
+  .lb-panel{background:#121828;border:1px solid #2c3852;border-radius:12px;padding:12px 16px;margin:14px auto 4px;max-width:440px;text-align:left;}
+  .lb-panel h4{text-align:center;font-size:15px;margin-bottom:8px;color:var(--accent2);}
+  .lb-panel ol{margin:0;padding-left:26px;}
+  .lb-panel li{padding:3px 6px;border-radius:6px;font-size:14px;display:flex;gap:8px;justify-content:space-between;}
+  .lb-panel li.lb-new{background:#1e4630;outline:1px solid var(--good);}
+  .save-note{color:var(--accent2);font-weight:600;}
+  .lb-panel .lb-empty{text-align:center;color:var(--muted);font-size:13px;}
+  .lb-panel .lb-meta{color:var(--muted);font-size:12px;}
+  .lb-row{display:flex;gap:10px;justify-content:space-between;align-items:center;width:100%;max-width:560px;margin:6px auto;padding:10px 14px;background:var(--panel2);color:var(--text);border:1px solid #354362;border-radius:10px;cursor:pointer;font-size:15px;text-align:left;}
+  .lb-row:hover{border-color:var(--accent);}
+  .lb-name-wrap{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:12px 0;}
+  .lb-name-wrap input{background:#121828;color:var(--text);border:1px solid #354362;border-radius:8px;padding:8px 10px;font-size:15px;max-width:200px;}
 </style>
 </head>
 <body>
@@ -508,7 +521,7 @@
       <button class="tile" data-start="dots" data-art="dots" data-name="Dots and Boxes"><span class="pic"></span><span class="tname">Dots and Boxes</span></button>
       <button class="tile" data-start="battleship" data-art="battleship" data-name="Battleship"><span class="pic"></span><span class="tname">Battleship</span></button>
     </div>
-    <p class="hint">Tic-Tac-Toe, Connect Four and Reversi also have a <b>2 Players</b> option on their difficulty screens — and Chess, Checkers, Tic-Tac-Toe, Connect Four, Reversi, Dots and Boxes, Battleship, Tank Duel, Tron, Snake Duel, Turbo Cars and Moto Dash can be played <b>🌐 online against a friend on another device</b> — over the internet, or over your own WiFi with the <b>🖥️ LAN Server</b> (see the Software section).</p>
+    <p class="hint">Tic-Tac-Toe, Connect Four and Reversi also have a <b>2 Players</b> option on their difficulty screens — and Chess, Checkers, Tic-Tac-Toe, Connect Four, Reversi, Dots and Boxes, Battleship, Tank Duel, Tron, Snake Duel, Air Hockey, Racing Duel, Turbo Cars and Moto Dash can be played <b>🌐 online against a friend on another device</b> — over the internet, or over your own WiFi with the <b>🖥️ LAN Server</b> (see the Software section).</p>
     </div>
     <div class="hub-section">
     <div class="hub-group">🏆 More Classics</div>
@@ -547,8 +560,25 @@
       <button class="tile" data-start="sw-seq" data-art="sw-seq" data-name="Step Sequencer"><span class="pic"></span><span class="tname">Step Sequencer</span></button>
       <button class="tile" data-start="sw-calc" data-art="sw-calc" data-name="Calculator"><span class="pic"></span><span class="tname">Calculator</span></button>
       <button class="tile" data-start="laninfo" data-art="laninfo" data-name="LAN Server"><span class="pic"></span><span class="tname">LAN Server</span></button>
+      <button class="tile" data-start="leaderboards" data-art="leaderboards" data-name="Leaderboards"><span class="pic"></span><span class="tname">🏆 Leaderboards</span></button>
     </div>
     </div>
+  </section>
+
+  <!-- ================= LEADERBOARDS (feature, not a game) ================= -->
+  <section class="game" id="game-leaderboards">
+    <div class="controls"><button class="btn btn-main-menu">← Main Menu</button></div>
+    <h2>🏆 Leaderboards</h2>
+    <p class="hint" id="lb-scope-note">Top 10 scores for every singleplayer game.</p>
+    <div class="lb-name-wrap">
+      <label for="lb-name-input">Your name:</label>
+      <input id="lb-name-input" type="text" maxlength="24" autocomplete="off" placeholder="Player">
+      <button class="btn primary" id="lb-name-save">Save name</button>
+    </div>
+    <div id="lb-list"></div>
+    <div id="lb-detail"></div>
+    <div class="controls" style="margin-top:16px"><button class="btn" id="lb-clear">🗑 Clear all leaderboards</button></div>
+    <p class="hint">Scores are saved on this device. If you open this page through the LAN Server (see 💻 Software), everyone's leaderboards on the same WiFi are shared automatically.</p>
   </section>
 
   <!-- ================= DIFFICULTY ================= -->
@@ -781,7 +811,7 @@
   <!-- ================= MINESWEEPER ================= -->
   <section class="game" id="game-mines">
     <h2>💣 Minesweeper</h2>
-    <div class="status" id="mines-status">⏱ 0s · 🚩 0/10 · Click a cell to start</div>
+    <div class="status" id="mines-status">⏱ 0s · 🚩 0/11 · Click a cell to start</div>
     <div class="controls">
       <button class="btn primary" id="mines-restart">New Game</button>
       <button class="btn" id="mines-flagmode">🚩 Flag mode: OFF</button>
@@ -1180,7 +1210,7 @@
       <code style="display:block; background:#0d1226; padding:10px 14px; border-radius:8px; margin:8px 0;">node lan-server.js</code>
       3️⃣ The host computer prints an address like <b><code>192.168.1.5:8765</code></b> (with <code>http://</code> in front). Everyone on the <b>same WiFi</b> opens that address in their browser.<br>
       4️⃣ Open any online game → <b>🌐 Play Online</b> → choose <b>🏠 LAN (WiFi)</b> → one player creates a room, the other joins with the 5-letter code — exactly like internet play.</p>
-      <p><b>Notes:</b> the host computer has to stay on with the server running while you play. The LAN option only appears when the page was opened through the LAN server (on the public website it shows a hint instead). All 12 online games work over LAN.</p>
+      <p><b>Notes:</b> the host computer has to stay on with the server running while you play. The LAN option only appears when the page was opened through the LAN server (on the public website it shows a hint instead). All 14 online games work over LAN. <b>Leaderboards:</b> when everyone opens the page through this LAN server, singleplayer leaderboards are shared across all devices on the WiFi automatically — no setup needed.</p>
     </div>
     <div class="controls">
       <button class="btn btn-main-menu">Main Menu</button>
@@ -1415,7 +1445,7 @@
       <button class="btn btn-main-menu">Main Menu</button>
     </div>
     <div class="jw-board" id="jewel-board"></div>
-    <p class="hint">How to play: Click a jewel, then an adjacent jewel to swap them. Match 3+ in a row to score — matches cascade for bonus points. You have 30 moves to reach 1,000 points. Moves mode: 30 moves, target 1,000.</p>
+    <p class="hint">How to play: Click a jewel, then an adjacent jewel to swap them. Match 3+ in a row to score — matches cascade for bonus points. You have 30 moves to reach 1,100 points. Moves mode: 30 moves, target 1,100.</p>
   </section>
 
   <!-- ================= BUBBLE POP ================= -->
@@ -1540,7 +1570,7 @@
       <button class="btn" id="mm-clear">Clear</button>
     </div>
     <div id="mm-history"></div>
-    <p class="hint">How to play: Crack the secret code — 4 pegs, 6 colours (colours can repeat). Build a guess from the palette, then Submit. Feedback: black ● = right colour in the right place, white ● = right colour in the wrong place. You have 10 guesses.</p>
+    <p class="hint">How to play: Crack the secret code — 4 pegs, 6 colours (colours can repeat). Build a guess from the palette, then Submit. Feedback: black ● = right colour in the right place, white ● = right colour in the wrong place. You have 9 guesses.</p>
   </section>
 
   <!-- ================= LIGHTS OUT ================= -->
@@ -1549,9 +1579,9 @@
     <div class="status" id="lo-status">Moves: 0</div>
     <div class="controls">
       <button class="btn primary" id="lo-restart">New Puzzle</button>
-      <button class="btn" id="lo-easy">Easy (6)</button>
-      <button class="btn" id="lo-med">Medium (10)</button>
-      <button class="btn" id="lo-hard">Impossible (16)</button>
+      <button class="btn" id="lo-easy">Easy (7)</button>
+      <button class="btn" id="lo-med">Medium (11)</button>
+      <button class="btn" id="lo-hard">Impossible (17)</button>
       <button class="btn btn-main-menu">Main Menu</button>
     </div>
     <div class="lo-board" id="lo-board"></div>
@@ -1904,7 +1934,7 @@ function chessSearch(st, depth, alpha, beta, ply){
 function chessBestMove(st, difficulty){
   const moves = chessOrderMoves(chessLegalMoves(st));
   if (moves.length === 0) return null;
-  if (difficulty === 'easy' && Math.random() < 0.3) return moves[Math.floor(Math.random() * moves.length)];
+  if (difficulty === 'easy' && Math.random() < 0.27) return moves[Math.floor(Math.random() * moves.length)];
   const depth = difficulty === 'easy' ? 2 : difficulty === 'medium' ? 3 : 4;
   let best = -Infinity, bestMoves = [];
   let alpha = -Infinity;
@@ -1991,7 +2021,7 @@ function checkersEval(b){
   for (let i = 0; i < 64; i++){
     const p = b[i]; if (!p) continue;
     const r = Math.floor(i / 8);
-    let v = checkersIsKing(p) ? 180 : 100;
+    let v = checkersIsKing(p) ? 190 : 100;
     if (p === 'r') v += (6 - r) * 4;        // advancement
     if (p === 'b') v += (r - 1) * 4;
     if (i % 8 === 0 || i % 8 === 7) v += 4;  // edge safety
@@ -2017,7 +2047,7 @@ function checkersSearch(st, depth, alpha, beta){
 function checkersBestMove(st, difficulty){
   const moves = checkersLegalMoves(st);
   if (moves.length === 0) return null;
-  if (difficulty === 'easy' && Math.random() < 0.35) return moves[Math.floor(Math.random() * moves.length)];
+  if (difficulty === 'easy' && Math.random() < 0.32) return moves[Math.floor(Math.random() * moves.length)];
   const depth = difficulty === 'easy' ? 2 : difficulty === 'medium' ? 5 : 8;
   let best = -Infinity, bestMove = moves[0], alpha = -Infinity;
   for (const m of moves){
@@ -2079,13 +2109,13 @@ function tttChooseMove(b, difficulty){
   if (empty.length === 0) return -1;
   if (difficulty === 'impossible') return tttPerfectMove(b);
   if (difficulty === 'easy'){
-    if (Math.random() < 0.85) return empty[Math.floor(Math.random() * empty.length)];
+    if (Math.random() < 0.77) return empty[Math.floor(Math.random() * empty.length)];
     return tttPerfectMove(b);
   }
-  // medium: takes wins and blocks, but plays randomly 40% of the time otherwise
+  // medium: takes wins and blocks, but plays randomly 36% of the time otherwise
   for (const i of empty){ const t = b.slice(); t[i] = 'O'; if (tttWinner(t) === 'O') return i; }
   for (const i of empty){ const t = b.slice(); t[i] = 'X'; if (tttWinner(t) === 'X') return i; }
-  if (Math.random() < 0.4) return empty[Math.floor(Math.random() * empty.length)];
+  if (Math.random() < 0.36) return empty[Math.floor(Math.random() * empty.length)];
   return tttPerfectMove(b);
 }
 
@@ -2099,7 +2129,7 @@ function tttChooseMove(b, difficulty){
    (140ms) is unchanged from the original build; the floor dropped from
    62ms to 48ms and the steps come faster, so a long run is much quicker. */
 function snakeDelayFor(score){
-  return Math.max(48, 140 - Math.floor(score / 40) * 13);
+  return Math.max(44, 127 - Math.floor(score / 40) * 14);
 }
 function snakeCreate(){
   const s = { n:20, snake:[{x:10,y:10},{x:9,y:10},{x:8,y:10}], dir:{x:1,y:0}, nextDir:{x:1,y:0}, food:null, score:0, alive:true, won:false };
@@ -2133,10 +2163,10 @@ function snakeTick(s){
 // ---------- Flappy ----------
 /* Difficulty ramp: pipes move faster and the gap narrows as the score
    grows. At score 0 both are exactly the original build's values. */
-function flappySpeedFor(score){ return 2.6 + Math.min(1.5, score * 0.045); }
-function flappyGapFor(score){ return Math.max(110, 132 - score * 0.7); }
+function flappySpeedFor(score){ return 2.86 + Math.min(1.65, score * 0.05); }
+function flappyGapFor(score){ return Math.max(104, 124 - score * 0.77); }
 function flappyCreate(){
-  return { w:360, h:480, y:240, vy:0, pipes:[{ x:400, gapY:170, gap:132, counted:false }], score:0, alive:true, t:0 };
+  return { w:360, h:480, y:240, vy:0, pipes:[{ x:400, gapY:170, gap:124, counted:false }], score:0, alive:true, t:0 };
 }
 function flappyFlap(s){ if (s.alive) s.vy = -7.6; }
 function flappyTick(s){
@@ -2148,7 +2178,7 @@ function flappyTick(s){
   if (s.y >= s.h - R){ s.y = s.h - R; s.alive = false; return s; }
   const spd = flappySpeedFor(s.score);
   for (const p of s.pipes){
-    const GAP = p.gap || 132;
+    const GAP = p.gap || 124;
     p.x -= spd;
     if (!p.counted && p.x + PW < BX){ p.counted = true; s.score++; }
     if (BX + R > p.x && BX - R < p.x + PW && (s.y - R < p.gapY || s.y + R > p.gapY + GAP)) s.alive = false;
@@ -2166,12 +2196,12 @@ function flappyTick(s){
 /* Difficulty ramp: every brick broken nudges the ball faster (target
    speed grows to 1.85x the starting speed); the ball eases toward the
    target so it never jumps suddenly. A lost ball resets to base speed. */
-const BREAKOUT_BASE_SPEED = Math.hypot(3, 3.4);
-function breakoutSpeedFor(broken){ return BREAKOUT_BASE_SPEED * Math.min(1.85, 1 + broken * 0.022); }
+const BREAKOUT_BASE_SPEED = Math.hypot(3.3, 3.74);
+function breakoutSpeedFor(broken){ return BREAKOUT_BASE_SPEED * Math.min(2.0, 1 + broken * 0.024); }
 function breakoutCreate(){
   const bricks = [];
   for (let r = 0; r < 5; r++) for (let c = 0; c < 8; c++) bricks.push({ x: 8 + c * 48, y: 46 + r * 22, w: 44, h: 16, alive: true });
-  return { w:400, h:420, paddle:{ x:160, w:80 }, ball:{ x:200, y:300, vx:3, vy:-3.4, r:7 }, bricks, lives:3, score:0, broken:0, over:false, won:false };
+  return { w:400, h:420, paddle:{ x:162, w:76 }, ball:{ x:200, y:300, vx:3.3, vy:-3.74, r:7 }, bricks, lives:3, score:0, broken:0, over:false, won:false };
 }
 function breakoutTick(s){
   if (s.over || s.won) return s;
@@ -2205,7 +2235,7 @@ function breakoutTick(s){
   if (b.y - b.r > s.h){
     s.lives--;
     if (s.lives <= 0) s.over = true;
-    else { b.x = 200; b.y = 300; b.vx = 3 * (Math.random() < 0.5 ? -1 : 1); b.vy = -3.4; s.paddle.x = 160; }
+    else { b.x = 200; b.y = 300; b.vx = 3.3 * (Math.random() < 0.5 ? -1 : 1); b.vy = -3.74; s.paddle.x = 162; }
   }
   return s;
 }
@@ -2224,7 +2254,7 @@ function pongTick(s){
   // few frames and moves with a capped speed — a passive or lazy player now
   // loses, but a fast, well-angled shot can still beat it.
   s.frame = (s.frame || 0) + 1;
-  if (s.aiTarget === undefined || s.frame % 6 === 0){
+  if (s.aiTarget === undefined || s.frame % 5 === 0){
     let target = s.h / 2; // drift back to centre while the ball moves away
     if (b.vx > 0){
       const t = (s.w - 22 - b.x) / b.vx;
@@ -2238,7 +2268,7 @@ function pongTick(s){
     }
     s.aiTarget = target;
   }
-  const aiCenter = s.ay + s.ph / 2, diff = s.aiTarget - aiCenter, CAP = 3.45;
+  const aiCenter = s.ay + s.ph / 2, diff = s.aiTarget - aiCenter, CAP = 3.8;
   s.ay += Math.max(-CAP, Math.min(CAP, diff));
   s.ay = Math.max(0, Math.min(s.h - s.ph, s.ay));
   s.py = Math.max(0, Math.min(s.h - s.ph, s.py));
@@ -2283,7 +2313,7 @@ function spaceSpawnWave(s){
   for (let i = 0; i < weavers; i++)
     s.enemies.push({ x: 60, y: -20 - i * 52, anchor: 50 + Math.random() * (s.w - 100), phase: Math.random() * 6.28, alive: true, type: 'weaver', hp: 1, form: false, flash: 0 });
   s.dir = 1;
-  s.kcool = Math.max(90, 190 - s.wave * 10);
+  s.kcool = Math.max(82, 173 - s.wave * 10);
 }
 function spaceSpawnKamikaze(s){
   const e = { x: 30 + Math.random() * (s.w - 60), y: -16, alive: true, type: 'kamikaze', hp: 1, form: false, flash: 0 };
@@ -2301,27 +2331,27 @@ function spaceTick(s){
   for (const bl of s.bullets) bl.y -= 7;
   s.bullets = s.bullets.filter(bl => bl.y > -10);
   // Formation movement (basic + tank only)
-  const speed = 0.55 + s.wave * 0.12;
+  const speed = 0.61 + s.wave * 0.13;
   let edge = false;
   for (const e of s.enemies){ if (!e.alive || !e.form) continue; e.x += s.dir * speed; if (e.x > s.w - 24 || e.x < 24) edge = true; }
   if (edge){ s.dir *= -1; for (const e of s.enemies) if (e.alive && e.form) e.y += 15; }
   // Weavers: sine-wave descent
   for (const e of s.enemies){
     if (!e.alive || e.type !== 'weaver') continue;
-    e.y += 0.8;
+    e.y += 0.88;
     e.x = e.anchor + Math.sin(s.t * 0.07 + e.phase) * 34;
   }
   // Kamikaze spawner (wave 2+), only while the wave still has other ships
   if (s.wave >= 2 && s.enemies.some(e => e.alive && e.type !== 'kamikaze')){
     s.kcool--;
-    if (s.kcool <= 0){ s.kcool = Math.max(75, 165 - s.wave * 9); spaceSpawnKamikaze(s); }
+    if (s.kcool <= 0){ s.kcool = Math.max(68, 150 - s.wave * 9); spaceSpawnKamikaze(s); }
   }
   // Kamikazes home in on the ship
   for (const e of s.enemies){
     if (!e.alive || e.type !== 'kamikaze') continue;
     const dx = s.shipX - e.x, dy = (s.h - 30) - e.y, d = Math.hypot(dx, dy) || 1;
-    e.x += dx / d * 2.7;
-    e.y += dy / d * 2.7;
+    e.x += dx / d * 2.97;
+    e.y += dy / d * 2.97;
     if (d < 20){
       e.alive = false;
       s.lastBoom = { x: e.x, y: e.y };
@@ -2354,7 +2384,7 @@ function spaceTick(s){
   if (s.wave >= 2 && !s.over){
     s.ecool--;
     if (s.ecool <= 0){
-      s.ecool = Math.max(26, 64 - s.wave * 5);
+      s.ecool = Math.max(24, 58 - s.wave * 5);
       const shooters = s.enemies.filter(e => e.alive && e.form);
       if (shooters.length && s.ebullets.length < 3){
         const e = shooters[Math.floor(Math.random() * shooters.length)];
@@ -2362,7 +2392,7 @@ function spaceTick(s){
       }
     }
   }
-  for (const eb of s.ebullets) eb.y += 3.6;
+  for (const eb of s.ebullets) eb.y += 3.96;
   s.ebullets = s.ebullets.filter(eb => eb.y < s.h + 8);
   if (s.invuln > 0) s.invuln--;
   if (s.invuln <= 0){
@@ -2404,8 +2434,8 @@ function spaceTick(s){
    the run to an end on contact, and brown breakable platforms crack and
    fall away when landed on — they give no bounce. */
 function doodleCreate(){
-  const plats = [{ x: 150, y: 440, w: 64, kind: 'normal' }];
-  for (let i = 1; i < 9; i++) plats.push({ x: Math.random() * 296, y: 440 - i * 56, w: 64, kind: 'normal' });
+  const plats = [{ x: 150, y: 440, w: 60, kind: 'normal' }];
+  for (let i = 1; i < 9; i++) plats.push({ x: Math.random() * 300, y: 440 - i * 56, w: 60, kind: 'normal' });
   return { w:360, h:480, x:180, y:404, vx:0, vy:-9.5, plats, monsters:[], holes:[], camY:0, minY:404, score:0, bonus:0, alive:true, deathCause:null, lastStomp:null };
 }
 function doodleTick(s, move){
@@ -2454,12 +2484,12 @@ function doodleTick(s, move){
   let topY = s.plats.length ? Math.min(...s.plats.map(p => p.y)) : s.camY + s.h;
   let genGuard = 0;
   while (topY > s.camY - 60 && genGuard++ < 40){
-    topY -= 52 + Math.random() * 16;
-    const np = { x: Math.random() * (s.w - 64), y: topY, w: 64, kind: Math.random() < 0.16 ? 'break' : 'normal' };
+    topY -= 55 + Math.random() * 16;
+    const np = { x: Math.random() * (s.w - 60), y: topY, w: 60, kind: Math.random() < 0.18 ? 'break' : 'normal' };
     s.plats.push(np);
     const roll = Math.random();
-    if (roll < 0.10) s.monsters.push({ x: np.x + np.w / 2, y: topY - 15, r: 13, alive: true });
-    else if (roll < 0.155) s.holes.push({ x: 30 + Math.random() * (s.w - 60), y: topY - 64 - Math.random() * 30, r: 16 });
+    if (roll < 0.11) s.monsters.push({ x: np.x + np.w / 2, y: topY - 15, r: 13, alive: true });
+    else if (roll < 0.17) s.holes.push({ x: 30 + Math.random() * (s.w - 60), y: topY - 64 - Math.random() * 30, r: 16 });
   }
   if (s.y > s.camY + s.h + 10) s.alive = false;
   return s;
@@ -2467,7 +2497,7 @@ function doodleTick(s, move){
 
 // ---------- Stack ----------
 function stackCreate(){
-  return { w:360, base:180, blocks:[{ x: 90, w: 180 }], cur:{ x: 0, w: 180, dir: 1 }, speed: 2.2, score: 0, over: false };
+  return { w:360, base:180, blocks:[{ x: 90, w: 180 }], cur:{ x: 0, w: 180, dir: 1 }, speed: 2.42, score: 0, over: false };
 }
 function stackTick(s){
   if (s.over) return s;
@@ -2485,7 +2515,7 @@ function stackDrop(s){
   s.score++;
   // Difficulty ramp: the per-drop speed-up itself grows every 8 blocks,
   // so a tall tower moves much faster than the old flat +0.16/drop.
-  s.speed += 0.16 + Math.floor(s.score / 8) * 0.045;
+  s.speed += 0.176 + Math.floor(s.score / 8) * 0.05;
   s.cur = { x: s.cur.dir > 0 ? 0 : s.w - (end - start), w: end - start, dir: s.cur.dir };
   return s;
 }
@@ -2495,7 +2525,7 @@ function g2048Spawn(b){
   const empty = [];
   for (let i = 0; i < 16; i++) if (!b[i]) empty.push(i);
   if (!empty.length) return b;
-  b[empty[Math.floor(Math.random() * empty.length)]] = Math.random() < 0.9 ? 2 : 4;
+  b[empty[Math.floor(Math.random() * empty.length)]] = Math.random() < 0.89 ? 2 : 4;
   return b;
 }
 function g2048Create(){
@@ -2637,7 +2667,7 @@ function p15Solvable(b){
 function p15Create(){
   const b = p15SolvedBoard();
   let prevBlank = -1;
-  for (let k = 0; k < 160; k++){
+  for (let k = 0; k < 176; k++){
     const blank = b.indexOf(0);
     const r = Math.floor(blank / 4), c = blank % 4, opts = [];
     if (r > 0) opts.push(blank - 4); if (r < 3) opts.push(blank + 4);
@@ -2662,9 +2692,9 @@ function p15Move(st, idx){
 
 // ---------- Hangman ----------
 const HANG_WORDS = [
-  { w: 'PIZZA', cat: 'Food' }, { w: 'BANANA', cat: 'Food' }, { w: 'BURGER', cat: 'Food' }, { w: 'POPCORN', cat: 'Food' },
-  { w: 'PENGUIN', cat: 'Animals' }, { w: 'GIRAFFE', cat: 'Animals' }, { w: 'OCTOPUS', cat: 'Animals' }, { w: 'PANDA', cat: 'Animals' },
-  { w: 'ROCKET', cat: 'Space' }, { w: 'PLANET', cat: 'Space' }, { w: 'ASTRONAUT', cat: 'Space' }, { w: 'GALAXY', cat: 'Space' },
+  { w: 'PIZZA', cat: 'Food' }, { w: 'BANANA', cat: 'Food' }, { w: 'QUINOA', cat: 'Food' }, { w: 'POPCORN', cat: 'Food' },
+  { w: 'PENGUIN', cat: 'Animals' }, { w: 'GIRAFFE', cat: 'Animals' }, { w: 'OCTOPUS', cat: 'Animals' }, { w: 'JAGUAR', cat: 'Animals' },
+  { w: 'QUASAR', cat: 'Space' }, { w: 'PLANET', cat: 'Space' }, { w: 'ASTRONAUT', cat: 'Space' }, { w: 'GALAXY', cat: 'Space' },
   { w: 'SOCCER', cat: 'Sports' }, { w: 'TENNIS', cat: 'Sports' }, { w: 'SKATEBOARD', cat: 'Sports' }, { w: 'TROPHY', cat: 'Sports' },
   { w: 'GUITAR', cat: 'Fun stuff' }, { w: 'RAINBOW', cat: 'Fun stuff' }, { w: 'VOLCANO', cat: 'Fun stuff' }, { w: 'TREASURE', cat: 'Fun stuff' }
 ];
@@ -2723,9 +2753,9 @@ function c4WindowScore(window, player){
   const theirs = window.filter(v => v === opp).length;
   const empty = window.filter(v => v === 0).length;
   if (mine === 4) return 100000;
-  if (mine === 3 && empty === 1) return 120;
+  if (mine === 3 && empty === 1) return 132;
   if (mine === 2 && empty === 2) return 12;
-  if (theirs === 3 && empty === 1) return -110;
+  if (theirs === 3 && empty === 1) return -121;
   if (theirs === 4) return -100000;
   return 0;
 }
@@ -2733,7 +2763,7 @@ function c4ScoreBoard(b, player){
   let s = 0;
   for (let r = 0; r < 6; r++){ // horizontal + center bonus
     for (let c = 0; c < 4; c++) s += c4WindowScore([b[r*7+c], b[r*7+c+1], b[r*7+c+2], b[r*7+c+3]], player);
-    if (b[r * 7 + 3] === player) s += 8;
+    if (b[r * 7 + 3] === player) s += 9;
   }
   for (let c = 0; c < 7; c++) for (let r = 0; r < 3; r++) s += c4WindowScore([b[r*7+c], b[(r+1)*7+c], b[(r+2)*7+c], b[(r+3)*7+c]], player);
   for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) s += c4WindowScore([b[r*7+c], b[(r+1)*7+c+1], b[(r+2)*7+c+2], b[(r+3)*7+c+3]], player);
@@ -2760,7 +2790,7 @@ function c4BestMove(b, difficulty){
   const cols = c4LegalCols(b);
   if (!cols.length) return -1;
   if (difficulty === 'easy'){
-    if (Math.random() < 0.6) return cols[Math.floor(Math.random() * cols.length)];
+    if (Math.random() < 0.54) return cols[Math.floor(Math.random() * cols.length)];
   }
   if (difficulty === 'easy' || difficulty === 'medium'){
     // take an immediate win, block an immediate loss
@@ -3216,7 +3246,7 @@ function revEval(b, player){
     if (b[i] === player) score += REV_WEIGHTS[i] + 1;
     else if (b[i] === opp) score -= REV_WEIGHTS[i] + 1;
   }
-  score += (revLegalMoves(b, player).length - revLegalMoves(b, opp).length) * 4;
+  score += (revLegalMoves(b, player).length - revLegalMoves(b, opp).length) * 5;
   return score;
 }
 function revSearch(b, player, root, depth, alpha, beta){
@@ -3245,7 +3275,7 @@ function revBestMove(b, player, difficulty){
   const moves = revLegalMoves(b, player);
   if (!moves.length) return -1;
   if (difficulty === 'easy'){
-    if (Math.random() < 0.35) return moves[Math.floor(Math.random() * moves.length)];
+    if (Math.random() < 0.32) return moves[Math.floor(Math.random() * moves.length)];
     let best = -Infinity, pick = moves[0];
     for (const m of moves){ const sc = revFlips(b, player, m).length + (REV_WEIGHTS[m] > 50 ? 8 : 0); if (sc > best){ best = sc; pick = m; } }
     return pick;
@@ -3373,8 +3403,8 @@ function tetSoftStep(s){
    unchanged at 4) and both fresh rocks and split fragments fly faster
    on later waves. */
 function astWaveCount(wave){ return 3 + wave + Math.floor(wave / 2); }
-function astRockMul(wave){ return 1 + (wave - 1) * 0.05; }
-function astSplitMul(wave){ return 1 + (wave - 1) * 0.07; }
+function astRockMul(wave){ return 1.1 + (wave - 1) * 0.055; }
+function astSplitMul(wave){ return 1.1 + (wave - 1) * 0.077; }
 function astCreate(){
   const s = { w: 640, h: 400, ship: { x: 320, y: 200, a: -Math.PI / 2, vx: 0, vy: 0 }, bullets: [], rocks: [], lives: 3, score: 0, wave: 0, over: false, invuln: 0, cool: 0 };
   astSpawnWave(s);
@@ -3493,14 +3523,16 @@ function pacTick(s){
     const key = p.x + ',' + p.y;
     if (s.pellets.has(key)){ s.pellets.delete(key); s.score += 10; if (!s.pellets.size){ s.won = true; s.over = true; } }
   }
-  // Ghosts step every 8 frames
-  if (s.frame % 8 === 0){
+  // Ghosts step every ~7.3 frames (10% faster than the old every-8)
+  s.ghostAcc = (s.ghostAcc || 0) + 1.1;
+  if (s.ghostAcc >= 8){
+    s.ghostAcc -= 8;
     for (const g of s.ghosts){
       const opts = pacDirs(g.x, g.y).filter(([dx, dy]) => !(dx === -g.dx && dy === -g.dy) || pacDirs(g.x, g.y).length === 1);
       if (!opts.length) continue;
       let pick;
       g.scatter--;
-      if (g.scatter > 0 || Math.random() < 0.18) pick = opts[Math.floor(Math.random() * opts.length)];
+      if (g.scatter > 0 || Math.random() < 0.16) pick = opts[Math.floor(Math.random() * opts.length)];
       else {
         // Personality targeting: chase = hunt the player, ambush = aim 4
         // tiles ahead of the player, patrol = cycle the maze corners,
@@ -3546,7 +3578,7 @@ function frogCreate(level){
     for (let i = 0; i < count; i++) out.push({ x: i * gap + (row % 2) * 60, w, speed });
     return out;
   };
-  const sp = 1 + (level - 1) * 0.25;
+  const sp = 1.1 + (level - 1) * 0.275;
   return {
     w: 520, h: 520, rowH: 40, level, lives: 3, score: 0, over: false,
     frog: { x: 250, y: 12 * 40 + 4 },
@@ -3606,10 +3638,10 @@ function frogTick(s){
 /* Difficulty ramp: top speed is higher and arrives sooner than the old
    build, and obstacles spawn closer together the further you get. At
    distance 0 both values are exactly the original build's. */
-function dinoSpeedFor(dist){ return Math.min(14.5, 6 + dist / 1700); }
-function dinoSpawnBase(dist, speed){ return 46 - Math.min(20, speed) - Math.min(16, dist / 800); }
+function dinoSpeedFor(dist){ return Math.min(16, 6.6 + dist / 1550); }
+function dinoSpawnBase(dist, speed){ return 42 - Math.min(20, speed) - Math.min(16, dist / 800); }
 function dinoCreate(){
-  return { w: 640, h: 200, ground: 168, y: 0, vy: 0, obstacles: [], dist: 0, speed: 6, over: false, ducking: false, spawnIn: 70, score: 0 };
+  return { w: 640, h: 200, ground: 168, y: 0, vy: 0, obstacles: [], dist: 0, speed: 6.6, over: false, ducking: false, spawnIn: 70, score: 0 };
 }
 function dinoTick(s, inp){
   if (s.over) return s;
@@ -3669,7 +3701,7 @@ function cubeBuildLevel(def){
   return { name: def.name, label: def.label, speed: def.speed, feats, length: x + (def.padEnd || 500) };
 }
 const CUBE_LEVELS = [
-  cubeBuildLevel({ name: 'First Steps', label: 'Easy', speed: 5.4, padEnd: 700, segs: [
+  cubeBuildLevel({ name: 'First Steps', label: 'Easy', speed: 5.9, padEnd: 700, segs: [
     [0, 's', 1], [300, 's', 1], [300, 's', 2], [330, 's', 1], [280, 'b', 90, 34], [330, 's', 2],
     [320, 's', 1], [270, 's', 3], [360, 'f', 120, 0], [340, 's', 2], [330, 'b', 70, 68], [350, 's', 1],
     [330, 'p'], [50, 's', 4], [380, 's', 2], [320, 's', 1], [300, 'b', 80, 34], [130, 'b', 80, 68],
@@ -3683,7 +3715,7 @@ const CUBE_LEVELS = [
     [310, 's', 2], [300, 's', 1], [330, 'p'], [50, 's', 4], [390, 's', 3], [320, 'b', 80, 34],
     [130, 'b', 80, 68], [340, 's', 2], [310, 's', 6], [95, 'o', 66], [430, 's', 1], [290, 's', 2],
   ]}),
-  cubeBuildLevel({ name: 'Spike Yard', label: 'Normal', speed: 5.9, padEnd: 800, segs: [
+  cubeBuildLevel({ name: 'Spike Yard', label: 'Normal', speed: 6.5, padEnd: 800, segs: [
     [0, 's', 2], [310, 's', 3], [340, 's', 1], [270, 'b', 80, 34], [320, 's', 2], [300, 'f', 110, 0],
     [330, 's', 3], [350, 'p'], [50, 's', 5], [400, 's', 2], [300, 'b', 70, 68], [140, 'b', 70, 34],
     [330, 's', 1], [260, 's', 2], [300, 's', 7], [105, 'o', 66], [430, 'f', 140, 3], [380, 's', 2],
@@ -3699,7 +3731,7 @@ const CUBE_LEVELS = [
     [320, 's', 1], [290, 's', 2], [330, 'p'], [50, 's', 5], [400, 's', 3], [310, 's', 2],
     [300, 'f', 120, 0], [330, 's', 7], [105, 'o', 66], [450, 's', 2], [300, 's', 1],
   ]}),
-  cubeBuildLevel({ name: 'Overdrive', label: 'Hard', speed: 6.4, padEnd: 900, segs: [
+  cubeBuildLevel({ name: 'Overdrive', label: 'Hard', speed: 7.0, padEnd: 900, segs: [
     [0, 's', 3], [320, 's', 2], [300, 'p'], [50, 's', 5], [400, 's', 3], [330, 'b', 80, 68],
     [330, 's', 7], [105, 'o', 66], [440, 'f', 150, 3], [390, 's', 2], [300, 'b', 70, 34], [130, 'b', 70, 68],
     [130, 'b', 70, 100], [360, 's', 3], [320, 'p'], [50, 's', 7], [105, 'o', 70], [460, 's', 2],
@@ -3825,13 +3857,13 @@ function sudokuFill(g, rng){
   }
   return true;
 }
-// difficulty: 'easy' | 'medium' | 'impossible' -> target givens 42 / 32 / 26
+// difficulty: 'easy' | 'medium' | 'impossible' -> target givens 38 / 29 / 24
 function sudokuGenerate(difficulty, seed){
   const rng = mulberry32(seed === undefined ? Math.floor(Math.random() * 1e9) : seed);
   const solution = Array(81).fill(0);
   sudokuFill(solution, rng);
   const puzzle = solution.slice();
-  const target = difficulty === 'easy' ? 42 : difficulty === 'medium' ? 32 : 26;
+  const target = difficulty === 'easy' ? 38 : difficulty === 'medium' ? 29 : 24;
   const order = Array.from({ length: 81 }, (_, i) => i);
   for (let k = order.length - 1; k > 0; k--){ const j = Math.floor(rng() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; }
   let givens = 81;
@@ -3855,7 +3887,7 @@ function sudokuIsComplete(puzzle, solution){
 
 // ---------- Maze Escape (seeded generator) ----------
 function mazeGenerate(seed, cols, rows){
-  cols = cols || 15; rows = rows || 11;
+  cols = cols || 15; rows = rows || 12;
   const rng = mulberry32(seed);
   const W = cols * 2 + 1, H = rows * 2 + 1;
   const grid = Array(W * H).fill(1);
@@ -3895,7 +3927,7 @@ function mazePathExists(m){
 }
 
 // ---------- Word Guess (Wordle style) ----------
-const WORDLE_WORDS = ['apple', 'brave', 'crane', 'dream', 'eagle', 'flame', 'grape', 'house', 'input', 'juice', 'karma', 'lemon', 'mango', 'night', 'ocean', 'piano', 'queen', 'river', 'stone', 'tiger', 'ultra', 'vivid', 'water', 'xenon', 'youth', 'zebra', 'cloud', 'dance', 'earth', 'frost', 'giant', 'heart', 'ivory', 'jolly', 'koala', 'light', 'music', 'noble', 'orbit', 'pearl', 'quilt', 'roast', 'solar', 'train', 'urban', 'vapor', 'whale', 'yield', 'zesty', 'beach', 'candy', 'delta', 'ember', 'fable', 'glory', 'honey', 'spice', 'jewel', 'kiosk', 'lunar', 'mirth', 'novel', 'olive', 'plumb', 'robin', 'salsa', 'tulip', 'viper', 'woven', 'yacht', 'zippy', 'bloom', 'charm', 'drift', 'elite', 'ferry', 'gloom', 'haven', 'islet', 'jazzy', 'keeps', 'lilac', 'mason', 'north', 'otter', 'pilot', 'quest', 'ridge', 'snore', 'thorn', 'umber', 'valve', 'wings', 'yodel', 'zilch'];
+const WORDLE_WORDS = ['apple', 'brave', 'crane', 'dream', 'eagle', 'flame', 'grape', 'jumpy', 'input', 'juice', 'karma', 'lemon', 'mango', 'night', 'ocean', 'piano', 'queen', 'river', 'stone', 'tiger', 'ultra', 'vivid', 'water', 'xenon', 'youth', 'zebra', 'cloud', 'quaff', 'earth', 'frost', 'giant', 'heart', 'ivory', 'jolly', 'koala', 'fjord', 'waltz', 'noble', 'orbit', 'pearl', 'quilt', 'roast', 'solar', 'train', 'urban', 'vapor', 'whale', 'yield', 'zesty', 'beach', 'candy', 'delta', 'ember', 'fable', 'glory', 'honey', 'spice', 'jewel', 'kiosk', 'lunar', 'mirth', 'novel', 'olive', 'plumb', 'robin', 'salsa', 'tulip', 'viper', 'woven', 'yacht', 'zippy', 'bloom', 'charm', 'drift', 'elite', 'ferry', 'gloom', 'haven', 'islet', 'jazzy', 'keeps', 'lilac', 'mason', 'north', 'otter', 'pilot', 'quest', 'ridge', 'snore', 'thorn', 'umber', 'valve', 'wings', 'yodel', 'zilch'];
 function wordleEvaluate(guess, answer){
   const res = Array(5).fill('absent');
   const counts = {};
@@ -3925,8 +3957,8 @@ function wordleSubmit(s){
 // ---------- Fruit Slice ----------
 /* Difficulty ramp: fruit spawns faster and bombs get more likely as the
    60 seconds run down. At tick 0 both are exactly the original values. */
-function fruitBombProb(s){ return Math.min(0.34, 0.18 + s.tick / 26000); }
-function fruitSpawnScale(s){ return Math.max(0.6, 1 - s.tick / 11000); }
+function fruitBombProb(s){ return Math.min(0.37, 0.198 + s.tick / 23600); }
+function fruitSpawnScale(s){ return Math.max(0.55, 1 - s.tick / 10000); }
 function fruitCreate(){
   return { w: 480, h: 480, fruits: [], score: 0, lives: 3, timeLeft: 60, spawnIn: 30, over: false, tick: 0 };
 }
@@ -3975,8 +4007,8 @@ function fruitSliceAt(s, x, y){
 /* Difficulty ramp: the cave gap now shrinks faster and to a tighter
    floor (106 vs 122), and the copter speeds up with distance. At
    distance 0 both are exactly the original build's values. */
-function copterGapAt(s, worldX){ return Math.max(106, 196 - worldX / 600); }
-function copterSpeedAt(camX){ return 3.1 + Math.min(1.6, camX / 12000); }
+function copterGapAt(s, worldX){ return Math.max(100, 186 - worldX / 545); }
+function copterSpeedAt(camX){ return 3.41 + Math.min(1.76, camX / 10900); }
 function copterCreate(seed){
   const rng = mulberry32(seed === undefined ? Math.floor(Math.random() * 1e9) : seed);
   const s = { w: 640, h: 360, y: 150, vy: 0, camX: 0, dist: 0, over: false, rng, tops: [] };
@@ -4033,6 +4065,396 @@ const BestStore = {
     return a[id];
   }
 };
+
+/* ================= LEADERBOARDS (local + shared over LAN) =================
+   Top-10 per singleplayer game, stored on this device
+   (gb_leaderboards_v1). When the page is served by the LAN server
+   (window.LAN_RELAY set), entries are also POSTed to the server and the
+   shared WiFi boards are fetched and merged for display. Any sync
+   failure falls back silently to the local board — a leaderboard must
+   never break a game. There is no backend on the public site, so there
+   boards are local-only and labelled "(this device)". */
+const Leaderboard = {
+  KEY: 'gb_leaderboards_v1',
+  _data: null, _shared: null, _sharedOk: false, _fetching: null,
+  _load(){
+    if (!this._data){
+      const v = GB_STORE.load(this.KEY, null);
+      this._data = (v && typeof v === 'object' && v.boards && typeof v.boards === 'object')
+        ? v : { name: 'Player', boards: {} };
+      if (typeof this._data.name !== 'string' || !this._data.name) this._data.name = 'Player';
+    }
+    return this._data;
+  },
+  _save(){ GB_STORE.save(this.KEY, this._load()); },
+  cleanName(n){
+    const c = String(n == null ? '' : n).replace(/[<>&"'`]/g, '').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 24);
+    return c || 'Player';
+  },
+  getName(){ return this._load().name; },
+  setName(n){ this._load().name = this.cleanName(n); this._save(); return this._data.name; },
+  isLan(){ try { return typeof window !== 'undefined' && !!window.LAN_RELAY; } catch (e) { return false; } },
+  _sort(entries, dir){
+    return entries.slice().sort((a, b) => (dir === 'low' ? a.s - b.s : b.s - a.s) || (a.d - b.d)).slice(0, 10);
+  },
+  /* Record a finished singleplayer run. dir: 'high' (score) or 'low'
+     (time/moves). Returns { entry, rank } — rank is 0-based, -1 if the
+     entry did not make the local top 10. */
+  record(id, gameName, score, dir, unit, label){
+    if (typeof score !== 'number' || !isFinite(score)) return null;
+    dir = dir === 'low' ? 'low' : 'high';
+    const data = this._load();
+    if (!data.boards[id]) data.boards[id] = { name: gameName || id, dir, unit: unit || '', entries: [] };
+    const board = data.boards[id];
+    board.name = gameName || board.name; board.dir = dir; board.unit = unit || '';
+    const entry = { n: this.getName(), s: Math.round(score * 10) / 10, d: Date.now(), l: String(label || '').slice(0, 60) };
+    /* One entry per player per game = their best result. A run only
+       updates the board if it beats that player's previous best. */
+    const mine = board.entries.find(e => e.n === entry.n);
+    const beats = mine ? (dir === 'low' ? entry.s < mine.s : entry.s > mine.s) : true;
+    let shown = entry;
+    if (beats){
+      board.entries = this._sort(board.entries.filter(e => e.n !== entry.n).concat([entry]), dir);
+      this._save();
+    } else {
+      shown = mine;
+    }
+    const rank = board.entries.indexOf(shown);
+    /* Always tell the LAN server: it applies the same best-per-player
+       rule, and this device may not hold the shared best yet. */
+    this._post(id, gameName, entry, dir, unit);
+    return { entry: shown, rank, improved: beats };
+  },
+  _post(id, gameName, entry, dir, unit){
+    if (!this.isLan() || typeof fetch === 'undefined') return;
+    try {
+      fetch('/api/leaderboard', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ game: id, gameName: gameName || id, name: entry.n, score: entry.s, dir, unit: unit || '', label: entry.l, date: entry.d })
+      }).then(r => { if (!r.ok) throw new Error('bad'); return r.json(); })
+        .then(data => { if (data && data.boards){ this._shared = data.boards; this._sharedOk = true; this._refreshPanels(); } })
+        .catch(() => { this._sharedOk = false; });
+    } catch (e) { this._sharedOk = false; }
+  },
+  fetchShared(){
+    if (!this.isLan() || typeof fetch === 'undefined') return Promise.resolve(false);
+    if (this._fetching) return this._fetching;
+    try {
+      this._fetching = fetch('/api/leaderboards')
+        .then(r => { if (!r.ok) throw new Error('bad'); return r.json(); })
+        .then(data => {
+          this._fetching = null;
+          if (data && data.boards){ this._shared = data.boards; this._sharedOk = true; this._refreshPanels(); return true; }
+          this._sharedOk = false; return false;
+        })
+        .catch(() => { this._fetching = null; this._sharedOk = false; return false; });
+    } catch (e) { this._sharedOk = false; return Promise.resolve(false); }
+    return this._fetching;
+  },
+  /* Merged view for display: shared (WiFi) entries merged with local
+     ones when the LAN server answered, else local only. */
+  boardFor(id){
+    const local = this._load().boards[id] || null;
+    const shared = (this._sharedOk && this._shared) ? this._shared[id] : null;
+    if (!shared) return { entries: local ? local.entries : [], shared: false, dir: local ? local.dir : 'high', unit: local ? local.unit : '', name: local ? local.name : id };
+    const dir = shared.dir === 'low' ? 'low' : 'high';
+    const seen = new Set(), merged = [];
+    for (const e of (shared.entries || []).concat(local ? local.entries : [])){
+      const k = e.n + '|' + e.s + '|' + e.d;
+      if (seen.has(k)) continue;
+      seen.add(k); merged.push(e);
+    }
+    return { entries: this._sort(merged, dir), shared: true, dir, unit: shared.unit || (local ? local.unit : ''), name: shared.name || (local ? local.name : id) };
+  },
+  allBoards(){
+    const ids = new Set(Object.keys(this._load().boards));
+    if (this._sharedOk && this._shared) for (const id of Object.keys(this._shared)) ids.add(id);
+    return [...ids].map(id => Object.assign({ id }, this.boardFor(id)))
+      .filter(b => b.entries.length)
+      .sort((a, b) => String(a.name).localeCompare(String(b.name)));
+  },
+  clearAll(){
+    this._load().boards = {};
+    this._save();
+    if (this.isLan() && typeof fetch !== 'undefined'){
+      try {
+        fetch('/api/leaderboards/clear', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
+          .then(r => { if (!r.ok) throw new Error('bad'); return r.json(); })
+          .then(data => { if (data && data.boards){ this._shared = data.boards; this._sharedOk = true; } this._refreshPanels(); })
+          .catch(() => {});
+      } catch (e) {}
+    }
+    this._refreshPanels();
+  },
+  formatScore(score, unit){
+    let v = (Math.round(score * 10) / 10).toString();
+    if (unit === 's' && score >= 60){
+      const m = Math.floor(score / 60), sec = Math.round(score % 60);
+      v = m + ':' + String(sec).padStart(2, '0');
+      return v;
+    }
+    return v + (unit ? ' ' + unit : '');
+  },
+  _panelEls: [],
+  /* Build a top-10 panel element for a game. highlight = entry object
+     to mark as the just-recorded one (or null). */
+  panel(id, gameName, highlight){
+    const b = this.boardFor(id);
+    const d = document.createElement('div');
+    d.className = 'lb-panel'; d.dataset.lbId = id;
+    const h = document.createElement('h4');
+    h.textContent = '🏆 Leaderboard ' + (b.shared ? '(WiFi — shared)' : '(this device)') + (gameName ? ' — ' + gameName : '');
+    d.appendChild(h);
+    if (!b.entries.length){
+      const p = document.createElement('div'); p.className = 'lb-empty';
+      p.textContent = 'No scores yet — finish a game to get on the board!';
+      d.appendChild(p);
+    } else {
+      const ol = document.createElement('ol');
+      b.entries.forEach(e => {
+        const li = document.createElement('li');
+        if (highlight && e.n === highlight.n && e.s === highlight.s && e.d === highlight.d) li.className = 'lb-new';
+        const left = document.createElement('span');
+        left.textContent = e.n + (e.l ? ' · ' + e.l : '');
+        const right = document.createElement('span');
+        const sc = document.createElement('b'); sc.textContent = this.formatScore(e.s, b.unit);
+        const dt = document.createElement('span'); dt.className = 'lb-meta';
+        dt.textContent = ' ' + new Date(e.d).toLocaleDateString();
+        right.appendChild(sc); right.appendChild(dt);
+        li.appendChild(left); li.appendChild(right);
+        ol.appendChild(li);
+      });
+      d.appendChild(ol);
+    }
+    d._lbHighlight = highlight || null;
+    d._lbGameName = gameName || '';
+    this._panelEls = this._panelEls.filter(el => el.isConnected);
+    this._panelEls.push(d);
+    return d;
+  },
+  _refreshPanels(){
+    this._panelEls = this._panelEls.filter(el => el.isConnected);
+    for (const el of this._panelEls.slice()){
+      try {
+        const fresh = this.panel(el.dataset.lbId, el._lbGameName, el._lbHighlight);
+        el.replaceWith(fresh);
+      } catch (e) {}
+    }
+    const sec = document.getElementById('game-leaderboards');
+    if (sec && sec.classList.contains('active')) this.renderSection();
+  },
+  /* Show (or replace) the panel inside a game section. */
+  showInSection(sectionId, id, gameName, highlight){
+    try {
+      const sec = document.getElementById(sectionId); if (!sec) return null;
+      sec.querySelectorAll('.lb-panel').forEach(el => el.remove());
+      const p = this.panel(id, gameName, highlight);
+      sec.appendChild(p);
+      if (this.isLan()) this.fetchShared();
+      return p;
+    } catch (e) { return null; }
+  },
+  openSection(){
+    const input = document.getElementById('lb-name-input');
+    if (input) input.value = this.getName();
+    this.renderSection();
+    if (this.isLan()) this.fetchShared().then(() => this.renderSection());
+  },
+  renderSection(){
+    const list = document.getElementById('lb-list');
+    const note = document.getElementById('lb-scope-note');
+    if (!list) return;
+    if (note) note.textContent = (this.isLan() && this._sharedOk)
+      ? '🏆 Leaderboard (WiFi — shared): top 10 for every singleplayer game, shared with everyone on this WiFi.'
+      : '🏆 Leaderboard (this device): top 10 for every singleplayer game, saved on this device.' +
+        (this.isLan() ? ' (Could not reach the LAN server just now — showing local scores.)' : ' Open this page through the LAN Server to share boards across your WiFi.');
+    const boards = this.allBoards();
+    list.innerHTML = '';
+    if (!boards.length){
+      const p = document.createElement('p'); p.className = 'hint';
+      p.textContent = 'No scores yet — play any singleplayer game and your best runs will appear here.';
+      list.appendChild(p);
+      return;
+    }
+    for (const b of boards){
+      const btn = document.createElement('button');
+      btn.className = 'lb-row';
+      const left = document.createElement('span'); left.textContent = b.name;
+      const right = document.createElement('span');
+      right.textContent = '🥇 ' + b.entries[0].n + ' — ' + this.formatScore(b.entries[0].s, b.unit);
+      btn.appendChild(left); btn.appendChild(right);
+      btn.addEventListener('click', () => {
+        const detail = document.getElementById('lb-detail');
+        if (!detail) return;
+        detail.innerHTML = '';
+        detail.appendChild(this.panel(b.id, b.name, null));
+        detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+      list.appendChild(btn);
+    }
+  }
+};
+window.Leaderboard = Leaderboard;
+try {
+  const saveBtn = document.getElementById('lb-name-save');
+  if (saveBtn) saveBtn.addEventListener('click', () => {
+    const input = document.getElementById('lb-name-input');
+    const name = Leaderboard.setName(input ? input.value : '');
+    if (input) input.value = name;
+    Leaderboard.renderSection();
+  });
+  /* Shared boards may lag up to a minute (by design): poll on open and
+     every 60 s while visible; pause while the tab is hidden. */
+  if (Leaderboard.isLan()){
+    Leaderboard.fetchShared();
+    setInterval(() => { if (!document.hidden) Leaderboard.fetchShared(); }, 60000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) Leaderboard.fetchShared();
+    });
+  }
+  /* Persistence: write-through already happens on every change; flush
+     again when the tab hides/closes, and ask the browser to keep our
+     storage (best-effort). */
+  const flushAll = () => {
+    try { Leaderboard._save(); } catch (e) {}
+    try { if (window.SaveGame) window.SaveGame.flush(); } catch (e) {}
+  };
+  window.addEventListener('beforeunload', flushAll);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) flushAll(); });
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
+  const clearBtn = document.getElementById('lb-clear');
+  if (clearBtn) clearBtn.addEventListener('click', () => {
+    if (clearBtn.dataset.armed === '1'){
+      clearBtn.dataset.armed = '';
+      clearBtn.textContent = '🗑 Clear all leaderboards';
+      Leaderboard.clearAll();
+      const detail = document.getElementById('lb-detail');
+      if (detail) detail.innerHTML = '';
+      Leaderboard.renderSection();
+    } else {
+      clearBtn.dataset.armed = '1';
+      clearBtn.textContent = '⚠️ Tap again to erase ALL leaderboard scores';
+      setTimeout(() => { clearBtn.dataset.armed = ''; clearBtn.textContent = '🗑 Clear all leaderboards'; }, 4000);
+    }
+  });
+} catch (e) {}
+
+/* ================= ROBUST WEBGL INIT (Chromebook-safe) =================
+   Diagnosis of "WebGL not supported" on Chromebooks: Voxel Craft asked
+   the canvas for a 2D context BEFORE asking for WebGL. A canvas can
+   only ever have one context type, so the WebGL request then returned
+   null on every spec-compliant browser — the game could never render.
+   Fix: never touch 2D on a WebGL canvas, and create the context with a
+   fallback chain (WebGL2 -> WebGL1 -> experimental-webgl, richest to
+   most compatible attributes, failIfMajorPerformanceCaveat always
+   false so software/low-end GPUs still get a context). Shaders are
+   GLSL ES 1.00, which both WebGL1 and WebGL2 accept. The framebuffer
+   is capped (DPR <= 1.5, max dimension 1600) so low-end Chromebook
+   GPUs do not fail allocation. */
+const GB_GL = {
+  TYPES: ['webgl2', 'webgl', 'experimental-webgl'],
+  ATTRS: [
+    { antialias: true, depth: true, stencil: false, alpha: false, preserveDrawingBuffer: false, failIfMajorPerformanceCaveat: false, powerPreference: 'default' },
+    { antialias: false, depth: true, stencil: false, alpha: false, preserveDrawingBuffer: false, failIfMajorPerformanceCaveat: false, powerPreference: 'default' },
+    { antialias: false, depth: true, alpha: false, failIfMajorPerformanceCaveat: false },
+    undefined
+  ],
+  create(canvas){
+    if (!canvas || typeof canvas.getContext !== 'function') return null;
+    for (const type of this.TYPES){
+      for (const attrs of this.ATTRS){
+        try {
+          const gl = attrs ? canvas.getContext(type, attrs) : canvas.getContext(type);
+          if (gl){ gl.__gbType = type; return gl; }
+        } catch (e) { /* try the next combination */ }
+      }
+    }
+    return null;
+  },
+  clampSize(cssW, cssH, dpr){
+    const ratio = Math.min(Math.max(dpr || 1, 1), 1.5);
+    let w = Math.max(1, Math.round(cssW * ratio));
+    let h = Math.max(1, Math.round(cssH * ratio));
+    const MAX = 1600;
+    if (w > MAX || h > MAX){
+      const k = MAX / Math.max(w, h);
+      w = Math.max(1, Math.floor(w * k)); h = Math.max(1, Math.floor(h * k));
+    }
+    return { w, h, dpr: ratio };
+  },
+  fitCanvas(canvas, cssW, cssH){
+    const dpr = (typeof window !== 'undefined' && window.devicePixelRatio) || 1;
+    const s = this.clampSize(cssW, cssH, dpr);
+    if (canvas.width !== s.w) canvas.width = s.w;
+    if (canvas.height !== s.h) canvas.height = s.h;
+    return s;
+  },
+  /* GLSL ES 1.00 sources (attribute/varying/gl_FragColor) — valid in
+     WebGL1 and accepted by WebGL2, so no per-context variants needed. */
+  shaderSources(kind){
+    if (kind === 'voxel') return {
+      vs: 'attribute vec3 aPos; attribute vec3 aCol; varying vec3 vCol; uniform mat4 uMVP;\n      void main(){ vCol = aCol; gl_Position = uMVP * vec4(aPos, 1.0); }',
+      fs: 'precision mediump float; varying vec3 vCol; void main(){ gl_FragColor = vec4(vCol, 1.0); }'
+    };
+    return {
+      vs: 'attribute vec3 p; attribute vec3 n; uniform mat4 mvp; uniform mat4 model;\n    varying vec3 vN; void main(){ vN = mat3(model)*n; gl_Position = mvp*vec4(p,1.0); }',
+      fs: 'precision mediump float; uniform vec3 col; varying vec3 vN;\n    void main(){ vec3 L = normalize(vec3(0.5,0.85,0.4)); float d = max(dot(normalize(vN),L),0.0);\n    gl_FragColor = vec4(col*(0.32+0.75*d),1.0); }'
+    };
+  },
+  failMessage: '⚠️ 3D graphics (WebGL) could not start on this device, even with compatibility settings. ' +
+    'Try: turn ON "Use hardware acceleration" in Chrome settings (chrome://settings/system), restart Chrome, ' +
+    'and make sure ChromeOS/Chrome is up to date. All the 2D games still work!'
+};
+window.GB_GL = GB_GL;
+
+
+/* ================= SAVE / RESUME (long-form singleplayer games) =================
+   In-progress state for long-form games, write-through to localStorage
+   (gb_saves_v1) on every change, flushed on tab hide/close, restored
+   automatically when the game is reopened. Cleared on completion or an
+   explicit New Game. Fast arcade runs do not save mid-run — their
+   saved progress is best score + leaderboard. Corrupt data recovers
+   to empty without crashing. */
+const SaveGame = {
+  KEY: 'gb_saves_v1',
+  _data: null,
+  _load(){
+    if (!this._data){
+      const v = GB_STORE.load(this.KEY, null);
+      this._data = (v && typeof v === 'object' && !Array.isArray(v)) ? v : {};
+    }
+    return this._data;
+  },
+  flush(){ try { GB_STORE.save(this.KEY, this._load()); } catch (e) {} },
+  get(id){
+    const v = this._load()[id];
+    return (v && typeof v === 'object') ? v : null;
+  },
+  set(id, state){
+    if (!state || typeof state !== 'object') return;
+    try { this._load()[id] = state; this.flush(); } catch (e) {}
+  },
+  /* set when data is truthy, clear when null (completion). */
+  sync(id, state){ if (state) this.set(id, state); else this.clear(id); },
+  clear(id){
+    if (id in this._load()){ delete this._load()[id]; this.flush(); }
+  },
+  /* "Resumed" note inside a game section (removed on fresh start). */
+  note(sectionId, resumed){
+    try {
+      const sec = document.getElementById(sectionId); if (!sec) return;
+      sec.querySelectorAll('.save-note').forEach(el => el.remove());
+      if (!resumed) return;
+      const d = document.createElement('p');
+      d.className = 'hint save-note';
+      d.textContent = '💾 Resumed your saved game — progress saves automatically. Use New Game / Restart to start over.';
+      const h = sec.querySelector('h2');
+      if (h && h.nextSibling) sec.insertBefore(d, h.nextSibling); else sec.prepend(d);
+    } catch (e) {}
+  }
+};
+window.SaveGame = SaveGame;
+
 /* Tiny WebAudio synth — no audio files. Never throws if WebAudio is missing. */
 const SFX = {
   ctx: null, muted: GB_STORE.load('gb_mute', false) === true,
@@ -4173,6 +4595,24 @@ const EndBanner = {
       }
       sec.appendChild(d);
       this._els.push(d);
+      /* Leaderboard: opts.lb = {id, name, score, dir, unit, label};
+         score === null shows the board without recording (e.g. a loss).
+         Hub games get their lb spec from window.__lbHook (defined at the
+         end of the main script); 2P/online sections have no hook. */
+      try {
+        let lb = opts.lb || null;
+        if (!lb && typeof window !== 'undefined' && window.__lbHook) lb = window.__lbHook(sectionId, opts);
+        if (lb && typeof Leaderboard !== 'undefined'){
+          let highlight = null;
+          if (lb.score !== null && lb.score !== undefined){
+            const res = Leaderboard.record(lb.id, lb.name, lb.score, lb.dir, lb.unit, lb.label);
+            if (res) highlight = res.entry;
+          }
+          sec.querySelectorAll('.lb-panel').forEach(el => el.remove());
+          sec.appendChild(Leaderboard.panel(lb.id, lb.name, highlight));
+          if (Leaderboard.isLan()) Leaderboard.fetchShared();
+        }
+      } catch (e) {}
       if (opts.win) SFX.win(); else if (opts.lose) SFX.lose();
     } catch (e) {}
   },
@@ -4253,7 +4693,7 @@ let currentDiff = 'medium';  // 'easy' | 'medium' | 'impossible'
 function showScreen(id){
   stopActiveGames();
   clearOnlineFlags();
-  ['screen-home', 'screen-difficulty', 'game-chess', 'game-checkers', 'game-ttt', 'game-c4', 'game-snake', 'game-flappy', 'game-breakout', 'game-pong', 'game-space', 'game-doodle', 'game-stack', 'game-g2048', 'game-mines', 'game-memory', 'game-simon', 'game-puzzle15', 'game-hangman', 'game-whack', 'game-reversi', 'game-sudoku', 'game-tanks', 'game-tron', 'game-snakeduel', 'game-hockey', 'game-racing', 'game-dots', 'game-battleship', 'game-tetris', 'game-asteroids', 'game-pacman', 'game-frogger', 'game-dino', 'game-cube', 'game-maze', 'game-wordle', 'game-fruit', 'game-copter', 'game-voxel', 'game-rail', 'game-kart', 'game-turbo', 'game-moto', 'game-laninfo', 'game-u3d', 'game-megapack', 'game-sw-piano', 'game-sw-drums', 'game-sw-paint', 'game-sw-pixel', 'game-sw-seq', 'game-sw-calc', 'game-jewel', 'game-bubble', 'game-td', 'game-pinball', 'game-pool', 'game-solitaire', 'game-blackjack', 'game-yacht', 'game-mastermind', 'game-lightsout', 'game-flow', 'game-nonogram', 'game-wordsearch', 'game-golf', 'game-coinquest', 'game-megapack2', 'game-blitzpack', 'screen-online'].forEach(s => {
+  ['screen-home', 'screen-difficulty', 'game-chess', 'game-checkers', 'game-ttt', 'game-c4', 'game-snake', 'game-flappy', 'game-breakout', 'game-pong', 'game-space', 'game-doodle', 'game-stack', 'game-g2048', 'game-mines', 'game-memory', 'game-simon', 'game-puzzle15', 'game-hangman', 'game-whack', 'game-reversi', 'game-sudoku', 'game-tanks', 'game-tron', 'game-snakeduel', 'game-hockey', 'game-racing', 'game-dots', 'game-battleship', 'game-tetris', 'game-asteroids', 'game-pacman', 'game-frogger', 'game-dino', 'game-cube', 'game-maze', 'game-wordle', 'game-fruit', 'game-copter', 'game-voxel', 'game-rail', 'game-kart', 'game-turbo', 'game-moto', 'game-laninfo', 'game-u3d', 'game-megapack', 'game-sw-piano', 'game-sw-drums', 'game-sw-paint', 'game-sw-pixel', 'game-sw-seq', 'game-sw-calc', 'game-jewel', 'game-bubble', 'game-td', 'game-pinball', 'game-pool', 'game-solitaire', 'game-blackjack', 'game-yacht', 'game-mastermind', 'game-lightsout', 'game-flow', 'game-nonogram', 'game-wordsearch', 'game-golf', 'game-coinquest', 'game-megapack2', 'game-blitzpack', 'game-leaderboards', 'screen-online'].forEach(s => {
     $(s).classList.toggle('active', s === id);
   });
 }
@@ -4365,6 +4805,7 @@ const TILE_ART = {
   kart: '<svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="80" height="60" fill="#2f7a3d"/><rect x="10" y="26" width="22" height="12" rx="4" fill="#e53e3e"/><circle cx="15" cy="39" r="4" fill="#17181c"/><circle cx="28" cy="39" r="4" fill="#17181c"/><rect x="46" y="14" width="22" height="12" rx="4" fill="#4da3ff"/><circle cx="51" cy="27" r="4" fill="#17181c"/><circle cx="64" cy="27" r="4" fill="#17181c"/><path d="M36 32 h8" stroke="#ffd94d" stroke-width="2.4"/></svg>',
   turbo: '<svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="80" height="60" fill="#2f7a3d"/><ellipse cx="40" cy="30" rx="31" ry="21" fill="none" stroke="#3d4454" stroke-width="11"/><path d="M40 4v8M36 4h8" stroke="#ffffff" stroke-width="2"/><rect x="33" y="2" width="11" height="7" rx="1.5" fill="#ffd94d"/><rect x="57" y="47" width="11" height="7" rx="1.5" fill="#ff6b6b"/></svg>',
   moto: '<svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="80" height="60" fill="#20304d"/><path d="M14 48 Q40 6 66 40" stroke="#3d4454" stroke-width="10" fill="none"/><circle cx="30" cy="33" r="6" fill="none" stroke="#e8ecf4" stroke-width="2.4"/><circle cx="47" cy="26" r="6" fill="none" stroke="#e8ecf4" stroke-width="2.4"/><path d="M30 33 L40 22 L47 26" stroke="#ffb84d" stroke-width="3" fill="none"/></svg>',
+  leaderboards: '<svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="80" height="60" fill="#2a2140"/><path d="M28 12h24v6c0 9-5 15-12 15S28 27 28 18z" fill="#ffd740"/><path d="M28 15H20c0 8 4 12 10 13M52 15h8c0 8-4 12-10 13" fill="none" stroke="#ffd740" stroke-width="3"/><rect x="36" y="33" width="8" height="8" fill="#e0a800"/><rect x="29" y="41" width="22" height="5" rx="2" fill="#8a93a5"/></svg>',
   laninfo: '<svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="80" height="60" fill="#1a2148"/><rect x="24" y="12" width="32" height="22" rx="3" fill="#232c5e" stroke="#46538f" stroke-width="2"/><path d="M32 42h16M40 34v8" stroke="#46538f" stroke-width="2.4"/><path d="M30 24a14 14 0 0 1 20 0M34.5 28a8 8 0 0 1 11 0" stroke="#57d977" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="40" cy="31" r="1.8" fill="#57d977"/></svg>',
   jewel: '<svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="80" height="60" fill="#2a1440"/><polygon points="18,14 30,14 36,24 24,44 12,24" fill="#ff5a5a"/><polygon points="48,10 58,10 63,19 53,34 43,19" fill="#4dc3ff"/><polygon points="30,34 40,34 45,41 35,52 25,41" fill="#6fe06f"/><polygon points="58,36 66,36 70,42 62,52 54,42" fill="#ffe14d"/></svg>',
   bubble: '<svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="80" height="60" fill="#12314f"/><circle cx="22" cy="14" r="8" fill="#ff5a5a"/><circle cx="38" cy="14" r="8" fill="#ffb84d"/><circle cx="54" cy="14" r="8" fill="#6fe06f"/><circle cx="30" cy="27" r="8" fill="#4dc3ff"/><circle cx="46" cy="27" r="8" fill="#c44dff"/><circle cx="40" cy="50" r="7" fill="#ffe14d"/><path d="M40 43 L34 34" stroke="#ffffff" stroke-width="2"/></svg>',
@@ -5214,9 +5655,13 @@ $('stack-restart').addEventListener('click', () => StackUI.start());
 /* ---------------- 2048 ---------------- */
 const G2048UI = {
   st: null, best: 0, active: false, announcedWin: false,
-  start(){
+  start(fresh){
     stopActiveGames();
-    this.st = g2048Create(); this.active = true; this.announcedWin = false;
+    const sv = fresh ? null : SaveGame.get('g2048');
+    this.st = (sv && sv.st && Array.isArray(sv.st.b)) ? sv.st : g2048Create();
+    if (fresh) SaveGame.clear('g2048');
+    SaveGame.note('game-g2048', !!(sv && sv.st));
+    this.active = true; this.announcedWin = false;
     this.best = BestStore.get('g2048', 0); this._ended = false; this._wonSnd = false;
     const removers = [];
     removers.push(on(window, 'keydown', e => {
@@ -5258,17 +5703,23 @@ const G2048UI = {
     else if (s.won && !this.announcedWin){ this.announcedWin = true; msg = `🎉 You made 2048! Score: ${s.score} — keep going!`; }
     else if (s.won) msg += ' · 2048 reached!';
     $('g2048-status').textContent = msg;
+    SaveGame.sync('g2048', (!s.over && s.score > 0) ? { st: s } : null);
   }
 };
-$('g2048-restart').addEventListener('click', () => G2048UI.start());
+$('g2048-restart').addEventListener('click', () => G2048UI.start(true));
 document.querySelectorAll('[data-gdir]').forEach(b => b.addEventListener('click', () => G2048UI.move(b.dataset.gdir)));
 
 /* ---------------- Minesweeper ---------------- */
 const MinesUI = {
   st: null, secs: 0, timer: null, flagMode: false,
-  start(){
+  start(fresh){
     stopActiveGames();
-    this.st = mineCreate(9, 9, 10); this.secs = 0; this._ended = false;
+    const sv = fresh ? null : SaveGame.get('mines');
+    if (sv && sv.st && Array.isArray(sv.st.rev)){ this.st = sv.st; this.secs = sv.secs || 0; }
+    else { this.st = mineCreate(9, 9, 11); this.secs = 0; }
+    if (fresh) SaveGame.clear('mines');
+    SaveGame.note('game-mines', !!(sv && sv.st));
+    this._ended = false;
     const removers = [];
     let paused = false;
     PauseSys.register('game-mines', { isPaused: () => paused, setPaused: v => { paused = v; } });
@@ -5305,6 +5756,7 @@ const MinesUI = {
       board.appendChild(d);
     }
     this.renderStatus();
+    SaveGame.sync('mines', (s.started && !s.over && !s.won) ? { st: s, secs: this.secs } : null);
   },
   clickCell(i){
     const s = this.st;
@@ -5325,7 +5777,7 @@ const MinesUI = {
     this.render();
   }
 };
-$('mines-restart').addEventListener('click', () => MinesUI.start());
+$('mines-restart').addEventListener('click', () => MinesUI.start(true));
 $('mines-flagmode').addEventListener('click', () => {
   MinesUI.flagMode = !MinesUI.flagMode;
   $('mines-flagmode').textContent = `🚩 Flag mode: ${MinesUI.flagMode ? 'ON' : 'OFF'}`;
@@ -5334,9 +5786,14 @@ $('mines-flagmode').addEventListener('click', () => {
 /* ---------------- Memory Match ---------------- */
 const MemoryUI = {
   st: null, secs: 0, timer: null, lock: false, flipTimer: null,
-  start(){
+  start(fresh){
     stopActiveGames();
-    this.st = memCreate(); this.secs = 0; this.lock = false; this._ended = false;
+    const sv = fresh ? null : SaveGame.get('memory');
+    if (sv && sv.st && Array.isArray(sv.st.deck)){ this.st = sv.st; this.secs = sv.secs || 0; this.st.flipped = []; }
+    else { this.st = memCreate(); this.secs = 0; }
+    if (fresh) SaveGame.clear('memory');
+    SaveGame.note('game-memory', !!(sv && sv.st));
+    this.lock = false; this._ended = false;
     const removers = [];
     let paused = false;
     PauseSys.register('game-memory', { isPaused: () => paused, setPaused: v => { paused = v; } });
@@ -5362,6 +5819,7 @@ const MemoryUI = {
       board.appendChild(d);
     });
     this.renderStatus();
+    SaveGame.sync('memory', (!s.over && s.moves > 0) ? { st: s, secs: this.secs } : null);
   },
   flip(i){
     if (this.lock) return;
@@ -5372,11 +5830,11 @@ const MemoryUI = {
     if (this.st.over && !this._ended){ this._ended = true; const bst = BestStore.set('memory', this.st.moves, 'min'); EndBanner.show('game-memory', { title: '🎉 All pairs found!', lines: `${this.st.moves} moves in ${this.secs}s · Best: ${bst} moves`, win: true, again: () => MemoryUI.start() }); }
     if (r === 'miss'){
       this.lock = true;
-      this.flipTimer = setTimeout(() => { memUnflip(this.st); this.lock = false; this.render(); }, 720);
+      this.flipTimer = setTimeout(() => { memUnflip(this.st); this.lock = false; this.render(); }, 650);
     }
   }
 };
-$('memory-restart').addEventListener('click', () => MemoryUI.start());
+$('memory-restart').addEventListener('click', () => MemoryUI.start(true));
 
 /* ---------------- Simon ---------------- */
 const SimonUI = {
@@ -5400,16 +5858,16 @@ const SimonUI = {
     this.accepting = false;
     $('simon-status').textContent = `Round ${this.st.seq.length} — watch…`;
     this.st.seq.forEach((pad, i) => {
-      this.later(() => this.flash(pad), 550 * (i + 1));
+      this.later(() => this.flash(pad), 500 * (i + 1));
     });
-    this.later(() => { this.accepting = true; $('simon-status').textContent = `Round ${this.st.seq.length} — your turn!`; }, 550 * this.st.seq.length + 350);
+    this.later(() => { this.accepting = true; $('simon-status').textContent = `Round ${this.st.seq.length} — your turn!`; }, 500 * this.st.seq.length + 320);
   },
   flash(pad){
     SFX.tone([392, 330, 262, 220][pad] || 330, 0.22, 'sine', 0.07);
     const el = document.querySelector(`[data-simon="${pad}"]`);
     if (!el) return;
     el.classList.add('lit');
-    setTimeout(() => el.classList.remove('lit'), 320);
+    setTimeout(() => el.classList.remove('lit'), 290);
   },
   press(pad){
     if (!this.st || !this.accepting || this.st.over) return;
@@ -5506,7 +5964,7 @@ $('hangman-restart').addEventListener('click', () => HangmanUI.start());
    shrinks as the round progresses, so the end of a round is faster. */
 function whackUpMs(progress){
   const p = Math.min(1, Math.max(0, progress || 0));
-  return Math.max(480, Math.round(950 - 420 * p));
+  return Math.max(435, Math.round(860 - 460 * p));
 }
 const WhackUI = {
   score: 0, best: 0, duration: 60, now: 0, timeLeft: 0, moles: new Map(), timers: [], running: false, spawnCd: 0,
@@ -5538,7 +5996,7 @@ const WhackUI = {
     for (const [h, m] of [...this.moles]) if (this.now >= m.despawnAt) this.moles.delete(h);
     const maxUp = this.progress() < 0.45 ? 1 : 2;
     this.spawnCd -= 100;
-    if (this.moles.size < maxUp && this.spawnCd <= 0){ if (this.spawnHole() >= 0) this.spawnCd = 300 + Math.random() * 260; }
+    if (this.moles.size < maxUp && this.spawnCd <= 0){ if (this.spawnHole() >= 0) this.spawnCd = 270 + Math.random() * 235; }
     this.timeLeft = Math.max(0, this.duration - Math.floor(this.now / 1000));
     if (this.now >= this.duration * 1000){ this.end(); return; }
     this.render();
@@ -6407,15 +6865,20 @@ ReversiUI.render();
 const TET_COLORS = { I: '#4dc3ff', O: '#ffd94d', T: '#c77dff', S: '#57d977', Z: '#ff6b6b', J: '#4da3ff', L: '#ffb84d' };
 const TetrisUI = {
   st: null, raf: 0,
-  start(){
+  start(fresh){
     stopActiveGames();
-    this.st = tetCreate();
+    const sv = fresh ? null : SaveGame.get('tetris');
+    this.st = (sv && sv.st && Array.isArray(sv.st.board)) ? sv.st : tetCreate();
+    if (fresh) SaveGame.clear('tetris');
+    this._resumed = !!(sv && sv.st);
+    SaveGame.note('game-tetris', this._resumed);
     const [cv, ctx] = canvasCtx('tetris-canvas');
     const [ncv, nctx] = canvasCtx('tetris-next');
     const { keys, removers } = trackKeys();
     let running = true, last = performance.now(), acc = 0;
-    let paused = false, ended = false;
+    let paused = !!this._resumed, ended = false, saveTick = 0;
     PauseSys.register('game-tetris', { isPaused: () => paused, setPaused: v => { paused = v; } });
+    PauseSys._sync('game-tetris');
     const cell = 24;
     const drawPiece = (c2, matrix, type, ox, oy, ghost) => {
       matrix.forEach((row, r) => row.forEach((v, c) => {
@@ -6462,11 +6925,12 @@ const TetrisUI = {
         if (keys.has('ArrowLeft')){ tetMove(s, -1); lastMove = now; }
         else if (keys.has('ArrowRight')){ tetMove(s, 1); lastMove = now; }
       }
-      const interval = keys.has('ArrowDown') ? 34 : Math.max(70, 720 - (s.level - 1) * 65);
+      const interval = keys.has('ArrowDown') ? 34 : Math.max(64, 655 - (s.level - 1) * 72);
       if (acc >= interval){ acc = 0; if (keys.has('ArrowDown')) tetSoftStep(s); else tetStep(s); }
       draw();
+      if (++saveTick % 60 === 0) SaveGame.sync('tetris', (!s.over && (s.score > 0 || s.lines > 0)) ? { st: s } : null);
       if (!s.over) this.raf = requestAnimationFrame(loop);
-      else if (!ended){ ended = true; const bst = BestStore.set('tetris', s.score); EndBanner.show('game-tetris', { title: '💀 Game over!', lines: `Score: ${s.score} · Lines: ${s.lines} · Level: ${s.level} · Best: ${bst}`, lose: true, again: () => TetrisUI.start() }); }
+      else if (!ended){ ended = true; SaveGame.clear('tetris'); const bst = BestStore.set('tetris', s.score); EndBanner.show('game-tetris', { title: '💀 Game over!', lines: `Score: ${s.score} · Lines: ${s.lines} · Level: ${s.level} · Best: ${bst}`, lose: true, again: () => TetrisUI.start(true) }); }
     };
     removers.push(on(window, 'keydown', e => {
       if (e.repeat) return;
@@ -6488,7 +6952,7 @@ const TetrisUI = {
     if (action === 'drop') tetHardDrop(this.st);
   }
 };
-$('tetris-restart').addEventListener('click', () => TetrisUI.start());
+$('tetris-restart').addEventListener('click', () => TetrisUI.start(true));
 document.querySelectorAll('[data-tet]').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); TetrisUI.tap(b.dataset.tet); }));
 
 /* ---------------- Asteroids ---------------- */
@@ -6847,6 +7311,14 @@ const CubeUI = {
         return;
       }
       if (this.st.over){
+        if (!ended){
+          ended = true;
+          try {
+            const pct = Math.min(100, Math.floor(this.st.dist / this.st.lvl.length * 100));
+            const res = Leaderboard.record('cube', 'Cube Runner', pct, 'high', '%', 'Level ' + (lvl + 1));
+            Leaderboard.showInSection('game-cube', 'cube', 'Cube Runner', res ? res.entry : null);
+          } catch (e) {}
+        }
         // GD-style: death restarts the level almost instantly
         if (++deadFrames > 22){ running = false; CubeUI.start(lvl); return; }
       }
@@ -6864,11 +7336,23 @@ document.querySelectorAll('[data-cube-level]').forEach(b => b.addEventListener('
 /* ---------------- Sudoku ---------------- */
 const SudokuUI = {
   st: null, sel: -1, timer: null, secs: 0,
-  start(){
+  start(fresh){
     stopActiveGames();
-    const gen = sudokuGenerate(currentDiff, undefined);
-    this.st = { board: gen.puzzle.slice(), given: gen.puzzle.map(v => v !== 0), solution: gen.solution, wrong: new Set(), locked: new Set(), mistakes: 0, over: false };
-    this.sel = -1; this.secs = 0; this._ended = false;
+    const sv = fresh ? null : SaveGame.get('sudoku');
+    if (sv && sv.st && Array.isArray(sv.st.board)){
+      this.st = { board: sv.st.board, given: sv.st.given, solution: sv.st.solution,
+        wrong: new Set(sv.st.wrong || []), locked: new Set(sv.st.locked || []),
+        mistakes: sv.st.mistakes || 0, over: false };
+      this.secs = sv.secs || 0;
+      if (sv.diff) currentDiff = sv.diff;
+    } else {
+      const gen = sudokuGenerate(currentDiff, undefined);
+      this.st = { board: gen.puzzle.slice(), given: gen.puzzle.map(v => v !== 0), solution: gen.solution, wrong: new Set(), locked: new Set(), mistakes: 0, over: false };
+      this.secs = 0;
+    }
+    if (fresh) SaveGame.clear('sudoku');
+    SaveGame.note('game-sudoku', !!(sv && sv.st));
+    this.sel = -1; this._ended = false;
     const removers = [];
     let paused = false;
     PauseSys.register('game-sudoku', { isPaused: () => paused, setPaused: v => { paused = v; } });
@@ -6929,9 +7413,12 @@ const SudokuUI = {
       board.appendChild(b);
     });
     this.renderStatus();
+    SaveGame.sync('sudoku', (!s.over && (s.mistakes > 0 || s.locked.size > 0)) ? {
+      st: { board: s.board, given: s.given, solution: s.solution, wrong: [...s.wrong], locked: [...s.locked], mistakes: s.mistakes },
+      secs: this.secs, diff: currentDiff } : null);
   }
 };
-$('sdk-new').addEventListener('click', () => SudokuUI.start());
+$('sdk-new').addEventListener('click', () => SudokuUI.start(true));
 
 /* ---------------- Maze Escape ---------------- */
 const MazeUI = {
@@ -7631,7 +8118,7 @@ const NEW_GAME_SECTIONS = {
   jewel: 'game-jewel', bubble: 'game-bubble', td: 'game-td', pinball: 'game-pinball', pool: 'game-pool',
   solitaire: 'game-solitaire', blackjack: 'game-blackjack', yacht: 'game-yacht', mastermind: 'game-mastermind',
   lightsout: 'game-lightsout', flow: 'game-flow', nonogram: 'game-nonogram', wordsearch: 'game-wordsearch',
-  golf: 'game-golf', coinquest: 'game-coinquest', megapack2: 'game-megapack2', blitzpack: 'game-blitzpack',
+  golf: 'game-golf', coinquest: 'game-coinquest', megapack2: 'game-megapack2', blitzpack: 'game-blitzpack', leaderboards: 'game-leaderboards',
   'sw-piano': 'game-sw-piano', 'sw-drums': 'game-sw-drums', 'sw-paint': 'game-sw-paint',
   'sw-pixel': 'game-sw-pixel', 'sw-seq': 'game-sw-seq', 'sw-calc': 'game-sw-calc'
 };
@@ -7655,6 +8142,7 @@ const NEW_GAME_STARTS = {
   pool: () => PoolUI.start(), solitaire: () => SolUI.start(), blackjack: () => BjUI.start(), yacht: () => YachtUI.start(),
   mastermind: () => MastermindUI.start(), lightsout: () => LightsUI.start(), flow: () => FlowUI.start(),
   nonogram: () => NonoUI.start(), wordsearch: () => WsUI.start(), golf: () => GolfUI.start(), coinquest: () => CoinUI.start(),
+  leaderboards: () => Leaderboard.openSection(),
   megapack2: () => { window.MP2.enter(); activeCleanup = () => window.MP2.stop(); },
   blitzpack: () => { window.BZ.enter(); activeCleanup = () => window.BZ.stop(); },
   'sw-piano': () => PianoUI.start(), 'sw-drums': () => DrumsUI.start(), 'sw-paint': () => PaintUI.start(),
@@ -7669,7 +8157,7 @@ document.querySelectorAll('[data-start]').forEach(btn => btn.addEventListener('c
 
 // ---------- Rail Runner (original 3-lane track runner) ----------
 function railCreate(){
-  return { lane: 0, x: 0, y: 0, vy: 0, slideT: 0, dist: 0, speed: 16, coins: 0,
+  return { lane: 0, x: 0, y: 0, vy: 0, slideT: 0, dist: 0, speed: 17.6, coins: 0,
            obs: [], coinArr: [], spawnT: 0.8, coinT: 1.6, over: false, time: 0, score: 0 };
 }
 function railSpawnObstacle(s){
@@ -7684,7 +8172,7 @@ function railSpawnObstacle(s){
 function railStep(s, dt){
   if (s.over) return s;
   s.time += dt;
-  s.speed = Math.min(34, 16 + s.time * 0.35);
+  s.speed = Math.min(37.4, 17.6 + s.time * 0.385);
   s.dist += s.speed * dt;
   s.x += (s.lane - s.x) * Math.min(1, dt * 11);
   if (s.y > 0 || s.vy > 0){ s.vy -= 58 * dt; s.y += s.vy * dt; if (s.y <= 0){ s.y = 0; s.vy = 0; } }
@@ -7692,7 +8180,7 @@ function railStep(s, dt){
   s.spawnT -= dt;
   if (s.spawnT <= 0){
     railSpawnObstacle(s);
-    s.spawnT = Math.max(0.5, 1.12 - s.time * 0.006) * (0.75 + Math.random() * 0.5);
+    s.spawnT = Math.max(0.46, 1.02 - s.time * 0.0066) * (0.75 + Math.random() * 0.5);
   }
   s.coinT -= dt;
   if (s.coinT <= 0){
@@ -7899,7 +8387,7 @@ function kartAIInput(s, i){
   for (const b of KART_BLOCKS){
     if (aheadX > b.x - 6 && aheadX < b.x + b.w + 6 && aheadY > b.y - 6 && aheadY < b.y + b.h + 6){ diff += diff >= 0 ? 1.2 : -1.2; break; }
   }
-  return { up: Math.abs(diff) < 2.4, down: Math.abs(diff) >= 2.4 && me.v > 20, left: diff < -0.12, right: diff > 0.12, drift: Math.abs(diff) > 0.9 };
+  return { up: Math.abs(diff) < 2.4, down: Math.abs(diff) >= 2.4 && me.v > 20, left: diff < -0.11, right: diff > 0.11, drift: Math.abs(diff) > 0.82 };
 }
 function kartStep(s, inputs, dt){
   if (s.over) return s;
@@ -8101,7 +8589,7 @@ function racerAIInput(s, car){
   let diff = want - car.a;
   while (diff > Math.PI) diff -= Math.PI * 2;
   while (diff < -Math.PI) diff += Math.PI * 2;
-  return { up: Math.abs(diff) < 1.15 || car.v < 60, down: Math.abs(diff) > 2.2 && car.v > 80, left: diff < -0.09, right: diff > 0.09 };
+  return { up: Math.abs(diff) < 1.27 || car.v < 60, down: Math.abs(diff) > 2.42 && car.v > 88, left: diff < -0.08, right: diff > 0.08 };
 }
 function racerStep(s, inputs, dt){
   if (s.over) return s;
@@ -8419,8 +8907,15 @@ const VoxelUI = {
     this.player = voxelPlayerSpawn(this.world);
     this.sel = VOX.GRASS;
     const cv = $('voxel-canvas');
-    const ctx2d = cv.getContext('2d');
-    const gl = cv.getContext('webgl') || cv.getContext('experimental-webgl');
+    /* NEVER request a 2D context on this canvas: a canvas has exactly
+       one context type, so doing so made every later WebGL request
+       return null ("WebGL not supported" on Chromebooks and everywhere
+       else). GB_GL.create tries WebGL2 -> WebGL1 -> experimental-webgl
+       with Chromebook-safe attributes. */
+    const gl = GB_GL.create(cv);
+    if (gl) GB_GL.fitCanvas(cv, 640, 400);
+    this.edits = 0;
+    try { Leaderboard.showInSection('game-voxel', 'voxel', 'Voxel Craft', null); } catch (e) {}
     const { keys, removers } = trackKeys();
     let running = true;
     // palette
@@ -8439,17 +8934,18 @@ const VoxelUI = {
       if (e.code === 'KeyF') this.place();
     }));
     if (!gl){
-      ctx2d.fillStyle = '#122046'; ctx2d.fillRect(0, 0, 640, 400);
-      ctx2d.fillStyle = '#fff'; ctx2d.font = '16px system-ui'; ctx2d.textAlign = 'center';
-      ctx2d.fillText('WebGL is not available in this browser, so Voxel Craft cannot render.', 320, 200);
-      $('voxel-status').textContent = 'WebGL unavailable — try another browser for Voxel Craft.';
+      $('voxel-status').textContent = GB_GL.failMessage;
       activeCleanup = loopCleanup(removers);
       return;
     }
+    /* Context lost (GPU reset / tab pressure on low-end Chromebooks):
+       preventDefault allows restore; on restore, restart the renderer. */
+    removers.push(on(cv, 'webglcontextlost', e => {
+      e.preventDefault(); running = false;
+      $('voxel-status').textContent = '⚠️ 3D graphics context lost — trying to restore…';
+    }), on(cv, 'webglcontextrestored', () => { VoxelUI.start(); }));
     // --- tiny WebGL renderer: one static mesh of exposed faces, rebuilt on edits ---
-    const vs = `attribute vec3 aPos; attribute vec3 aCol; varying vec3 vCol; uniform mat4 uMVP;
-      void main(){ vCol = aCol; gl_Position = uMVP * vec4(aPos, 1.0); }`;
-    const fs = `precision mediump float; varying vec3 vCol; void main(){ gl_FragColor = vec4(vCol, 1.0); }`;
+    const { vs, fs } = GB_GL.shaderSources('voxel');
     const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
     const prog = gl.createProgram();
     gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
@@ -8494,7 +8990,7 @@ const VoxelUI = {
     const matMul = (a, b) => { const o = new Float32Array(16); for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++){ let v = 0; for (let k = 0; k < 4; k++) v += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = v; } return o; };
     const draw = () => {
       const p = this.player;
-      const aspect = 640 / 400, near = 0.1, far = 120, f = 1 / Math.tan(1.15 / 2);
+      const aspect = cv.width / cv.height, near = 0.1, far = 120, f = 1 / Math.tan(1.15 / 2);
       const persp = new Float32Array([f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0, (far + near) / (near - far), -1, 0, 0, 2 * far * near / (near - far), 0]);
       const cy = Math.cos(p.yaw), sy = Math.sin(p.yaw), cp = Math.cos(p.pitch), sp = Math.sin(p.pitch);
       // view = Rx(-pitch) * Ry(-yaw) * T(-eye)
@@ -8504,7 +9000,7 @@ const VoxelUI = {
       const tr = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -eye[0], -eye[1], -eye[2], 1]);
       const view = matMul(rx, matMul(ry, tr));
       const mvp = matMul(persp, view);
-      gl.viewport(0, 0, 640, 400);
+      gl.viewport(0, 0, cv.width, cv.height);
       gl.enable(gl.DEPTH_TEST);
       gl.clearColor(0.47, 0.65, 1.0, 1);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -8563,7 +9059,13 @@ const VoxelUI = {
       this.raf = requestAnimationFrame(loop);
     };
     this.raf = 0;
-    activeCleanup = loopCleanup([() => { running = false; cancelAnimationFrame(this.raf); if (document.pointerLockElement === cv && document.exitPointerLock) document.exitPointerLock(); }, ...removers]);
+    activeCleanup = loopCleanup([() => {
+      running = false; cancelAnimationFrame(this.raf);
+      if (document.pointerLockElement === cv && document.exitPointerLock) document.exitPointerLock();
+      /* Leaderboard: blocks broken + placed this session. */
+      try { if (this.edits > 0) Leaderboard.record('voxel', 'Voxel Craft', this.edits, 'high', 'blocks edited', ''); } catch (e) {}
+      this.edits = 0;
+    }, ...removers]);
     draw(); loop(0);
   },
   _eyeDir(){
@@ -8574,7 +9076,7 @@ const VoxelUI = {
     if (!this.world || !this.player) return;
     const { eye, d } = this._eyeDir();
     const hit = voxelRaycast(this.world, eye[0], eye[1], eye[2], d.x, d.y, d.z, 6);
-    if (hit && hit.y > 0){ this.world.set(hit.x, hit.y, hit.z, VOX.AIR); if (this._rebuild) this._rebuild(); SFX.boom(); }
+    if (hit && hit.y > 0){ this.world.set(hit.x, hit.y, hit.z, VOX.AIR); this.edits = (this.edits || 0) + 1; if (this._rebuild) this._rebuild(); SFX.boom(); }
   },
   place(){
     if (!this.world || !this.player) return;
@@ -8587,6 +9089,7 @@ const VoxelUI = {
     const p = this.player;
     if (tx + 1 > p.x - 0.31 && tx < p.x + 0.31 && tz + 1 > p.z - 0.31 && tz < p.z + 0.31 && ty + 1 > p.y && ty < p.y + 1.8) return;
     this.world.set(tx, ty, tz, this.sel);
+    this.edits = (this.edits || 0) + 1;
     if (this._rebuild) this._rebuild();
     SFX.click();
   }
@@ -9160,7 +9663,7 @@ function startOnlineGame(session){
 // ================= BATCH 4: 15 NEW GAMES (pure logic) =================
 
 // ---------- Jewel Match (match-3, moves mode) ----------
-const JEWEL_TYPES = 6, JEWEL_N = 8, JEWEL_TARGET = 1000, JEWEL_MOVES = 30;
+const JEWEL_TYPES = 6, JEWEL_N = 8, JEWEL_TARGET = 1100, JEWEL_MOVES = 30;
 function jewelFindMatches(b){
   const n = JEWEL_N, out = new Set();
   for (let r = 0; r < n; r++){ let run = 1;
@@ -9314,7 +9817,7 @@ function bubPlace(st, r, c){
   }
   st.cur = st.nxt; st.nxt = bubNextColor(st);
   st.shots++;
-  if (st.shots % 8 === 0) st.ceil += 16;
+  if (st.shots % 8 === 0) st.ceil += 17;
   while (st.grid.length && st.grid[st.grid.length - 1].every(v => !v)) st.grid.pop();
   if (!st.grid.length || st.grid.every(row => row.every(v => !v))){ st.over = true; st.won = true; }
   else if (bubCrossedLine(st)){ st.over = true; st.won = false; }
@@ -9394,9 +9897,9 @@ function tdPosAt(d){
   }
   return [TD_WP_PX[TD_WP_PX.length - 1][0], TD_WP_PX[TD_WP_PX.length - 1][1], true];
 }
-function tdWaveComp(wave){ return { count: 6 + wave * 2, hp: Math.round(16 * Math.pow(1.32, wave - 1) + wave * 4), speed: 34 + wave * 1.6, reward: 6 + Math.floor(wave / 2) }; }
+function tdWaveComp(wave){ return { count: 6 + wave * 2, hp: Math.round(17.6 * Math.pow(1.32, wave - 1) + wave * 4.4), speed: 34 + wave * 1.6, reward: 6 + Math.floor(wave / 2) }; }
 function tdCreate(){
-  return { gold: 120, lives: 20, wave: 0, towers: [], enemies: [], shots: [], pathCells: tdPathCells(), spawning: 0, spawnT: 0, between: true, over: false, won: false, kills: 0, comp: null, time: 0 };
+  return { gold: 114, lives: 20, wave: 0, towers: [], enemies: [], shots: [], pathCells: tdPathCells(), spawning: 0, spawnT: 0, between: true, over: false, won: false, kills: 0, comp: null, time: 0 };
 }
 function tdStartWave(st){
   if (st.over || !st.between || st.wave >= 10) return false;
@@ -9504,7 +10007,7 @@ function pinTick(st, dt, input){
   for (const bp of st.bumpers) if (bp.flash > 0) bp.flash -= dt;
   const b = st.ball;
   if (!b || st.over) return;
-  b.vy += 900 * dt;
+  b.vy += 990 * dt;
   b.x += b.vx * dt; b.y += b.vy * dt;
   if (b.x < 10 + b.r){ b.x = 10 + b.r; b.vx = Math.abs(b.vx) * 0.82; }
   if (b.x > 350 - b.r){ b.x = 350 - b.r; b.vx = -Math.abs(b.vx) * 0.82; }
@@ -9577,7 +10080,7 @@ function poolTick(st, dt){
   for (const b of st.balls){
     if (b.potted) continue;
     b.x += b.vx * dt; b.y += b.vy * dt;
-    const f = Math.pow(0.35, dt);
+    const f = Math.pow(0.32, dt);
     b.vx *= f; b.vy *= f;
     if (Math.hypot(b.vx, b.vy) < 4){ b.vx = 0; b.vy = 0; }
     if (b.x < M + R){ b.x = M + R; b.vx = Math.abs(b.vx) * 0.85; }
@@ -9585,7 +10088,7 @@ function poolTick(st, dt){
     if (b.y < M + R){ b.y = M + R; b.vy = Math.abs(b.vy) * 0.85; }
     if (b.y > H - M - R){ b.y = H - M - R; b.vy = -Math.abs(b.vy) * 0.85; }
     for (const [px, py] of POOL_POCKETS){
-      if (Math.hypot(b.x - px, b.y - py) < 14){ b.potted = true; b.vx = 0; b.vy = 0; pottedNow.push(b); break; }
+      if (Math.hypot(b.x - px, b.y - py) < 13){ b.potted = true; b.vx = 0; b.vy = 0; pottedNow.push(b); break; }
     }
   }
   const bs = st.balls.filter(b => !b.potted);
@@ -9725,7 +10228,7 @@ function bjHandValue(cards){
   return { total, soft: elevens > 0 };
 }
 function bjCreate(bankroll){
-  return { bankroll: bankroll === undefined ? 200 : bankroll, bet: 0, phase: 'bet', shoe: [], player: [], dealer: [], msg: 'Place your bet.', lastWin: 0, broke: false };
+  return { bankroll: bankroll === undefined ? 180 : bankroll, bet: 0, phase: 'bet', shoe: [], player: [], dealer: [], msg: 'Place your bet.', lastWin: 0, broke: false };
 }
 function bjShoe(st){
   st.shoe = solShuffle(solNewDeck());
@@ -9740,7 +10243,7 @@ function bjSyncBest(st){
 function bjPlaceBet(st, amt){
   if (st.phase !== 'bet' && st.phase !== 'done') return false;
   if (amt <= 0 || st.bankroll < amt) return false;
-  st.bankroll -= amt; st.bet = amt; st.lastWin = 0; st.broke = false;
+  st.bankroll -= amt; st.bet = amt; st.lastWin = 0; st.broke = false; st.hands = (st.hands || 0) + 1;
   st.player = [bjDraw(st), bjDraw(st)];
   st.dealer = [bjDraw(st), bjDraw(st)];
   const pv = bjHandValue(st.player).total;
@@ -9848,11 +10351,17 @@ function yachtCpuMove(st){
   if (st.over || st.turn !== 1) return false;
   for (let roll = 0; roll < 3; roll++){
     if (roll > 0){
-      const counts = [0, 0, 0, 0, 0, 0, 0];
-      st.dice.forEach(d => counts[d]++);
-      let face = 1;
-      for (let f = 2; f <= 6; f++) if (counts[f] > counts[face]) face = f;
-      st.held = st.dice.map(d => d === face);
+      // Keep a made Yacht / Large Straight instead of rerolling it away.
+      if ((yachtScore('yacht', st.dice) && st.cards[1].yacht === null) ||
+          (yachtScore('largeStraight', st.dice) && st.cards[1].largeStraight === null)){
+        st.held = [true, true, true, true, true];
+      } else {
+        const counts = [0, 0, 0, 0, 0, 0, 0];
+        st.dice.forEach(d => counts[d]++);
+        let face = 1;
+        for (let f = 2; f <= 6; f++) if (counts[f] > counts[face]) face = f;
+        st.held = st.dice.map(d => d === face);
+      }
     }
     yachtRoll(st);
   }
@@ -9866,7 +10375,7 @@ function yachtCpuMove(st){
 }
 
 // ---------- Mastermind ----------
-const MM_COLORS = 6, MM_MAX = 10;
+const MM_COLORS = 6, MM_MAX = 9;
 function mmFeedback(secret, guess){
   let exact = 0;
   const sRest = [], gRest = [];
@@ -9910,7 +10419,7 @@ function loGen(n, presses, rng){
   return { grid: new Array(n * n).fill(0), solution: [] };
 }
 function loCreate(diff){
-  const presses = diff === 'easy' ? 6 : diff === 'hard' ? 16 : 10;
+  const presses = diff === 'easy' ? 7 : diff === 'hard' ? 17 : 11;
   const g = loGen(5, presses);
   return { n: 5, grid: g.grid, solution: g.solution, moves: 0, over: false, presses };
 }
@@ -10130,10 +10639,10 @@ function wsGen(rng){
   for (let gridAttempt = 0; gridAttempt < 60; gridAttempt++){
     const words = WS_WORDS.slice();
     for (let i = words.length - 1; i > 0; i--){ const j = Math.floor(rng() * (i + 1)); const t = words[i]; words[i] = words[j]; words[j] = t; }
-    const chosen = words.slice(0, 8);
+    const chosen = words.slice(0, 9);
     const grid = Array.from({ length: n }, () => new Array(n).fill(''));
     const placed = [];
-    const dirs = [[0, 1], [1, 0], [1, 1], [-1, 1]];
+    const dirs = [[0, 1], [1, 0], [1, 1], [-1, 1], [0, -1], [1, -1]];
     let allOk = true;
     for (const w of chosen){
       let done = false;
@@ -10176,13 +10685,13 @@ function wsTrySelect(st, r0, c0, r1, c1){
 const GOLF_HOLES = [
   { par: 2, tee: [60, 160], cup: [420, 160], walls: [], sands: [], waters: [] },
   { par: 2, tee: [60, 160], cup: [420, 160], walls: [[236, 0, 8, 120], [236, 200, 8, 120]], sands: [], waters: [] },
-  { par: 3, tee: [50, 160], cup: [430, 160], walls: [], sands: [[200, 110, 90, 100]], waters: [] },
+  { par: 2, tee: [50, 160], cup: [430, 160], walls: [], sands: [[200, 110, 90, 100]], waters: [] },
   { par: 3, tee: [50, 160], cup: [430, 160], walls: [], sands: [], waters: [[220, 0, 40, 110], [220, 210, 40, 110]] },
   { par: 4, tee: [40, 280], cup: [440, 280], walls: [[120, 0, 8, 200], [240, 120, 8, 200], [360, 0, 8, 200]], sands: [], waters: [] },
-  { par: 3, tee: [50, 160], cup: [430, 160], walls: [[180, 140, 8, 120]], sands: [[300, 90, 140, 140]], waters: [] },
+  { par: 2, tee: [50, 160], cup: [430, 160], walls: [[180, 140, 8, 120]], sands: [[300, 90, 140, 140]], waters: [] },
   { par: 3, tee: [50, 160], cup: [430, 160], walls: [], sands: [[170, 80, 140, 160]], waters: [[200, 110, 80, 100]] },
   { par: 4, tee: [40, 160], cup: [440, 160], walls: [[110, 60, 150, 8], [220, 160, 150, 8], [110, 252, 150, 8]], sands: [], waters: [] },
-  { par: 5, tee: [40, 270], cup: [440, 50], walls: [[150, 0, 8, 180], [322, 140, 8, 180]], sands: [[360, 60, 90, 90]], waters: [[215, 120, 50, 80]] }
+  { par: 4, tee: [40, 270], cup: [440, 50], walls: [[150, 0, 8, 180], [322, 140, 8, 180]], sands: [[360, 60, 90, 90]], waters: [[215, 120, 50, 80]] }
 ];
 const GOLF_PAR = GOLF_HOLES.reduce((a, h) => a + h.par, 0);
 function golfCreateHole(h){
@@ -10366,7 +10875,7 @@ function coinTick(st, dt, input){
   // enemies
   for (const e of st.enemies){
     if (!e.alive) continue;
-    e.x += e.dir * 55 * dt;
+    e.x += e.dir * 60.5 * dt;
     if (e.x < e.x0){ e.x = e.x0; e.dir = 1; }
     if (e.x > e.x1){ e.x = e.x1; e.dir = -1; }
     if (st.px < e.x + e.w && st.px + W > e.x && st.py < e.y + e.h && st.py + H > e.y){
@@ -10399,9 +10908,12 @@ const JEWEL_COLORS = ['#ff5a5a', '#ffb84d', '#ffe14d', '#6fe06f', '#4dc3ff', '#c
 const JEWEL_GLYPHS = ['♦', '●', '▲', '■', '★', '♥'];
 const JewelUI = {
   st: null, sel: -1,
-  start(){
+  start(fresh){
     stopActiveGames();
-    this.st = jewelCreate();
+    const sv = fresh ? null : SaveGame.get('jewel');
+    this.st = (sv && sv.st && Array.isArray(sv.st.board)) ? sv.st : jewelCreate();
+    if (fresh) SaveGame.clear('jewel');
+    SaveGame.note('game-jewel', !!(sv && sv.st));
     this.sel = -1;
     activeCleanup = loopCleanup([]);
     this.render(); this.status();
@@ -10432,14 +10944,15 @@ const JewelUI = {
   status(){
     const best = BestStore.get('jewel', 0);
     $('jewel-status').textContent = 'Score ' + this.st.score + ' / ' + this.st.target + ' · Moves left: ' + this.st.moves + (best ? ' · Best: ' + best : '');
+    SaveGame.sync('jewel', (!this.st.over && this.st.moves < JEWEL_MOVES) ? { st: this.st } : null);
   },
   finish(){
     const st = this.st;
     BestStore.set('jewel', st.score);
-    EndBanner.show('game-jewel', { title: st.won ? '🏆 Target reached!' : '💀 Out of moves', lines: 'Score: ' + st.score + ' / ' + st.target, win: st.won, lose: !st.won, again: () => JewelUI.start() });
+    EndBanner.show('game-jewel', { title: st.won ? '🏆 Target reached!' : '💀 Out of moves', lines: 'Score: ' + st.score + ' / ' + st.target, win: st.won, lose: !st.won, again: () => JewelUI.start(true) });
   }
 };
-$('jewel-restart').addEventListener('click', () => JewelUI.start());
+$('jewel-restart').addEventListener('click', () => JewelUI.start(true));
 
 /* ---------------- Bubble Pop ---------------- */
 const BUB_COLORS = ['', '#ff5a5a', '#ffb84d', '#6fe06f', '#4dc3ff', '#c44dff'];
@@ -10522,17 +11035,26 @@ $('bubble-restart').addEventListener('click', () => BubbleUI.start());
 /* ---------------- Tower Defense ---------------- */
 const TdUI = {
   st: null, selType: 'arrow',
-  start(){
+  start(fresh){
     stopActiveGames();
+    const sv = fresh ? null : SaveGame.get('td');
     this.st = tdCreate();
-    this.selType = 'arrow';
+    if (sv && sv.st && Array.isArray(sv.st.towers)){
+      const keepPath = this.st.pathCells;
+      Object.assign(this.st, sv.st);
+      this.st.pathCells = keepPath; this.st.shots = [];
+      this.selType = sv.selType || 'arrow';
+    } else this.selType = 'arrow';
+    if (fresh) SaveGame.clear('td');
+    this._resumed = !!(sv && sv.st);
+    SaveGame.note('game-td', this._resumed);
     const [cv, ctx] = canvasCtx('td-canvas');
     const removers = [];
     let running = true;
     removers.push(on(cv, 'pointerdown', e => {
       const p = b4Pos(cv, e);
       const cx = Math.floor(p.x / 30), cy = Math.floor(p.y / 30);
-      if (tdPlace(this.st, this.selType, cx, cy)){ SFX.click(); this.status(); }
+      if (tdPlace(this.st, this.selType, cx, cy)){ SFX.click(); this.status(); if (this._saveTd) this._saveTd(); }
     }));
     const draw = () => {
       const st = this.st;
@@ -10563,23 +11085,35 @@ const TdUI = {
       }
     };
     const stepper = makeStepper(50);
-    let paused = false, ended = false;
+    let paused = !!this._resumed, ended = false, saveTick = 0;
     PauseSys.register('game-td', { isPaused: () => paused, setPaused: v => { paused = v; } });
+    PauseSys._sync('game-td');
+    const saveTd = () => {
+      const st = this.st;
+      SaveGame.sync('td', (!st.over && (st.towers.length > 0 || st.wave > 0)) ? {
+        st: { gold: st.gold, lives: st.lives, wave: st.wave, towers: st.towers, enemies: st.enemies,
+          spawning: st.spawning, spawnT: st.spawnT, between: st.between, over: false, won: false,
+          kills: st.kills, comp: st.comp, time: st.time },
+        selType: this.selType } : null);
+    };
+    this._saveTd = saveTd;
     const loop = ts => {
       if (!running) return;
       if (paused){ stepper.reset(ts); draw(); drawPausedOverlay(ctx, 480, 360); this.raf = requestAnimationFrame(loop); return; }
       const n = stepper.steps(ts);
       for (let i = 0; i < n; i++) tdTick(this.st, 0.05);
       draw(); this.status();
+      if (++saveTick % 20 === 0) saveTd();
       if (!this.st.over) this.raf = requestAnimationFrame(loop);
       else if (!ended){
         ended = true;
+        SaveGame.clear('td');
         BestStore.set('td', this.st.kills);
         EndBanner.show('game-td', { title: this.st.won ? '🏆 All 10 waves held!' : '💀 The base has fallen', lines: 'Wave reached: ' + this.st.wave + ' · Kills: ' + this.st.kills, win: this.st.won, lose: !this.st.won, again: () => TdUI.start() });
       }
     };
     this.raf = 0;
-    activeCleanup = loopCleanup([() => { running = false; cancelAnimationFrame(this.raf); }, ...removers]);
+    activeCleanup = loopCleanup([() => { running = false; cancelAnimationFrame(this.raf); saveTd(); }, ...removers]);
     this.status();
     draw(); loop();
   },
@@ -10591,7 +11125,7 @@ const TdUI = {
       ' · Selected: ' + TD_TOWERS[this.selType].name + ' (' + TD_TOWERS[this.selType].cost + '🪙)';
   }
 };
-$('td-restart').addEventListener('click', () => TdUI.start());
+$('td-restart').addEventListener('click', () => TdUI.start(true));
 $('td-wave').addEventListener('click', () => { if (TdUI.st && tdStartWave(TdUI.st)){ SFX.click(); TdUI.status(); } });
 document.querySelectorAll('.td-buy').forEach(b => b.addEventListener('click', () => {
   TdUI.selType = b.dataset.t;
@@ -10783,7 +11317,10 @@ const SolUI = {
   st: null, sel: null, timerId: null,
   start(easy){
     stopActiveGames();
-    this.st = easy ? solCreateEasy() : solCreate();
+    const sv = easy === undefined ? SaveGame.get('solitaire') : null;
+    if (sv && sv.st && Array.isArray(sv.st.tab)) this.st = sv.st;
+    else { this.st = easy ? solCreateEasy() : solCreate(); if (easy !== undefined) SaveGame.clear('solitaire'); }
+    SaveGame.note('game-solitaire', !!(sv && sv.st));
     this.sel = null;
     const tickStatus = () => {
       const st = this.st;
@@ -10840,6 +11377,7 @@ const SolUI = {
   after(){
     this.render();
     const st = this.st;
+    SaveGame.sync('solitaire', (!st.over && st.moves > 0) ? { st } : null);
     $('sol-status').textContent = (st.easy ? 'Easy Deal (guaranteed solvable) · ' : '') + 'Moves: ' + st.moves + ' · Time: ' + b4Elapsed(st.startedAt) + ' · Foundations: ' + st.found.reduce((a, f) => a + f.length, 0) + '/52';
     if (st.over){
       BestStore.set('solitaire', st.moves, 'min');
@@ -10888,8 +11426,16 @@ const BjUI = {
   st: null,
   start(fresh){
     stopActiveGames();
-    if (fresh || !this.st) this.st = bjCreate(200);
-    if (this.st.broke){ this.st = bjCreate(200); }
+    if (fresh){ this.st = bjCreate(200); SaveGame.clear('blackjack'); SaveGame.note('game-blackjack', false); }
+    else if (!this.st){
+      const sv = SaveGame.get('blackjack');
+      if (sv && sv.st && typeof sv.st.bankroll === 'number'){
+        this.st = sv.st;
+        this._lbHands = this.st.hands || 0;
+        SaveGame.note('game-blackjack', true);
+      } else this.st = bjCreate(200);
+    }
+    if (this.st.broke){ this.st = bjCreate(200); SaveGame.clear('blackjack'); }
     activeCleanup = loopCleanup([]);
     this.render();
   },
@@ -10911,6 +11457,16 @@ const BjUI = {
     $('bj-hit').disabled = st.phase !== 'player';
     $('bj-stand').disabled = st.phase !== 'player';
     $('bj-double').disabled = !(st.phase === 'player' && st.player.length === 2 && st.bankroll >= st.bet);
+    SaveGame.sync('blackjack', (st.hands > 0 && !st.broke) ? { st } : null);
+    /* Leaderboard: bankroll after each finished hand (once per hand). */
+    try {
+      if (st.phase === 'done' && st.hands && this._lbHands !== st.hands){
+        this._lbHands = st.hands;
+        const res = Leaderboard.record('blackjack', 'Blackjack', st.bankroll, 'high', 'chips',
+          st.lastWin > 0 ? 'Won +' + st.lastWin : st.lastWin < 0 ? 'Lost ' + (-st.lastWin) : 'Push');
+        Leaderboard.showInSection('game-blackjack', 'blackjack', 'Blackjack', res ? res.entry : null);
+      }
+    } catch (e) {}
   }
 };
 $('bj-restart').addEventListener('click', () => BjUI.start(true));
@@ -10922,11 +11478,18 @@ $('bj-double').addEventListener('click', () => { if (bjDouble(BjUI.st)){ SFX.cli
 /* ---------------- Yacht Dice ---------------- */
 const YachtUI = {
   st: null, cpuTimer: null,
-  start(){
+  start(fresh){
     stopActiveGames();
-    this.st = yachtCreate();
+    const sv = fresh ? null : SaveGame.get('yacht');
+    this.st = (sv && sv.st && Array.isArray(sv.st.cards)) ? sv.st : yachtCreate();
+    if (fresh) SaveGame.clear('yacht');
+    SaveGame.note('game-yacht', !!(sv && sv.st));
     activeCleanup = loopCleanup([() => clearTimeout(this.cpuTimer)]);
     this.render();
+    if (this.st.turn === 1 && !this.st.over){
+      $('yacht-status').textContent = 'CPU is playing…';
+      this.cpuTimer = setTimeout(() => { yachtCpuMove(this.st); SFX.move(); this.render(); }, 650);
+    }
   },
   render(){
     const st = this.st;
@@ -10965,6 +11528,7 @@ const YachtUI = {
       }
     }));
     if (st.over){
+      SaveGame.clear('yacht');
       const you = yachtTotal(st.cards[0]), cpu = yachtTotal(st.cards[1]);
       $('yacht-status').textContent = 'Game over — You ' + you + ' · CPU ' + cpu;
       if (!this._ended){
@@ -10974,13 +11538,14 @@ const YachtUI = {
       }
     } else {
       this._ended = false;
+      SaveGame.sync('yacht', (st.cards[0] && Object.values(st.cards[0]).some(v => v !== null) || st.turn === 1 || st.rollsLeft < 3) ? { st } : null);
       $('yacht-status').textContent = st.turn === 0
         ? 'Your turn — ' + (st.rollsLeft === 3 ? 'roll the dice.' : 'click a score on your card, or roll again. Click dice to hold them.')
         : 'CPU is playing…';
     }
   }
 };
-$('yacht-restart').addEventListener('click', () => YachtUI.start());
+$('yacht-restart').addEventListener('click', () => YachtUI.start(true));
 $('yacht-roll').addEventListener('click', () => { if (yachtRoll(YachtUI.st)){ SFX.click(); YachtUI.render(); } });
 
 /* ---------------- Mastermind ---------------- */
@@ -10988,9 +11553,12 @@ const MM_PALETTE = ['#ff5a5a', '#ffb84d', '#ffe14d', '#6fe06f', '#4dc3ff', '#c44
 const MM_NAMES = ['red', 'orange', 'yellow', 'green', 'blue', 'purple'];
 const MastermindUI = {
   st: null, guess: [null, null, null, null], pos: 0,
-  start(){
+  start(fresh){
     stopActiveGames();
-    this.st = mmCreate();
+    const sv = fresh ? null : SaveGame.get('mastermind');
+    this.st = (sv && sv.st && Array.isArray(sv.st.secret)) ? sv.st : mmCreate();
+    if (fresh) SaveGame.clear('mastermind');
+    SaveGame.note('game-mastermind', !!(sv && sv.st));
     this.guess = [null, null, null, null];
     this.pos = 0;
     activeCleanup = loopCleanup([]);
@@ -11014,6 +11582,7 @@ const MastermindUI = {
       '<div class="mm-row">' + g.guess.map(c => '<span class="mm-peg sm" style="background:' + MM_PALETTE[c] + '"></span>').join('') +
       '<span class="mm-fb">' + '●'.repeat(g.exact) + '<span class="mm-close">' + '●'.repeat(g.close) + '</span></span></div>'
     ).join('');
+    SaveGame.sync('mastermind', (!st.over && st.guesses.length > 0) ? { st } : null);
     $('mm-submit').disabled = this.guess.includes(null) || st.over;
     $('mm-status').textContent = st.over
       ? (st.won ? '🏆 Cracked in ' + st.guesses.length + ' guesses!' : '💀 Out of guesses — the code was hidden. Start a new game to see it tried again!')
@@ -11033,7 +11602,7 @@ const MastermindUI = {
     }
   }
 };
-$('mm-restart').addEventListener('click', () => MastermindUI.start());
+$('mm-restart').addEventListener('click', () => MastermindUI.start(true));
 $('mm-submit').addEventListener('click', () => MastermindUI.submit());
 $('mm-clear').addEventListener('click', () => { MastermindUI.guess = [null, null, null, null]; MastermindUI.pos = 0; MastermindUI.render(); });
 
@@ -11042,8 +11611,10 @@ const LightsUI = {
   st: null, diff: 'medium',
   start(diff){
     stopActiveGames();
-    if (diff) this.diff = diff;
-    this.st = loCreate(this.diff);
+    const sv = diff ? null : SaveGame.get('lightsout');
+    if (sv && sv.st && Array.isArray(sv.st.grid)){ this.st = sv.st; this.diff = sv.diff || this.diff; }
+    else { if (diff) this.diff = diff; this.st = loCreate(this.diff); if (diff) SaveGame.clear('lightsout'); }
+    SaveGame.note('game-lightsout', !!(sv && sv.st));
     activeCleanup = loopCleanup([]);
     this.render();
   },
@@ -11059,7 +11630,8 @@ const LightsUI = {
     }));
     $('lo-status').textContent = st.over
       ? '🏆 All lights out in ' + st.moves + ' moves!'
-      : 'Moves: ' + st.moves + ' · Lights on: ' + st.grid.reduce((a, b) => a + b, 0) + ' · ' + (this.diff === 'easy' ? 'Easy (6 presses)' : this.diff === 'hard' ? 'Impossible (16 presses)' : 'Medium (10 presses)');
+      : 'Moves: ' + st.moves + ' · Lights on: ' + st.grid.reduce((a, b) => a + b, 0) + ' · ' + (this.diff === 'easy' ? 'Easy (7 presses)' : this.diff === 'hard' ? 'Impossible (17 presses)' : 'Medium (11 presses)');
+    SaveGame.sync('lightsout', (!st.over && st.moves > 0) ? { st, diff: this.diff } : null);
     if (st.over && !this._ended){
       this._ended = true;
       BestStore.set('lightsout', st.moves, 'min');
@@ -11068,7 +11640,7 @@ const LightsUI = {
     if (!st.over) this._ended = false;
   }
 };
-$('lo-restart').addEventListener('click', () => LightsUI.start());
+$('lo-restart').addEventListener('click', () => LightsUI.start(LightsUI.diff));
 $('lo-easy').addEventListener('click', () => LightsUI.start('easy'));
 $('lo-med').addEventListener('click', () => LightsUI.start('medium'));
 $('lo-hard').addEventListener('click', () => LightsUI.start('hard'));
@@ -11076,11 +11648,19 @@ $('lo-hard').addEventListener('click', () => LightsUI.start('hard'));
 /* ---------------- Flow Connect ---------------- */
 const FLOW_COLORS = ['#ff5a5a', '#4dc3ff', '#6fe06f', '#ffe14d', '#c44dff', '#ff9f43', '#4dd0d0'];
 const FlowUI = {
-  st: null, size: 5, drawing: -1,
+  st: null, size: 6, drawing: -1,
   start(size){
     stopActiveGames();
-    if (size) this.size = size;
-    this.st = flowCreate(this.size);
+    const sv = size ? null : SaveGame.get('flow');
+    if (sv && sv.st && Array.isArray(sv.st.paths)){
+      this.st = sv.st; this.size = sv.st.n; this.startedAt = sv.startedAt || Date.now();
+    } else {
+      if (size) this.size = size;
+      this.st = flowCreate(this.size);
+      this.startedAt = Date.now();
+      if (size) SaveGame.clear('flow');
+    }
+    SaveGame.note('game-flow', !!(sv && sv.st));
     this.drawing = -1;
     activeCleanup = loopCleanup([]);
     this.render();
@@ -11113,6 +11693,7 @@ const FlowUI = {
       el.addEventListener('pointerenter', () => this.enter(+el.dataset.i));
     });
     const filled = st.paths.reduce((a, p) => a + p.length, 0);
+    SaveGame.sync('flow', (!st.over && filled > 0) ? { st, startedAt: this.startedAt } : null);
     $('flow-status').textContent = st.over ? '🏆 Grid complete!' : 'Covered: ' + filled + '/' + (st.n * st.n) + ' · Connect every pair and fill the whole grid';
   },
   down(idx){
@@ -11156,7 +11737,7 @@ const FlowUI = {
   },
   up(){ this.drawing = -1; }
 };
-$('flow-restart').addEventListener('click', () => FlowUI.start());
+$('flow-restart').addEventListener('click', () => FlowUI.start(FlowUI.size));
 $('flow-s5').addEventListener('click', () => FlowUI.start(5));
 $('flow-s6').addEventListener('click', () => FlowUI.start(6));
 $('flow-s7').addEventListener('click', () => FlowUI.start(7));
@@ -11165,9 +11746,12 @@ window.addEventListener('pointerup', () => FlowUI.up());
 /* ---------------- Nonogram ---------------- */
 const NonoUI = {
   st: null,
-  start(){
+  start(fresh){
     stopActiveGames();
-    this.st = nonoCreate();
+    const sv = fresh ? null : SaveGame.get('nonogram');
+    this.st = (sv && sv.st && Array.isArray(sv.st.player)) ? sv.st : nonoCreate();
+    if (fresh) SaveGame.clear('nonogram');
+    SaveGame.note('game-nonogram', !!(sv && sv.st));
     activeCleanup = loopCleanup([]);
     this.render();
   },
@@ -11193,6 +11777,7 @@ const NonoUI = {
     $('nono-status').textContent = st.over
       ? '🏆 Picture complete! Mistakes: ' + st.mistakes
       : 'Mistakes: ' + st.mistakes + ' (no limit — wrong fills just count) · Fill exactly the pictured cells';
+    SaveGame.sync('nonogram', (!st.over && (st.mistakes > 0 || st.player.some(row => row.some(v => v !== 0)))) ? { st } : null);
     if (st.over && !this._ended){
       this._ended = true;
       BestStore.set('nonogram', st.mistakes, 'min');
@@ -11201,17 +11786,20 @@ const NonoUI = {
     if (!st.over) this._ended = false;
   }
 };
-$('nono-restart').addEventListener('click', () => NonoUI.start());
+$('nono-restart').addEventListener('click', () => NonoUI.start(true));
 $('nono-mark').addEventListener('click', () => { if (NonoUI.st){ NonoUI.st.mark = !NonoUI.st.mark; NonoUI.render(); } });
 
 /* ---------------- Word Search ---------------- */
 const WsUI = {
   st: null, selStart: null, timerId: null, startedAt: 0,
-  start(){
+  start(fresh){
     stopActiveGames();
-    this.st = wsGen();
+    const sv = fresh ? null : SaveGame.get('wordsearch');
+    if (sv && sv.st && Array.isArray(sv.st.grid)){ this.st = sv.st; this.startedAt = sv.startedAt || Date.now(); }
+    else { this.st = wsGen(); this.startedAt = Date.now(); }
+    if (fresh) SaveGame.clear('wordsearch');
+    SaveGame.note('game-wordsearch', !!(sv && sv.st));
     this.selStart = null;
-    this.startedAt = Date.now();
     const tick = () => { if (this.st && !this.st.over) $('ws-status').textContent = this.statusText(); };
     this.timerId = setInterval(tick, 500);
     activeCleanup = loopCleanup([() => clearInterval(this.timerId)]);
@@ -11235,6 +11823,7 @@ const WsUI = {
     grid.querySelectorAll('.ws-cell').forEach(el => el.addEventListener('click', () => this.tap(+el.dataset.r, +el.dataset.c)));
     $('ws-words').innerHTML = st.placed.map(p => '<span class="ws-word' + (st.found.includes(p.word) ? ' found' : '') + '">' + p.word + '</span>').join(' ');
     $('ws-status').textContent = st.over ? '🏆 All words found in ' + b4Elapsed(this.startedAt) + '!' : this.statusText() + ' — click the first letter, then the last letter of a word';
+    SaveGame.sync('wordsearch', (!st.over && st.found.length > 0) ? { st, startedAt: this.startedAt } : null);
   },
   tap(r, c){
     const st = this.st;
@@ -11252,18 +11841,28 @@ const WsUI = {
     }
   }
 };
-$('ws-restart').addEventListener('click', () => WsUI.start());
+$('ws-restart').addEventListener('click', () => WsUI.start(true));
 
 /* ---------------- Mini Golf ---------------- */
 const GolfUI = {
   holeIdx: 0, hole: null, total: 0, results: [], _alive: false, _advanced: false, _splashSeen: 0,
-  start(){
+  start(fresh){
     stopActiveGames();
-    this.holeIdx = 0;
-    this.total = 0;
-    this.results = [];
+    const sv = fresh ? null : SaveGame.get('golf');
+    if (sv && typeof sv.holeIdx === 'number'){
+      this.holeIdx = Math.min(8, sv.holeIdx);
+      this.total = sv.total || 0;
+      this.results = Array.isArray(sv.results) ? sv.results : [];
+    } else { this.holeIdx = 0; this.total = 0; this.results = []; }
+    if (fresh) SaveGame.clear('golf');
+    SaveGame.note('game-golf', !!sv);
     this._alive = true;
     this.loadHole();
+    if (sv && sv.ball && this.hole){
+      this.hole.ball.x = sv.ball.x; this.hole.ball.y = sv.ball.y;
+      this.hole.ball.vx = 0; this.hole.ball.vy = 0;
+      this.hole.strokes = sv.strokes || 0;
+    }
     const [cv, ctx] = canvasCtx('golf-canvas');
     const removers = [];
     let aimAngle = 0, chargeAt = 0;
@@ -11280,7 +11879,7 @@ const GolfUI = {
     removers.push(on(window, 'pointerup', () => {
       if (chargeAt && this.hole){
         const p = Math.min(1, (Date.now() - chargeAt) / 1000);
-        if (golfShoot(this.hole, aimAngle, p)) SFX.click();
+        if (golfShoot(this.hole, aimAngle, p)){ SFX.click(); this.saveGolf(); }
         chargeAt = 0;
       }
     }));
@@ -11339,12 +11938,14 @@ const GolfUI = {
           this.results.push(doneHole.strokes);
           if (this.holeIdx >= 8){
             this._alive = false;
+            SaveGame.clear('golf');
             BestStore.set('golf', this.total, 'min');
             const rel = this.total - GOLF_PAR;
             EndBanner.show('game-golf', { title: '⛳ Round complete!', lines: 'Total: ' + this.total + ' on par ' + GOLF_PAR + ' (' + (rel === 0 ? 'even' : rel > 0 ? '+' + rel : rel) + ')', win: true, again: () => GolfUI.start() });
           } else {
             this.holeIdx++;
             this.loadHole();
+            this.saveGolf();
             this.raf = requestAnimationFrame(loop);
           }
         }, 900);
@@ -11353,23 +11954,37 @@ const GolfUI = {
       this.raf = requestAnimationFrame(loop);
     };
     this.raf = 0;
-    activeCleanup = loopCleanup([() => { this._alive = false; cancelAnimationFrame(this.raf); }, ...removers]);
+    activeCleanup = loopCleanup([() => { this._alive = false; cancelAnimationFrame(this.raf); this.saveGolf(); }, ...removers]);
     draw(); loop();
   },
   loadHole(){
     this.hole = golfCreateHole(GOLF_HOLES[this.holeIdx]);
     this._advanced = false;
     this._splashSeen = 0;
+  },
+  saveGolf(){
+    if (!this.hole) return;
+    const progressed = this.holeIdx > 0 || this.hole.strokes > 0;
+    SaveGame.sync('golf', progressed ? {
+      holeIdx: this.holeIdx, total: this.total, results: this.results,
+      ball: { x: this.hole.ball.x, y: this.hole.ball.y }, strokes: this.hole.strokes } : null);
   }
 };
-$('golf-restart').addEventListener('click', () => GolfUI.start());
+$('golf-restart').addEventListener('click', () => GolfUI.start(true));
 
 /* ---------------- Coin Quest ---------------- */
 const CoinUI = {
   st: null,
-  start(){
+  start(fresh){
     stopActiveGames();
-    this.st = coinCreate(0);
+    const sv = fresh ? null : SaveGame.get('coinquest');
+    if (sv && typeof sv.level === 'number'){
+      this.st = coinCreate(Math.min(2, sv.level), sv.lives || 3);
+      this.st.score = sv.score || 0;
+      this.st.coinsGot = new Set(Array.isArray(sv.coinsGot) ? sv.coinsGot : []);
+    } else this.st = coinCreate(0);
+    if (fresh) SaveGame.clear('coinquest');
+    SaveGame.note('game-coinquest', !!sv);
     this.setupLoop();
   },
   setupLoop(){
@@ -11421,6 +12036,7 @@ const CoinUI = {
     };
     const stepper = makeStepper(1000 / 60);
     let ended = false;
+    this._saveTick = 0;
     const loop = ts => {
       if (!running) return;
       const n = stepper.steps(ts);
@@ -11450,9 +12066,15 @@ const CoinUI = {
         if (this.st.over) break;
       }
       draw();
+      if (++this._saveTick % 60 === 0){
+        const cs = this.st;
+        SaveGame.sync('coinquest', (!cs.over && (cs.level > 0 || cs.coinsGot.size > 0 || cs.score > 0))
+          ? { level: cs.level, lives: cs.lives, score: cs.score, coinsGot: [...cs.coinsGot] } : null);
+      }
       if (!this.st.over) this.raf = requestAnimationFrame(loop);
       else if (!ended){
         ended = true;
+        SaveGame.clear('coinquest');
         const st = this.st;
         if (st.won) BestStore.set('coinquest', st.score);
         EndBanner.show('game-coinquest', { title: st.won ? '🏆 You beat Coin Quest!' : '💀 Game over', lines: 'Score: ' + st.score + ' · Reached level ' + (st.level + 1), win: st.won, lose: !st.won, again: () => CoinUI.start() });
@@ -11463,7 +12085,7 @@ const CoinUI = {
     draw(); loop();
   }
 };
-$('cq-restart').addEventListener('click', () => CoinUI.start());
+$('cq-restart').addEventListener('click', () => CoinUI.start(true));
 
 // ================= PHASE 2 PART A: ONLINE FOR AIR HOCKEY + RACING DUEL =================
 /* Host-authoritative streaming, same pattern as Tank Duel: the host ticks the
@@ -11642,10 +12264,24 @@ const M2 = (() => {
     if (!solved[cur.cat]) solved[cur.cat] = {};
     solved[cur.cat][cur.inst] = true;
     save();
+    try { SaveGame.clear('mp2-' + cur.cat + '-' + cur.inst); } catch (e) {}
     banner.style.display = 'block';
     banner.textContent = '🎉 Solved! Mega Pack 2 progress: ' + totalSolved() + ' / 600';
     SFX.win();
     updateOverall();
+    /* Leaderboard: completion time for this exact instance. */
+    if (!cur._lbDone){
+      cur._lbDone = true;
+      try {
+        const secs = Math.max(1, Math.round((Date.now() - (cur.startedAt || Date.now())) / 1000));
+        const lbId = 'mp2-' + cur.cat + '-' + cur.inst;
+        const lbName = 'Mega Pack 2 · ' + CATEGORIES[cur.ci].name + ' #' + cur.inst;
+        const res = Leaderboard.record(lbId, lbName, secs, 'low', 's', '');
+        const old = scrGame.querySelector('.lb-panel'); if (old) old.remove();
+        banner.after(Leaderboard.panel(lbId, lbName, res ? res.entry : null));
+        if (Leaderboard.isLan()) Leaderboard.fetchShared();
+      } catch (e) {}
+    }
   }
   function showScr(which){
     scrHub.classList.toggle('hidden', which !== 'hub');
@@ -11684,10 +12320,11 @@ const M2 = (() => {
   }
   function launch(ci, inst){
     runCleanups();
-    cur = { cat: CATEGORIES[ci].id, inst, ci };
+    cur = { cat: CATEGORIES[ci].id, inst, ci, startedAt: Date.now() };
     banner.style.display = 'none';
     gameTitle.textContent = CATEGORIES[ci].name + ' #' + inst;
     gameArea.innerHTML = '';
+    const oldPanel = scrGame.querySelector('.lb-panel'); if (oldPanel) oldPanel.remove();
     paused = false;
     syncPauseBtn();
     starters[CATEGORIES[ci].id](gameArea, rngFor(ci, inst), inst, ci);
@@ -11695,7 +12332,7 @@ const M2 = (() => {
   }
   function syncPauseBtn(){ $id('m2_btn-pause').textContent = paused ? '▶ Resume' : '⏸ Pause'; }
   $id('m2_cat-back').addEventListener('click', buildHub);
-  $id('m2_btn-restart').addEventListener('click', () => { if (cur) launch(cur.ci, cur.inst); });
+  $id('m2_btn-restart').addEventListener('click', () => { if (cur){ try { SaveGame.clear('mp2-' + cur.cat + '-' + cur.inst); } catch (e) {} launch(cur.ci, cur.inst); } });
   $id('m2_btn-next').addEventListener('click', () => { if (!cur) return; if (cur.inst < PER) launch(cur.ci, cur.inst + 1); else buildCat(cur.ci); });
   $id('m2_btn-tocat').addEventListener('click', () => { if (cur) buildCat(cur.ci); });
   $id('m2_btn-tomenu').addEventListener('click', buildHub);
@@ -11720,7 +12357,7 @@ const M2 = (() => {
     const cells = shuffle(rng, [...Array(n * n).keys()]);
     for (const start of cells){
       if (cageOf[start] !== -1) continue;
-      const size = 1 + Math.floor(rng() * (n === 4 ? 3 : 3)); // 1..3
+      const size = Math.min(3, 1 + Math.floor(rng() * 3.3)); // 1..3, biased larger
       const cage = [start];
       cageOf[start] = cages.length;
       let guard = 0;
@@ -11783,6 +12420,12 @@ const M2 = (() => {
     const data = genCalcudoku(rng, inst);
     const n = data.n;
     const grid = new Array(n * n).fill(0);
+    const saveKey = 'mp2-calcudoku-' + inst;
+    const sv = SaveGame.get(saveKey);
+    if (sv && Array.isArray(sv.grid) && sv.grid.length === n * n){
+      for (let i = 0; i < n * n; i++) grid[i] = sv.grid[i] | 0;
+      status('💾 Resumed your saved game — Restart to start over.');
+    }
     let sel = -1, over = false;
     status('Fill 1–' + n + ' in every row and column; each cage must make its target.');
     const wrap = document.createElement('div');
@@ -11828,6 +12471,7 @@ const M2 = (() => {
     pad.appendChild(mkBtn('Clear', () => { if (sel >= 0){ grid[sel] = 0; draw(); } }));
     area.appendChild(pad);
     function draw(){
+      SaveGame.sync(saveKey, (!over && grid.some(v => v !== 0)) ? { grid: grid.slice() } : null);
       btns.forEach((b, i) => {
         b.querySelector('.cg-val').textContent = grid[i] ? String(grid[i]) : '';
         b.classList.toggle('sel', i === sel);
@@ -11849,13 +12493,19 @@ const M2 = (() => {
 
   // ---------- 2. Lights Out ----------
   function genLightsOut(rng, inst){
-    const presses = 6 + (inst % 7); // 6..12
+    const presses = 7 + (inst % 7); // 7..13
     return loGen(5, presses, rng);
   }
   function startLightsOut(area, rng, inst){
     const data = genLightsOut(rng, inst);
     const grid = data.grid.slice();
     let moves = 0, over = false;
+    const saveKey = 'mp2-lightsout-' + inst;
+    const sv = SaveGame.get(saveKey);
+    if (sv && Array.isArray(sv.grid) && sv.grid.length === 25){
+      for (let i = 0; i < 25; i++) grid[i] = sv.grid[i] ? 1 : 0;
+      moves = sv.moves | 0;
+    }
     status('Turn all the lights off. Presses used to scramble: ' + data.solution.length + '.');
     const wrap = document.createElement('div');
     wrap.className = 'cellgrid';
@@ -11872,9 +12522,10 @@ const M2 = (() => {
         draw();
         if (grid.every(v => v === 0)){
           over = true;
+          SaveGame.clear(saveKey);
           status('All lights out in ' + moves + ' moves!');
           complete();
-        } else status('Moves: ' + moves + ' · Lights on: ' + grid.reduce((a, b) => a + b, 0));
+        } else { SaveGame.set(saveKey, { grid: grid.slice(), moves }); status('Moves: ' + moves + ' · Lights on: ' + grid.reduce((a, b) => a + b, 0)); }
       });
       wrap.appendChild(b);
       btns.push(b);
@@ -11883,6 +12534,7 @@ const M2 = (() => {
       btns.forEach((b, i) => { b.textContent = grid[i] ? '💡' : '·'; b.style.background = grid[i] ? '#8a6d1f' : ''; });
     }
     draw();
+    if (sv) status('💾 Resumed your saved game — Moves: ' + moves + ' · Restart to start over.');
     help(area, 'Pressing a light toggles it and its neighbours. The puzzle was made by pressing ' + data.solution.length + ' lights on a dark board, so it is always solvable.');
   }
 
@@ -11900,7 +12552,7 @@ const M2 = (() => {
       // mirror horizontally for structure
       for (let r = 0; r < 8; r++) for (let c = 0; c < 4; c++) pic[r][7 - c] = pic[r][c];
       const filled = pic.flat().reduce((a, b) => a + b, 0);
-      if (filled < 16 || filled > 46) continue;
+      if (filled < 18 || filled > 50) continue;
       // no fully empty row/col (keeps clues interesting)
       let okPic = true;
       for (let i = 0; i < 8; i++){
@@ -11920,6 +12572,11 @@ const M2 = (() => {
     const data = genNonogram(rng, inst);
     const player = Array.from({ length: 8 }, () => new Array(8).fill(0));
     let over = false, mark = false;
+    const saveKey = 'mp2-nonogram-' + inst;
+    const sv = SaveGame.get(saveKey);
+    if (sv && Array.isArray(sv.player) && sv.player.length === 8){
+      for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) player[r][c] = (sv.player[r] && sv.player[r][c]) | 0;
+    }
     status('Fill the picture the clues describe.');
     const gridEl = document.createElement('div');
     gridEl.style.display = 'grid';
@@ -11963,16 +12620,19 @@ const M2 = (() => {
       }
     }
     function check(){
+      SaveGame.sync(saveKey, (!over && player.some(row => row.some(v => v !== 0))) ? { player } : null);
       let win = true;
       for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++)
         if ((player[i][j] === 1) !== (data.pic[i][j] === 1)) win = false;
       if (win){
         over = true;
+        SaveGame.clear(saveKey);
         status('Picture complete!');
         complete();
       }
     }
     draw();
+    if (sv) status('💾 Resumed your saved game — Restart to start over.');
     help(area, 'Numbers are the lengths of filled runs in that row/column. Fill exactly the picture cells; use Mark mode for ✗ notes.');
   }
 
@@ -11981,10 +12641,10 @@ const M2 = (() => {
     const n = 9;
     const pool = WS_WORDS.filter(w => w.length <= 8);
     for (let attempt = 0; attempt < 80; attempt++){
-      const words = shuffle(rng, pool.slice()).slice(0, 6);
+      const words = shuffle(rng, pool.slice()).slice(0, 7);
       const grid = Array.from({ length: n }, () => new Array(n).fill(''));
       const placed = [];
-      const dirs = [[0, 1], [1, 0], [1, 1], [-1, 1]];
+      const dirs = [[0, 1], [1, 0], [1, 1], [-1, 1], [0, -1], [1, -1]];
       let allOk = true;
       for (const w of words){
         let done = false;
@@ -12013,6 +12673,9 @@ const M2 = (() => {
   function startWordSearch(area, rng, inst){
     const data = genWordSearch(rng, inst);
     const found = new Set();
+    const saveKey = 'mp2-wordsearch-' + inst;
+    const sv = SaveGame.get(saveKey);
+    if (sv && Array.isArray(sv.found)) for (const w of sv.found) if (data.placed.some(p => p.word === w)) found.add(w);
     let selStart = null, over = false;
     status('Find all ' + data.placed.length + ' words.');
     const gridEl = document.createElement('div');
@@ -12047,9 +12710,11 @@ const M2 = (() => {
       if (hit){
         found.add(hit);
         SFX.score();
+        SaveGame.sync(saveKey, found.size ? { found: [...found] } : null);
         status('Found ' + found.size + '/' + data.placed.length + ' — nice!');
         if (found.size === data.placed.length){
           over = true;
+          SaveGame.clear(saveKey);
           status('All words found!');
           complete();
         }
@@ -12057,18 +12722,23 @@ const M2 = (() => {
       draw();
     }
     draw();
+    if (sv && found.size) status('💾 Resumed your saved game — Found ' + found.size + '/' + data.placed.length + ' · Restart to start over.');
     help(area, 'Click the first letter of a word, then its last letter. Words run across, down, or diagonally.');
   }
 
   // ---------- 5. Flow Connect ----------
   function genFlow(rng, inst){
-    const n = inst <= 20 ? 5 : inst <= 40 ? 6 : 7;
+    const n = inst <= 16 ? 5 : inst <= 36 ? 6 : 7;
     return flowGen(n, rng);
   }
   function startFlow(area, rng, inst){
     const data = genFlow(rng, inst);
     const st = { n: data.n, pairs: data.pairs, paths: data.pairs.map(() => []) };
     let drawing = -1, over = false;
+    const saveKey = 'mp2-flow-' + inst;
+    const sv = SaveGame.get(saveKey);
+    if (sv && Array.isArray(sv.paths) && sv.paths.length === st.paths.length)
+      st.paths = sv.paths.map(p => Array.isArray(p) ? p.slice() : []);
     status('Connect every pair and fill the grid.');
     const board = document.createElement('div');
     board.style.display = 'grid';
@@ -12085,6 +12755,8 @@ const M2 = (() => {
       return -1;
     }
     function draw(){
+      const filledCells = st.paths.reduce((a, p) => a + p.length, 0);
+      SaveGame.sync(saveKey, (!over && filledCells > 0) ? { paths: st.paths } : null);
       board.innerHTML = '';
       cellEls.length = 0;
       for (let i = 0; i < data.n * data.n; i++){
@@ -12127,6 +12799,7 @@ const M2 = (() => {
       path.push(idx);
       if (flowCheckWin(st)){
         over = true;
+        SaveGame.clear(saveKey);
         status('Flow complete!');
         complete();
       }
@@ -12136,6 +12809,7 @@ const M2 = (() => {
     window.addEventListener('pointerup', upHandler);
     onCleanup(() => window.removeEventListener('pointerup', upHandler));
     draw();
+    if (sv) status('💾 Resumed your saved game — Restart to start over.');
     help(area, 'Press a dot and drag to its pair. Fill every square without crossing pipes.');
   }
 
@@ -12165,7 +12839,7 @@ const M2 = (() => {
   function gen2048(rng, inst){
     const tier = (inst - 1) % 3;
     const target = [64, 128, 256][tier];
-    const limit = [90, 170, 300][tier];
+    const limit = [81, 153, 270][tier];
     const W2048 = [15, 14, 13, 12, 8, 9, 10, 11, 7, 6, 5, 4, 0, 1, 2, 3];
     const evaluate = b => {
       let grad = 0, empt = 0, maxT = 0;
@@ -12291,7 +12965,7 @@ const M2 = (() => {
     const rows = 4 + (inst % 3), cols = 8;
     const bricks = [];
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++){
-      if (rng() < 0.78) bricks.push({ c, r, hp: rng() < 0.22 ? 2 : 1 });
+      if (rng() < 0.86) bricks.push({ c, r, hp: rng() < 0.24 ? 2 : 1 });
     }
     let guard = 0;
     while (bricks.length < 14 && guard++ < 100){
@@ -12301,7 +12975,7 @@ const M2 = (() => {
     return { rows, cols, bricks };
   }
   function breakoutCreate(data){
-    return { px: 175, ball: { x: 210, y: 300, vx: 140, vy: -265 }, bricks: data.bricks.map(b => ({ x: 18 + b.c * 48, y: 46 + b.r * 20, w: 44, h: 15, hp: b.hp, alive: true })), over: false, won: false };
+    return { px: 175, ball: { x: 210, y: 300, vx: 154, vy: -292 }, bricks: data.bricks.map(b => ({ x: 18 + b.c * 48, y: 46 + b.r * 20, w: 44, h: 15, hp: b.hp, alive: true })), over: false, won: false };
   }
   function breakoutStep(st, dt){
     if (st.over) return;
@@ -12409,7 +13083,7 @@ const M2 = (() => {
       y += (rng() * 2 - 1) * 120;
       y = Math.max(90, Math.min(350, y));
     }
-    return { gaps, gapH: 118 };
+    return { gaps, gapH: 110 };
   }
   function flappyCreate(data){
     return { y: 220, vy: 0, pipes: data.gaps.map((g, i) => ({ x: 430 + i * 195, gapY: g, counted: false })), gapH: data.gapH, passed: 0, target: data.gaps.length, dead: false, won: false };
@@ -12479,7 +13153,7 @@ const M2 = (() => {
 
   // ---------- 9. Sequence Memory ----------
   function genSequence(rng, inst){
-    const len = 5 + (inst % 5);
+    const len = 6 + (inst % 5);
     const seq = [];
     for (let i = 0; i < len; i++) seq.push(Math.floor(rng() * 16));
     return { seq, len };
@@ -12552,7 +13226,7 @@ const M2 = (() => {
   }
   function genPeg(rng, inst){
     const pegs = new Set([24]); // centre only (solved state)
-    const K = 9 + (inst % 5);
+    const K = 10 + (inst % 5);
     const genMoves = [];
     for (let m = 0; m < K; m++){
       const options = [];
@@ -12740,7 +13414,7 @@ const M2 = (() => {
       }
     }
     // scramble path tiles
-    for (const cell of path) tiles[cell].rot = Math.floor(rng() * 4);
+    for (const cell of path) tiles[cell].rot = (solutionRots[cell] + 1 + Math.floor(rng() * 3)) % 4; // never starts correct
     if (twSolved(tiles, n)) tiles[path[1]].rot = (tiles[path[1]].rot + 1) % 4;
     return { n, tiles, solutionRots, path };
   }
@@ -12830,7 +13504,7 @@ const M2 = (() => {
       for (let i = 0; i < n * n; i++) board.push(Math.floor(rng() * colors));
       const sol = floodGreedy(board, n, colors);
       if (sol.length >= 4 && sol.length <= 15)
-        return { n, colors, board, solution: sol, limit: sol.length + 2, greedyMoves: sol.length };
+        return { n, colors, board, solution: sol, limit: sol.length + 1, greedyMoves: sol.length };
     }
     const board = new Array(n * n).fill(0);
     return { n, colors, board, solution: [], limit: 2, greedyMoves: 0 };
@@ -12954,7 +13628,7 @@ const BZ = (() => {
   let cur = null, paused = false;
   function totalSolved(){ let n = 0; for (const k in solved) n += Object.keys(solved[k]).length; return n; }
   function updateOverall(){ overallEl.textContent = 'Completed: ' + totalSolved() + ' / 84'; }
-  function complete(){
+  function complete(score){
     if (!cur) return;
     if (!solved[cur.cat]) solved[cur.cat] = {};
     solved[cur.cat][cur.inst] = true;
@@ -12963,6 +13637,18 @@ const BZ = (() => {
     banner.textContent = '🎉 Blitz complete! Blitz Pack progress: ' + totalSolved() + ' / 84';
     SFX.win();
     updateOverall();
+    /* Leaderboard: seconds to spare when the target was smashed. */
+    if (!cur._lbDone && typeof score === 'number' && isFinite(score)){
+      cur._lbDone = true;
+      try {
+        const lbId = 'bz-' + cur.cat + '-' + cur.inst;
+        const lbName = 'Blitz Pack · ' + CATEGORIES[cur.ci].name + ' #' + cur.inst;
+        const res = Leaderboard.record(lbId, lbName, Math.max(0, Math.round(score)), 'high', 's to spare', '');
+        const old = scrGame.querySelector('.lb-panel'); if (old) old.remove();
+        banner.after(Leaderboard.panel(lbId, lbName, res ? res.entry : null));
+        if (Leaderboard.isLan()) Leaderboard.fetchShared();
+      } catch (e) {}
+    }
   }
   function showScr(which){
     scrHub.classList.toggle('hidden', which !== 'hub');
@@ -13001,10 +13687,11 @@ const BZ = (() => {
   }
   function launch(ci, inst){
     runCleanups();
-    cur = { cat: CATEGORIES[ci].id, inst, ci };
+    cur = { cat: CATEGORIES[ci].id, inst, ci, startedAt: Date.now() };
     banner.style.display = 'none';
     gameTitle.textContent = CATEGORIES[ci].name + ' #' + inst;
     gameArea.innerHTML = '';
+    const oldPanel = scrGame.querySelector('.lb-panel'); if (oldPanel) oldPanel.remove();
     paused = false;
     syncPauseBtn();
     starters[CATEGORIES[ci].id](gameArea, rngFor(ci, inst), inst, ci);
@@ -13038,7 +13725,7 @@ const BZ = (() => {
 
   // ---------- 1. Blitz Snake (90s) ----------
   function startSnake(area, rng, inst){
-    const target = 5 + inst; // 6..12 foods
+    const target = Math.round((5 + inst) * 1.1); // 7..13 foods
     const st = withRng(rng, () => snakeCreate());
     let detail = 'Food: 0/' + target, done = false;
     const timer = blitzTimer(90, left => status('⏱ ' + Math.ceil(left) + 's · ' + detail), () => {
@@ -13072,7 +13759,7 @@ const BZ = (() => {
       } else if (st.score >= target){
         done = true; timer.stop();
         status('Target smashed — ' + detail + ' with ' + Math.ceil(timer.left()) + 's to spare!');
-        complete();
+        complete(Math.ceil(timer.left()));
       }
     });
     draw();
@@ -13081,7 +13768,7 @@ const BZ = (() => {
 
   // ---------- 2. Blitz Targets (60s) ----------
   function startTargets(area, rng, inst){
-    const target = 12 + inst; // 13..19 hits
+    const target = Math.round((12 + inst) * 1.1); // 14..21 hits
     let hits = 0, done = false;
     let detail = 'Hits: 0/' + target;
     const timer = blitzTimer(60, left => status('⏱ ' + Math.ceil(left) + 's · ' + detail), () => {
@@ -13108,7 +13795,7 @@ const BZ = (() => {
         if (hits >= target){
           done = true; timer.stop();
           status('Target smashed — ' + detail + ' with ' + Math.ceil(timer.left()) + 's to spare!');
-          complete();
+          complete(Math.ceil(timer.left()));
           if (current) current.remove();
           return;
         }
@@ -13124,9 +13811,9 @@ const BZ = (() => {
 
   // ---------- 3. Blitz Stack (120s) ----------
   function startStack(area, rng, inst){
-    const target = 6 + inst; // 7..13 blocks
+    const target = Math.round((6 + inst) * 1.1); // 8..14 blocks
     const st = stackCreate();
-    st.speed = 2.2 + inst * 0.15;
+    st.speed = 2.42 + inst * 0.165;
     let detail = 'Height: 0/' + target, done = false;
     const timer = blitzTimer(120, left => status('⏱ ' + Math.ceil(left) + 's · ' + detail), () => {
       if (!done){ done = true; status('⏰ Time up! ' + detail + ' — Restart to retry.'); }
@@ -13164,7 +13851,7 @@ const BZ = (() => {
       if (height >= target){
         done = true; timer.stop();
         status('Tower complete — ' + detail + ' with ' + Math.ceil(timer.left()) + 's to spare!');
-        complete();
+        complete(Math.ceil(timer.left()));
       }
     }
     cv.addEventListener('pointerdown', drop);
@@ -13210,7 +13897,7 @@ const BZ = (() => {
         if (st.over){
           done = true; timer.stop();
           status('All pairs matched with ' + Math.ceil(timer.left()) + 's to spare!');
-          complete();
+          complete(Math.ceil(timer.left()));
         }
       });
       wrap.appendChild(b);
@@ -13223,7 +13910,7 @@ const BZ = (() => {
   // ---------- 5. Blitz Maze (120s) ----------
   function startMaze(area, rng, inst){
     const seed = Math.floor(rng() * 900000) + 1;
-    const m = mazeGenerate(seed, 13, 9);
+    const m = mazeGenerate(seed, 15, 9);
     const pos = { x: m.start.x, y: m.start.y };
     let detail = 'Find the exit!', done = false;
     const timer = blitzTimer(120, left => status('⏱ ' + Math.ceil(left) + 's · ' + detail), () => {
@@ -13253,7 +13940,7 @@ const BZ = (() => {
       if (pos.x === m.exit.x && pos.y === m.exit.y){
         done = true; timer.stop();
         status('Escaped with ' + Math.ceil(timer.left()) + 's to spare!');
-        complete();
+        complete(Math.ceil(timer.left()));
       }
     }
     addKey(e => {
@@ -13326,7 +14013,7 @@ const BZ = (() => {
           done = true; timer.stop();
           draw();
           status(target + ' correct cells with ' + Math.ceil(timer.left()) + 's to spare!');
-          complete();
+          complete(Math.ceil(timer.left()));
           return;
         }
       } else SFX.lose();
@@ -13338,7 +14025,7 @@ const BZ = (() => {
 
   // ---------- 7. Blitz Words (90s) ----------
   function startWords(area, rng, inst){
-    const target = 4 + (inst % 3); // 4..6 words
+    const target = 4 + (inst % 3) + (inst > 4 ? 1 : 0); // 4..7 words
     const pool = shuffle(rng, WS_WORDS.filter(w => w.length <= 7).slice());
     let wordIdx = 0, solvedCount = 0, done = false;
     let detail = 'Words: 0/' + target;
@@ -13395,7 +14082,7 @@ const BZ = (() => {
         if (solvedCount >= target){
           done = true; timer.stop();
           status('Target smashed — ' + detail + ' with ' + Math.ceil(timer.left()) + 's to spare!');
-          complete();
+          complete(Math.ceil(timer.left()));
           return;
         }
         wordIdx++;
@@ -13414,7 +14101,7 @@ const BZ = (() => {
 
   // ---------- 8. Blitz Simon (120s) ----------
   function startSimon(area, rng, inst){
-    const target = 6 + (inst % 3); // sequence length 6..8
+    const target = 7 + (inst % 3); // sequence length 7..9
     const st = withRng(rng, () => { const s = simonCreate(); return s; });
     let accepting = false, done = false;
     let detail = 'Reach a sequence of ' + target;
@@ -13474,7 +14161,7 @@ const BZ = (() => {
         if (st.seq.length >= target){
           done = true; timer.stop();
           status('Sequence of ' + target + ' nailed with ' + Math.ceil(timer.left()) + 's to spare!');
-          complete();
+          complete(Math.ceil(timer.left()));
           return;
         }
         status('⏱ ' + Math.ceil(timer.left()) + 's · Round cleared! Press Start Round for length ' + (st.seq.length + 1) + '.');
@@ -13487,7 +14174,7 @@ const BZ = (() => {
 
   // ---------- 9. Blitz Mines (180s) ----------
   function startMines(area, rng, inst){
-    const st = mineCreate(9, 9, 10);
+    const st = mineCreate(9, 9, 11);
     let done = false;
     let detail = 'Clear all safe cells!';
     const timer = blitzTimer(180, left => status('⏱ ' + Math.ceil(left) + 's · ' + detail), () => {
@@ -13525,7 +14212,7 @@ const BZ = (() => {
           done = true; timer.stop();
           SFX.score();
           status('Board cleared with ' + Math.ceil(timer.left()) + 's to spare!');
-          complete();
+          complete(Math.ceil(timer.left()));
         }
       });
       b.addEventListener('contextmenu', e => {
@@ -13546,7 +14233,7 @@ const BZ = (() => {
   function genSlide(rng, inst){
     const b = p15SolvedBoard();
     let blank = 15, prevBlank = -1;
-    const K = 14 + inst; // 15..21 scramble moves
+    const K = 15 + inst; // 16..22 scramble moves
     const blankBefores = [];
     for (let k = 0; k < K; k++){
       const r = (blank / 4) | 0, c = blank % 4, opts = [];
@@ -13592,7 +14279,7 @@ const BZ = (() => {
             if (p15IsSolved(st.b)){
               done = true; timer.stop();
               status('Solved in ' + st.moves + ' moves with ' + Math.ceil(timer.left()) + 's to spare!');
-              complete();
+              complete(Math.ceil(timer.left()));
             }
           }
         });
@@ -13600,7 +14287,7 @@ const BZ = (() => {
       });
     }
     draw();
-    help(area, 'Slide tiles into the gap to order 1–15 within 3 minutes. This scramble is only ' + (14 + inst) + ' moves from solved, so a tidy reversal-heavy solve works.');
+    help(area, 'Slide tiles into the gap to order 1–15 within 3 minutes. This scramble is only ' + (15 + inst) + ' moves from solved, so a tidy reversal-heavy solve works.');
   }
 
   // ---------- 11. Blitz Flood (120s) ----------
@@ -13649,7 +14336,7 @@ const BZ = (() => {
         done = true; timer.stop();
         if (moves <= data.limit){
           status('Flooded in ' + moves + ' moves with ' + Math.ceil(timer.left()) + 's to spare!');
-          complete();
+          complete(Math.ceil(timer.left()));
         } else status('Flooded in ' + moves + ' — over the ' + data.limit + '-move limit. Restart to retry.');
       } else if (moves > data.limit){
         done = true; timer.stop();
@@ -13693,7 +14380,7 @@ const BZ = (() => {
           if (twSolved(tiles, data.n)){
             done = true; timer.stop();
             status('Connected with ' + Math.ceil(timer.left()) + 's to spare!');
-            complete();
+            complete(Math.ceil(timer.left()));
           }
         });
         wrap.appendChild(b);
@@ -13731,6 +14418,90 @@ const BZ = (() => {
   };
 })();
 window.BZ = BZ;
+
+
+/* ================= LEADERBOARD HOOKS (hub singleplayer games) =================
+   EndBanner asks window.__lbHook(sectionId) for the leaderboard spec of
+   a finished game. Sections with NO entry here (the 7 pure 2-player
+   games: Tank Duel, Tron, Snake Duel, Air Hockey, Racing Duel, Dots
+   and Boxes, Battleship) never record. Games with 2P/online modes
+   return null unless the finished game was singleplayer vs computer.
+   score === null = show the board, record nothing (e.g. a loss in a
+   wins-only board). */
+(function(){
+  const diff = () => currentDiff === 'impossible' ? 'Impossible' : currentDiff === 'easy' ? 'Easy' : 'Medium';
+  const vsCpu = ui => !ui.online && currentDiff !== '2p';
+  const H = (id, name, score, dir, unit, label) => ({ id, name, score, dir: dir || 'high', unit: unit || '', label: label || '' });
+  const HOOKS = {
+    'game-chess': () => vsCpu(ChessUI)
+      ? H('chess', 'Chess', $('chess-status').textContent.includes('you win') ? Math.ceil(ChessUI.history.length / 2) : null, 'low', 'moves', 'Win vs ' + diff()) : null,
+    'game-checkers': () => vsCpu(CheckersUI)
+      ? H('checkers', 'Checkers', $('checkers-status').textContent.includes('You win')
+          ? CheckersUI.st.b.filter(p => p === 'r' || p === 'R').length : null, 'high', 'pieces left', 'Win vs ' + diff()) : null,
+    'game-ttt': () => vsCpu(TttUI)
+      ? H('ttt', 'Tic-Tac-Toe', tttWinner(TttUI.b) === 'X' ? TttUI.b.filter(v => v === 'X').length : null, 'low', 'moves', 'Win vs ' + diff()) : null,
+    'game-c4': () => vsCpu(C4UI)
+      ? H('c4', 'Connect Four', (c4Winner(C4UI.st.b) || {}).winner === 1 ? C4UI.st.b.filter(v => v === 1).length : null, 'low', 'discs', 'Win vs ' + diff()) : null,
+    'game-reversi': () => vsCpu(ReversiUI)
+      ? H('reversi', 'Reversi', revCount(ReversiUI.st.b)[0], 'high', 'discs',
+          ($('rev-status').textContent.includes('You win') ? 'Win' : $('rev-status').textContent.includes('Tie') ? 'Tie' : 'Loss') + ' vs ' + diff()) : null,
+    'game-snake': () => H('snake', 'Snake', SnakeUI.st.score),
+    'game-flappy': () => H('flappy', 'Flappy', FlappyUI.st.score),
+    'game-breakout': () => H('breakout', 'Breakout', BreakoutUI.st.score),
+    'game-pong': () => H('pong', 'Pong', PongUI.st.playerScore, 'high', 'points',
+      PongUI.st.playerScore > PongUI.st.cpuScore ? 'Win vs Computer' : 'Loss vs Computer'),
+    'game-space': () => H('space', 'Space Shooter', SpaceUI.st.score, 'high', '', 'Wave ' + SpaceUI.st.wave),
+    'game-doodle': () => H('doodle', 'Doodle Jump', DoodleUI.st.score, 'high', 'height'),
+    'game-stack': () => H('stack', 'Stack', StackUI.st.score, 'high', 'blocks'),
+    'game-g2048': () => H('g2048', '2048', G2048UI.st.score),
+    'game-mines': () => H('mines', 'Minesweeper', MinesUI.st.won ? MinesUI.secs : null, 'low', 's'),
+    'game-memory': () => H('memory', 'Memory Match', MemoryUI.st.moves, 'low', 'moves', MemoryUI.secs + 's'),
+    'game-simon': () => H('simon', 'Simon', Math.max(0, SimonUI.st.seq.length - 1), 'high', 'rounds'),
+    'game-puzzle15': () => H('puzzle15', '15-Puzzle', Puzzle15UI.st.moves, 'low', 'moves'),
+    'game-hangman': () => H('hangman', 'Hangman', HangmanUI.st.won ? HangmanUI.st.wrong : null, 'low', 'wrong guesses'),
+    'game-whack': () => H('whack', 'Whack-a-Mole', WhackUI.score, 'high', 'moles', WhackUI.duration + 's round'),
+    'game-tetris': () => H('tetris', 'Tetris', TetrisUI.st.score, 'high', '', TetrisUI.st.lines + ' lines'),
+    'game-asteroids': () => H('asteroids', 'Asteroids', AsteroidsUI.st.score),
+    'game-pacman': () => H('pacman', 'Maze Chase', PacUI.st.score),
+    'game-frogger': () => H('frogger', 'Frogger', FroggerUI.st.score, 'high', '', 'Level ' + FroggerUI.st.level),
+    'game-dino': () => H('dino', 'Dino Runner', DinoUI.st.score),
+    'game-cube': () => H('cube', 'Cube Runner', 100, 'high', '%', 'Level ' + (CubeUI.level + 1) + ' complete'),
+    'game-sudoku': () => H('sudoku', 'Sudoku', SudokuUI.secs, 'low', 's', diff() + ' · ' + SudokuUI.st.mistakes + ' mistakes'),
+    'game-maze': () => H('maze', 'Maze Escape', MazeUI.secs, 'low', 's'),
+    'game-wordle': () => H('wordle', 'Word Guess', WordleUI.st.won ? WordleUI.st.guesses.length : null, 'low', 'tries'),
+    'game-fruit': () => H('fruit', 'Fruit Slice', FruitUI.st.score),
+    'game-copter': () => H('copter', 'Copter', CopterUI.st.dist, 'high', 'distance'),
+    'game-rail': () => H('rail', 'Rail Runner', RailUI.st.score, 'high', '', RailUI.st.coins + ' coins'),
+    'game-kart': () => H('kart', 'Kart Battle', KartUI.st.karts[0].score, 'high', 'bump points'),
+    'game-turbo': () => TurboUI.mode === 'ai'
+      ? H('turbo', 'Turbo Cars', Math.round(TurboUI.st.time), 'low', 's', TurboUI.st.winner === 0 ? 'Win vs AI' : 'Finished vs AI') : null,
+    'game-moto': () => MotoUI.mode === 'ai'
+      ? H('moto', 'Moto Dash', Math.round(MotoUI.st.time), 'low', 's', MotoUI.st.winner === 0 ? 'Win vs AI' : 'Finished vs AI') : null,
+    'game-jewel': () => H('jewel', 'Jewel Match', JewelUI.st.score),
+    'game-bubble': () => H('bubble', 'Bubble Pop', BubbleUI.st.score),
+    'game-td': () => H('td', 'Tower Defense', TdUI.st.kills, 'high', 'kills', TdUI.st.won ? 'All 10 waves held' : 'Wave ' + TdUI.st.wave),
+    'game-pinball': () => H('pinball', 'Pinball', PinballUI.st.score),
+    'game-pool': () => H('pool', 'Pool', PoolUI.st.shots, 'low', 'shots'),
+    'game-solitaire': () => H('solitaire', 'Solitaire', SolUI.st.moves, 'low', 'moves', SolUI.st.easy ? 'Easy Deal' : 'Normal deal'),
+    'game-yacht': () => H('yacht', 'Yacht Dice', yachtTotal(YachtUI.st.cards[0]), 'high', 'points',
+      yachtTotal(YachtUI.st.cards[0]) > yachtTotal(YachtUI.st.cards[1]) ? 'Win vs CPU' : yachtTotal(YachtUI.st.cards[0]) < yachtTotal(YachtUI.st.cards[1]) ? 'Loss vs CPU' : 'Tie vs CPU'),
+    'game-mastermind': () => H('mastermind', 'Mastermind', MastermindUI.st.won ? MastermindUI.st.guesses.length : null, 'low', 'guesses'),
+    'game-lightsout': () => H('lightsout', 'Lights Out', LightsUI.st.moves, 'low', 'moves',
+      LightsUI.diff === 'easy' ? 'Easy' : LightsUI.diff === 'hard' ? 'Impossible' : 'Medium'),
+    'game-flow': () => H('flow', 'Flow Connect',
+      FlowUI.startedAt ? Math.max(1, Math.round((Date.now() - FlowUI.startedAt) / 1000)) : null, 'low', 's', FlowUI.st.n + '×' + FlowUI.st.n + ' grid'),
+    'game-nonogram': () => H('nonogram', 'Nonogram', NonoUI.st.mistakes, 'low', 'mistakes'),
+    'game-wordsearch': () => H('wordsearch', 'Word Search', Math.max(1, Math.round((Date.now() - WsUI.startedAt) / 1000)), 'low', 's'),
+    'game-golf': () => H('golf', 'Mini Golf', GolfUI.total, 'low', 'strokes', 'Par ' + GOLF_PAR),
+    'game-coinquest': () => H('coinquest', 'Coin Quest', CoinUI.st.score, 'high', '', 'Level ' + (CoinUI.st.level + 1))
+  };
+  window.__lbHook = (sectionId) => {
+    const fn = HOOKS[sectionId];
+    if (!fn) return null;
+    try { return fn(); } catch (e) { return null; }
+  };
+  window.__lbHookSections = Object.keys(HOOKS);
+})();
 
 </script>
 <script>
@@ -13774,7 +14545,7 @@ function mazeSolvable(g){
 
 // ===================== 1. 3D ENDLESS RUNNER (pure logic) =====================
 function runnerNew(seed){
-  return { lane:0, x:0, y:0, vy:0, jumping:false, dist:0, speed:14, obstacles:[], spawn:0,
+  return { lane:0, x:0, y:0, vy:0, jumping:false, dist:0, speed:15.4, obstacles:[], spawn:0,
            score:0, best:0, dead:false, rnd:RNG(seed||1234) };
 }
 function runnerStep(s, dt, input){
@@ -13784,10 +14555,10 @@ function runnerStep(s, dt, input){
   s.x += (s.lane*2.2 - s.x) * Math.min(1, dt*14);
   if(input.jump && !s.jumping){ s.vy=8.6; s.jumping=true; input.jump=false; }
   if(s.jumping){ s.vy -= 22*dt; s.y += s.vy*dt; if(s.y<=0){ s.y=0; s.vy=0; s.jumping=false; } }
-  s.speed = 14 + s.dist*0.012;
+  s.speed = 15.4 + s.dist*0.0132;
   s.dist += s.speed*dt; s.score = Math.floor(s.dist);
   s.spawn -= dt;
-  if(s.spawn<=0){ s.spawn = Math.max(0.34, 0.9 - s.dist*0.0006);
+  if(s.spawn<=0){ s.spawn = Math.max(0.31, 0.82 - s.dist*0.00066);
     s.obstacles.push({ lane:Math.floor(s.rnd()*3)-1, z:110 }); }
   for(const o of s.obstacles) o.z -= s.speed*dt;
   s.obstacles = s.obstacles.filter(o=>o.z>-8);
@@ -13809,13 +14580,13 @@ function racerStep(s, dt, input){
   if(input.left)  s.x -= dt*1.7*(0.4+s.speed/62);
   if(input.right) s.x += dt*1.7*(0.4+s.speed/62);
   s.curveT -= dt;
-  if(s.curveT<=0){ s.curveT = 4 + s.rnd()*4; s.curve = (s.rnd()*2-1)*0.55; }
+  if(s.curveT<=0){ s.curveT = 4 + s.rnd()*4; s.curve = (s.rnd()*2-1)*0.61; }
   s.x -= s.curve * (s.speed/62) * dt * 0.9;               // curve pushes the car
   s.x = clamp(s.x, -1.25, 1.25);
   s.dist += s.speed*dt; s.score = Math.floor(s.dist);
   s.spawn -= dt * (0.4 + s.speed/40);
-  if(s.spawn<=0 && s.speed>5){ s.spawn = (1.1 + s.rnd()*1.4) * Math.max(0.45, 1 - s.dist / 4000);
-    s.traffic.push({ x:(s.rnd()*2-1)*0.95, z:240, speed:16+s.rnd()*10 }); }
+  if(s.spawn<=0 && s.speed>5){ s.spawn = (1.0 + s.rnd()*1.27) * Math.max(0.45, 1 - s.dist / 4000);
+    s.traffic.push({ x:(s.rnd()*2-1)*0.95, z:240, speed:17.6+s.rnd()*11 }); }
   for(const t of s.traffic) t.z -= (s.speed - t.speed)*dt;
   for(const t of s.traffic){
     if(Math.abs(t.z) < 3.4 && Math.abs(t.x - s.x) < 0.34){
@@ -13845,10 +14616,10 @@ function flyerStep(s, dt, input){
   if(input.mx !== undefined && input.mx !== null){ s.vx = clamp(input.mx*16, -14, 14); }
   if(input.my !== undefined && input.my !== null){ s.vy = clamp(-input.my*13, -12, 12); }
   s.x = clamp(s.x + s.vx*dt, -10.5, 10.5); s.y = clamp(s.y + s.vy*dt, -6.5, 6.5);
-  const speed = 30;
+  const speed = 33;
   for(const r of s.rings){ r.z -= speed*dt;
     if(!r.passed && r.z <= 0){ r.passed = true;
-      if(dist2(s.x, s.y, r.x, r.y) <= 2.6*2.6) s.score++; else { s.missed++; } } }
+      if(dist2(s.x, s.y, r.x, r.y) <= 2.4*2.4) s.score++; else { s.missed++; } } }
   const last = s.rings[s.rings.length-1];
   s.rings = s.rings.filter(r=>r.z>-14);
   while(s.rings.length < 6) flyerAddRing(s, (last? Math.max(last.z,0):60) + 46);
@@ -13858,7 +14629,7 @@ function flyerStep(s, dt, input){
 
 // ===================== 4. FPS MAZE (pure logic) =====================
 function mazeNew(seed, w, h){
-  w = w||17; h = h||17;
+  w = w||19; h = h||19;
   return { tiles:genMazeTiles(w,h,seed||5), w:w, h:h, px:1.5, py:1.5, angle:0,
            time:0, won:false, seed:seed||5 };
 }
@@ -13887,7 +14658,7 @@ function mazeStep(s, dt, input){
 const SNAKE_N = 16;
 function snakeNew(seed){
   const s = { seg:[[8,8],[7,8],[6,8]], dir:[1,0], nextDir:[1,0], food:null, score:0,
-              dead:false, won:false, acc:0, tick:0.16, rnd:RNG(seed||31) };
+              dead:false, won:false, acc:0, tick:0.145, rnd:RNG(seed||31) };
   snakeFood(s); return s;
 }
 function snakeFood(s){
@@ -13909,7 +14680,7 @@ function snakeStep(s, dt, input){
     const body = eating ? s.seg : s.seg.slice(0,-1);
     if(body.some(p=>p[0]===head[0]&&p[1]===head[1])){ s.dead=true; break; }
     s.seg.unshift(head);
-    if(eating){ s.score += 10; s.tick = Math.max(0.07, s.tick*0.96); snakeFood(s);
+    if(eating){ s.score += 10; s.tick = Math.max(0.064, s.tick*0.955); snakeFood(s);
       if(s.seg.length >= SNAKE_N*SNAKE_N) s.won = true; }
     else s.seg.pop();
   }
@@ -13925,9 +14696,9 @@ function jumperNew(seed){
 }
 function jumperAddPlat(s){
   const last = s.plats[s.plats.length-1];
-  s.plats.push({ x:clamp(last.x + (s.rnd()*2-1)*3.4, -6, 6),
-                 z:clamp(last.z + (s.rnd()*2-1)*3.4, -6, 6),
-                 y:last.y + 1.05, w:2.1 + s.rnd()*0.7 });
+  s.plats.push({ x:clamp(last.x + (s.rnd()*2-1)*3.7, -6, 6),
+                 z:clamp(last.z + (s.rnd()*2-1)*3.7, -6, 6),
+                 y:last.y + 1.05, w:1.95 + s.rnd()*0.65 });
 }
 function jumperStep(s, dt, input){
   if(s.dead) return s;
@@ -13967,7 +14738,7 @@ function shooterNew(seed){
 function shooterSpawn(s){
   const a = (s.rnd()*2-1)*0.85, e = (s.rnd()*2-1)*0.42, d = 14 + s.rnd()*10;
   s.targets.push({ x:Math.sin(a)*Math.cos(e)*d, y:1.6+Math.sin(e)*d*0.55, z:-Math.cos(a)*Math.cos(e)*d,
-                   yaw:a, pitch:e, up:true, t:1.6 + s.rnd()*1.6, size:0.055 });
+                   yaw:a, pitch:e, up:true, t:1.45 + s.rnd()*1.45, size:0.05 });
 }
 function shooterStep(s, dt, input){
   if(s.over) return s;
@@ -13975,7 +14746,7 @@ function shooterStep(s, dt, input){
   if(input.yaw !== undefined) s.yaw = clamp(input.yaw, -1.1, 1.1);
   if(input.pitch !== undefined) s.pitch = clamp(input.pitch, -0.6, 0.6);
   s.spawn -= dt;
-  if(s.spawn<=0 && s.targets.filter(t=>t.up).length < 5){ s.spawn = 0.55; shooterSpawn(s); }
+  if(s.spawn<=0 && s.targets.filter(t=>t.up).length < 5){ s.spawn = 0.5; shooterSpawn(s); }
   for(const t of s.targets){ if(t.up){ t.t -= dt; if(t.t<=0) t.up=false; } }
   s.targets = s.targets.filter(t=>t.up || t.t > -0.7);
   for(const t of s.targets) if(!t.up) t.t -= dt;
@@ -13994,7 +14765,7 @@ function shooterShoot(s){
 
 // ===================== 8. 3D PONG (pure logic) =====================
 function pongNew(){
-  return { bx:0, by:0, bz:15, vx:5.5, vy:3.2, vz:-13, px:0, py:0, ax:0, ay:0,
+  return { bx:0, by:0, bz:15, vx:6.05, vy:3.2, vz:-14.3, px:0, py:0, ax:0, ay:0,
            ps:0, as:0, over:false, winner:null, pause:0.7 };
 }
 function pongStep(s, dt, input){
@@ -14007,7 +14778,7 @@ function pongStep(s, dt, input){
   if(input.right) s.px += 9*dt;
   s.px = clamp(s.px,-4.6,4.6); s.py = clamp(s.py,-2.8,2.8);
   // AI paddle tracks the ball with capped speed
-  const aiSpeed = 6.4;
+  const aiSpeed = 7.0;
   if(s.vz < 0){ s.ax += clamp(s.bx - s.ax, -aiSpeed*dt, aiSpeed*dt);
                 s.ay += clamp(s.by - s.ay, -aiSpeed*dt, aiSpeed*dt); }
   s.ax = clamp(s.ax,-4.6,4.6); s.ay = clamp(s.ay,-2.8,2.8);
@@ -14030,7 +14801,7 @@ function pongStep(s, dt, input){
   return s;
 }
 function pongReset(s, dir){
-  s.bx=0; s.by=0; s.bz=15; s.vx=(Math.random()<0.5?-5.5:5.5); s.vy=3.2; s.vz=13*dir; s.pause=0.7;
+  s.bx=0; s.by=0; s.bz=15; s.vx=(Math.random()<0.5?-6.05:6.05); s.vy=3.2; s.vz=14.3*dir; s.pause=0.7;
 }
 
 // ===================== 9. BOWLING 3D (pure logic) =====================
@@ -14056,11 +14827,11 @@ function bowlThrow(s, aim, power, spin){
       const d = Math.sqrt(dist2(cx,cz,PIN_POS[i][0],PIN_POS[i][1]));
       if(d <= radius) fallen.add(i); }
   }
-  strike(x, 0.1, 0.30 + power*0.10);                    // ball hits the deck
+  strike(x, 0.1, 0.28 + power*0.10);                    // ball hits the deck
   // chain reaction: fallen pins splash neighbours (two passes)
   for(let pass=0; pass<2; pass++){
     const snapshot=[...fallen];
-    for(const i of snapshot) strike(PIN_POS[i][0], PIN_POS[i][1], 0.34);
+    for(const i of snapshot) strike(PIN_POS[i][0], PIN_POS[i][1], 0.33);
   }
   let knocked = 0;
   for(const i of fallen){ if(s.pins[i]){ s.pins[i]=false; knocked++; } }
@@ -14079,14 +14850,16 @@ function nextFrame(s){
 // ===== UI =====
 // ===================== WEBGL HELPER =====================
 const canvas = document.getElementById('u3d_gl');
-const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+/* Robust context creation (Chromebook-safe): WebGL2 -> WebGL1 ->
+   experimental-webgl, compatible attributes, capped framebuffer.
+   Never request a 2D context on this canvas first. */
+const gl = (window.GB_GL ? window.GB_GL.create(canvas)
+  : (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')));
+if (gl && window.GB_GL) window.GB_GL.fitCanvas(canvas, 900, 560);
 let prog, uMVP, uModel, uColor, aPos, aNorm, cubeBuf, cubeIdx, cubeCount;
 function initGL(){
-  const vs = `attribute vec3 p; attribute vec3 n; uniform mat4 mvp; uniform mat4 model;
-    varying vec3 vN; void main(){ vN = mat3(model)*n; gl_Position = mvp*vec4(p,1.0); }`;
-  const fs = `precision mediump float; uniform vec3 col; varying vec3 vN;
-    void main(){ vec3 L = normalize(vec3(0.5,0.85,0.4)); float d = max(dot(normalize(vN),L),0.0);
-    gl_FragColor = vec4(col*(0.32+0.75*d),1.0); }`;
+  if (!gl) return;
+  const { vs, fs } = window.GB_GL.shaderSources('u3d');
   function sh(type, src){ const s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); return s; }
   prog = gl.createProgram();
   gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
@@ -14372,7 +15145,17 @@ for(const g of GAMES){
   grid.appendChild(b);
 }
 function stopLoop(){ if(rafId) cancelAnimationFrame(rafId); rafId = null; }
+function recordRacerRun(){
+  try {
+    if (active && active.id === 'racer' && active.state && active.state.score > 0 && !active.state._lbDone){
+      active.state._lbDone = true;
+      const res = window.Leaderboard.record('u3d-racer', '3D Racer', active.state.score, 'high', 'm', active.state.crashes + ' crashes');
+      window.Leaderboard.showInSection('game-u3d', 'u3d-racer', '3D Racer', res ? res.entry : null);
+    }
+  } catch (e){}
+}
 function startGame(id){
+  recordRacerRun();
   stopLoop();
   const def = GAMES.find(g=>g.id===id);
   active = { id, def, state: def.make() };
@@ -14389,6 +15172,7 @@ function startGame(id){
   rafId = requestAnimationFrame(loop);
 }
 function toMenu(){
+  recordRacerRun();
   stopLoop(); active = null; paused3d = false;
   try { if (window.PauseSys) window.PauseSys.unregister('game-u3d'); } catch (e){}
   screenEl.style.display='none'; hubEl.style.display='block'; hubHeader.style.display='block';
@@ -14435,7 +15219,21 @@ function loop(ts){
     try {
       const won3d = !!s.won || (active.id === 'pong' && s.winner === 'You');
       if (window.SFX){ if (won3d) window.SFX.win(); else if (s.won === undefined || !s.won) window.SFX.lose(); }
-      if (window.EndBanner) window.EndBanner.show('game-u3d', { title: (won3d ? '🏆 ' : '💥 ') + def.name, lines: def.status(s), win: won3d, lose: !won3d, again: () => startGame(active.id) });
+      if (window.EndBanner){
+        const LB3D = {
+          runner: () => ({ score: s.score, dir: 'high', unit: 'm', label: '' }),
+          flyer: () => ({ score: s.score, dir: 'high', unit: 'rings', label: '' }),
+          maze: () => ({ score: s.won ? Math.round(s.time * 10) / 10 : null, dir: 'low', unit: 's', label: 'Escaped' }),
+          snake: () => ({ score: s.score, dir: 'high', unit: '', label: 'Length ' + s.seg.length }),
+          jumper: () => ({ score: s.score, dir: 'high', unit: 'platforms', label: '' }),
+          shooter: () => ({ score: s.score, dir: 'high', unit: '', label: s.hits + '/' + s.shots + ' hits' }),
+          pong: () => ({ score: s.ps, dir: 'high', unit: 'points', label: s.winner === 'You' ? 'Win vs Computer' : 'Loss vs Computer' }),
+          bowling: () => ({ score: s.total, dir: 'high', unit: 'pins', label: '' })
+        };
+        const spec = LB3D[active.id] ? LB3D[active.id]() : null;
+        window.EndBanner.show('game-u3d', { title: (won3d ? '🏆 ' : '💥 ') + def.name, lines: def.status(s), win: won3d, lose: !won3d, again: () => startGame(active.id),
+          lb: spec ? { id: 'u3d-' + active.id, name: def.name, score: spec.score, dir: spec.dir, unit: spec.unit, label: spec.label } : null });
+      }
     } catch (e){}
   }
   if (!overNow) wasOver3d = false;
@@ -14445,7 +15243,23 @@ document.getElementById('u3d_btnMenu').onclick = toMenu;
 const u3dPauseBtn = document.getElementById('u3d_btnPause');
 if (u3dPauseBtn) u3dPauseBtn.onclick = () => { if (!active) return; paused3d = !paused3d; u3dPauseBtn.textContent = paused3d ? '▶ Resume' : '⏸ Pause'; };
 document.getElementById('u3d_btnRestart').onclick = ()=>{ if(active) startGame(active.id); };
-initGL();
+if (gl){
+  initGL();
+  canvas.addEventListener('webglcontextlost', e => {
+    e.preventDefault(); stopLoop();
+    statusEl.textContent = '⚠️ 3D graphics context lost — trying to restore…';
+  });
+  canvas.addEventListener('webglcontextrestored', () => {
+    initGL();
+    if (active){ lastTs = 0; rafId = requestAnimationFrame(loop); }
+  });
+} else {
+  const msg = window.GB_GL ? window.GB_GL.failMessage : 'WebGL is not available on this device.';
+  if (statusEl) statusEl.textContent = msg;
+  const hubNote = document.createElement('p');
+  hubNote.className = 'hint'; hubNote.textContent = msg;
+  if (hubEl) hubEl.appendChild(hubNote);
+}
 window.U3D = { enter: toMenu, stop: toMenu };
 })();
 </script>
@@ -14460,7 +15274,7 @@ function rngFor(cat,inst){let h=(cat+1)*100003+inst*97+12345;return mulberry32(h
 function shuffle(rng,arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
 
 // ---------- 1. Maze Escape ----------
-function mazeSize(inst){return 11+2*Math.min(5,Math.floor((inst-1)/9));}
+function mazeSize(inst){return 11+2*Math.min(5,Math.floor((inst-1)/8));}
 function genMaze(cat,inst){
   const size=mazeSize(inst), rng=rngFor(cat,inst);
   const g=[];for(let r=0;r<size;r++){g.push(new Array(size).fill(0));}
@@ -14509,7 +15323,7 @@ function genSudoku(cat,inst){
   sol=sol.map(row=>{const nr=[];for(let s=0;s<3;s++)for(let c=0;c<3;c++)nr.push(row[stacks[s]*3+c]);return nr;});
   if(rng()<0.5){const t=[];for(let r=0;r<9;r++){t.push([]);for(let c=0;c<9;c++)t[r].push(sol[c][r]);}sol=t;}
   // remove givens by seed
-  const removeCount=28+Math.floor(inst*0.5);
+  const removeCount=30+Math.floor(inst*0.5);
   const cells=shuffle(rng,Array.from({length:81},(_,i)=>i));
   const puzzle=sol.map(r=>r.slice());
   for(let i=0;i<removeCount;i++){const idx=cells[i];puzzle[Math.floor(idx/9)][idx%9]=0;}
@@ -14529,7 +15343,7 @@ function sudokuValidComplete(g){
 }
 
 // ---------- 3. Minesweeper ----------
-function minesSpec(inst){const n=8+Math.floor((inst-1)/17);return {rows:n,cols:n,mines:10+Math.floor((inst-1)/5)};}
+function minesSpec(inst){const n=8+Math.floor((inst-1)/17);return {rows:n,cols:n,mines:11+Math.floor((inst-1)/5)};}
 function genMines(cat,inst,safeR,safeC){
   const spec=minesSpec(inst),rng=rngFor(cat,inst);
   const banned=new Set();
@@ -14552,9 +15366,9 @@ function mineNumbers(m){
 // ---------- 4. Memory Match ----------
 const MEM_SYMBOLS=['★','♥','♦','♣','♠','●','▲','■','☀','☾','✿','⚑','♞','♜','⬟','⬢','✚','❖'];
 function memorySpec(inst){
-  if(inst<=13)return {rows:3,cols:4};
-  if(inst<=26)return {rows:4,cols:5};
-  if(inst<=39)return {rows:4,cols:6};
+  if(inst<=12)return {rows:3,cols:4};
+  if(inst<=24)return {rows:4,cols:5};
+  if(inst<=36)return {rows:4,cols:6};
   return {rows:5,cols:6};
 }
 function genMemory(cat,inst){
@@ -14576,7 +15390,7 @@ function slideSolved(board){for(let i=0;i<board.length-1;i++)if(board[i]!==i+1)r
 function genSliding(cat,inst){
   const size=slidingSize(inst),rng=rngFor(cat,inst);
   let board=Array.from({length:size*size},(_,i)=>(i+1)%(size*size));
-  const total=40+inst*4,moves=[];
+  const total=44+Math.round(inst*4.4),moves=[];
   let lastBlank=-1;
   for(let i=0;i<total;i++){
     const b=slideBlank(board),br=Math.floor(b/size),bc=b%size,opts=[];
@@ -14594,7 +15408,7 @@ function genSliding(cat,inst){
 function genSnake(cat,inst){
   const rng=rngFor(cat,inst),N=17,obs=[];
   const cx=8,cy=8;
-  const want=3+Math.floor(inst/10);
+  const want=3+Math.floor(inst/9);
   let guard=0;
   while(obs.length<want&&guard++<500){
     const r=Math.floor(rng()*N),c=Math.floor(rng()*N);
@@ -14610,7 +15424,7 @@ function genSnake(cat,inst){
     if(obs.some(o=>o[0]===r&&o[1]===c))continue;
     foodSeq.push([r,c]);
   }
-  return {size:N,obstacles:obs,target:5+Math.floor((inst-1)/5),speedMs:Math.max(70,170-inst),foodSeq:foodSeq};
+  return {size:N,obstacles:obs,target:Math.round((5+Math.floor((inst-1)/5))*1.1),speedMs:Math.max(64,155-inst),foodSeq:foodSeq};
 }
 function snakeStep(st,dir){
   // st: {snake:[[r,c]..head first], dir, food:[r,c], foodIdx, eaten, alive, won, obstacles:Set(key), size, target, foodSeq}
@@ -14637,7 +15451,7 @@ function snakeStep(st,dir){
 const WORDS=['BANANA','ROCKET','GUITAR','PENGUIN','CASTLE','DRAGON','RAINBOW','PIZZA','SOCCER','MONKEY','TURTLE','PYRAMID','VOLCANO','BICYCLE','CAPTAIN','DIAMOND','ELEPHANT','FIREFLY','GIRAFFE','HAMBURGER','JUNGLE','KANGAROO','LANTERN','MAGNET','NEPTUNE','OCTOPUS','PANCAKE','QUARTZ','RIVER','SAPPHIRE','TORNADO','UMBRELLA','VIOLIN','WATERFALL','XYLOPHONE','YOGURT','ZEBRA','ANCHOR','BALLOON','CACTUS','DOLPHIN','EMERALD','FALCON','GLACIER','HARBOR','ISLAND','JACKET','KIWI','LEMON','MANGO','NINJA','ORANGE','PUZZLE','ROBOT','SUNSET','TIGER','UNICORN','VIOLET','WALNUT','YELLOW','ZIGZAG','BREEZE','COMPASS','DESSERT','FEATHER'];
 function genWord(cat,inst){
   const rng=rngFor(cat,inst);
-  const word=WORDS[Math.floor(rng()*WORDS.length)];
+  const pool=WORDS.filter(w=>w.length>=(inst>33?7:inst>16?6:5));const word=pool[Math.floor(rng()*pool.length)];
   let scr=shuffle(rng,word.split('')).join('');
   let tries=0;
   while(scr===word&&tries++<20)scr=shuffle(rng,word.split('')).join('');
@@ -14653,7 +15467,7 @@ function genTargets(cat,inst){
     // Difficulty ramp: each target's visible lifetime shrinks on higher
     // instances AND later within the same run. Instance 1's first target
     // keeps the original 900ms, so early play is no harder than before.
-    const life=Math.max(430,Math.round(900-(inst-1)*11-(i/(total-1))*170));
+    const life=Math.max(390,Math.round(820-(inst-1)*10-(i/(total-1))*155));
     list.push({at:Math.floor(i*(28000/total)+rng()*400),x:40+rng()*320,y:40+rng()*220,r:16+Math.floor(rng()*10),life:life});
   }
   list.sort((a,b)=>a.at-b.at);
@@ -14667,7 +15481,7 @@ function targetAt(list,elapsed,x,y){
 // ---------- 9. Stack Challenge ----------
 function genStack(cat,inst){
   const rng=rngFor(cat,inst);
-  return {startWidth:150+Math.floor(rng()*60),speed:90+inst*4+rng()*30,target:8+Math.floor((inst-1)/5)};
+  return {startWidth:150+Math.floor(rng()*60),speed:(90+inst*4+rng()*30)*1.1,target:8+Math.floor((inst-1)/5)};
 }
 function stackDrop(st){
   // st: {curX, dir, width, baseX, height, target, speed, gameOver, won} — block moves in [0,300]
@@ -14683,7 +15497,7 @@ function stackDrop(st){
 // ---------- 10. Simon Sequence ----------
 function genSimon(cat,inst){
   const rng=rngFor(cat,inst);
-  const len=5+Math.floor((inst-1)*9/49);
+  const len=6+Math.floor((inst-1)*9/49);
   const seq=[];for(let i=0;i<len;i++)seq.push(Math.floor(rng()*4));
   return {seq:seq,length:len};
 }
@@ -14732,11 +15546,26 @@ document.addEventListener('keydown',e=>{if(!$('mp_scr-game').classList.contains(
 let curCat=-1,curInst=1;
 function show(id){runCleanups();['mp_scr-hub','mp_scr-cat','mp_scr-game'].forEach(s=>$(s).classList.toggle('hidden',s!==id));window.scrollTo(0,0);}
 function status(t){$('mp_game-status').textContent=t;}
+let mpStartedAt=0, mpLbDone=false;
 function complete(){
+  try{if(window.SaveGame)SaveGame.clear('mp-'+CATEGORIES[curCat].id+'-'+curInst);}catch(e){}
   mpSfx('win');
   solved[key2(curCat,curInst)]=true;persist();
   $('mp_banner').style.display='block';$('mp_banner').textContent='Solved ✓ — recorded! Try Next Game.';
   renderOverall();
+  /* Leaderboard: completion time for this exact instance. */
+  if(!mpLbDone){
+    mpLbDone=true;
+    try{
+      const secs=Math.max(1,Math.round((Date.now()-(mpStartedAt||Date.now()))/1000));
+      const lbId='mp-'+CATEGORIES[curCat].id+'-'+curInst;
+      const lbName='Mega Pack · '+CATEGORIES[curCat].name+' #'+curInst;
+      const res=Leaderboard.record(lbId,lbName,secs,'low','s','');
+      const scr=$('mp_scr-game');const old=scr.querySelector('.lb-panel');if(old)old.remove();
+      $('mp_banner').after(Leaderboard.panel(lbId,lbName,res?res.entry:null));
+      if(Leaderboard.isLan())Leaderboard.fetchShared();
+    }catch(e){}
+  }
 }
 function mkBtn(label,fn,cls){const b=document.createElement('button');b.textContent=label;if(cls)b.className=cls;b.onclick=fn;return b;}
 function help(area,text){const p=document.createElement('div');p.className='help';p.textContent=text;area.appendChild(p);return p;}
@@ -14781,13 +15610,15 @@ function launch(cat,inst){
   mpPaused=false;mpPausedAccum=0;const pb=$('mp_btn-pause');if(pb)pb.textContent='⏸ Pause';
   try{if(window.PauseSys)window.PauseSys.register('game-megapack',{isPaused:()=>mpPaused,setPaused:v=>mpSetPaused(v)});}catch(e){}
   $('mp_banner').style.display='none';
+  mpStartedAt=Date.now();mpLbDone=false;
+  {const old=$('mp_scr-game').querySelector('.lb-panel');if(old)old.remove();}
   $('mp_game-title').textContent=CATEGORIES[cat].name+' — Game #'+inst+(solved[key2(cat,inst)]?' (solved ✓)':'');
   status('');$('mp_game-area').innerHTML='';
   const starters=[startMaze,startSudoku,startMines,startMemory,startSliding,startSnake,startWord,startTarget,startStack,startSimon];
   starters[cat]($('mp_game-area'),cat,inst);
 }
 $('mp_btn-pause').onclick=()=>mpSetPaused(!mpPaused);
-$('mp_btn-restart').onclick=()=>launch(curCat,curInst);
+$('mp_btn-restart').onclick=()=>{try{if(window.SaveGame)SaveGame.clear('mp-'+CATEGORIES[curCat].id+'-'+curInst);}catch(e){}launch(curCat,curInst);};
 $('mp_btn-next').onclick=()=>launch(curCat,curInst%50+1);
 $('mp_btn-tocat').onclick=()=>showCategory(curCat);
 $('mp_btn-tomenu').onclick=()=>{show('mp_scr-hub');renderHub();};
@@ -14829,6 +15660,11 @@ function startSudoku(area,cat,inst){
   const data=genSudoku(cat,inst);
   const board=data.puzzle.map(r=>r.slice());
   let sel=null,over=false;
+  const saveKey='mp-sudoku-'+inst;
+  const sv=(window.SaveGame)?SaveGame.get(saveKey):null;
+  if(sv&&Array.isArray(sv.board)&&sv.board.length===9){
+    for(let r=0;r<9;r++)for(let c=0;c<9;c++)if(!data.puzzle[r][c])board[r][c]=(sv.board[r]&&sv.board[r][c])|0;
+  }
   status('Fill every row, column and 3×3 box with 1–9.');
   const grid=document.createElement('div');grid.className='cellgrid';
   grid.style.gridTemplateColumns='repeat(9,42px)';
@@ -14841,6 +15677,7 @@ function startSudoku(area,cat,inst){
     return false;
   }
   function draw(){
+    if(window.SaveGame)SaveGame.sync(saveKey,(!over&&board.some((row,r)=>row.some((v,c)=>v!==0&&!data.puzzle[r][c])))?{board}:null);
     btns.forEach((b,i)=>{
       const r=Math.floor(i/9),c=i%9,v=board[r][c];
       b.textContent=v?v:'';
@@ -14864,12 +15701,13 @@ function startSudoku(area,cat,inst){
     if(!sel||over)return;
     board[sel[0]][sel[1]]=n;draw();
     if(board.every(row=>row.every(v=>v!==0))){
-      if(sudokuValidComplete(board)){over=true;status('Sudoku solved!');complete();}
+      if(sudokuValidComplete(board)){over=true;if(window.SaveGame)SaveGame.clear(saveKey);status('Sudoku solved!');complete();}
       else status('Grid is full but has conflicts — fix the red cells.');
     }
   }
   addKey(e=>{if(/^[1-9]$/.test(e.key))setNum(Number(e.key));if(e.key==='Backspace'||e.key==='Delete')setNum(0);});
   draw();
+  if(sv)status('💾 Resumed your saved game — Restart to start over.');
   help(area,'Click a cell, then tap a number (or type it). Red = that number clashes in its row, column or box. Any fully valid grid wins.');
 }
 
@@ -15161,7 +15999,7 @@ function startSimon(area,cat,inst){
     if(over)return;
     accepting=false;entered=[];playBtn.disabled=true;
     status('Watch…');
-    data.seq.forEach((v,i)=>{later(500+i*450,()=>{flash(v,300);if(i===data.seq.length-1)later(400,()=>{accepting=true;playBtn.disabled=false;status('Your turn: 0 / '+data.length);});});});
+    data.seq.forEach((v,i)=>{later(500+i*410,()=>{flash(v,275);if(i===data.seq.length-1)later(400,()=>{accepting=true;playBtn.disabled=false;status('Your turn: 0 / '+data.length);});});});
   }
   function press(i){
     if(!accepting||over)return;

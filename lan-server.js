@@ -8,7 +8,14 @@
  *  2. Injects a tiny script into index.html that sets window.LAN_RELAY to
  *     this server's WebSocket address, which unlocks the page's
  *     "🏠 LAN (WiFi)" online mode.
- *  3. Relays game messages between two browsers by room code: one player
+ * 3. Hosts SHARED leaderboards for everyone on the WiFi:
+ *      GET  /api/leaderboards        -> { boards: { gameId: board } }
+ *      POST /api/leaderboard         -> record one entry (best per
+ *                                       player name per game, top 10)
+ *      POST /api/leaderboards/clear  -> erase all shared boards
+ *    Boards persist in leaderboards.json next to this file, so they
+ *    survive server restarts. Clients poll once a minute; no accounts.
+ * 4. Relays game messages between two browsers by room code: one player
  *     hosts a room, the other joins with the same 5-letter code, and the
  *     server passes their JSON messages back and forth. No internet is
  *     needed — everyone just has to be on the same WiFi/LAN.
@@ -35,13 +42,127 @@ const MIME = {
   '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8'
 };
 
+
+/* ---------------- Shared leaderboards ----------------
+ * Trusted-home-WiFi feature, but every input is still validated and
+ * capped so a bad client cannot fill the disk or inject markup:
+ * game ids match a strict pattern, names/labels are length-capped and
+ * stripped of HTML/control characters, scores must be finite numbers,
+ * bodies are size-capped, and the total number of boards is capped.
+ * One entry per player name per game = that player's best result;
+ * a new entry replaces it only if it beats it (per the board's sort
+ * direction, fixed on first write). Top 10 players per game. */
+const LB_FILE = path.join(ROOT, 'leaderboards.json');
+const LB_MAX_BOARDS = 2000;      // 1,243 real boards + headroom
+const LB_MAX_BODY = 4096;
+let lbBoards = {};
+try {
+  const raw = fs.readFileSync(LB_FILE, 'utf8');
+  const parsed = JSON.parse(raw);
+  if (parsed && typeof parsed === 'object' && parsed.boards && typeof parsed.boards === 'object') lbBoards = parsed.boards;
+} catch (e) { lbBoards = {}; /* missing/corrupt file: start empty, never crash */ }
+
+function lbSave() {
+  try {
+    const tmp = LB_FILE + '.tmp-' + process.pid;
+    fs.writeFileSync(tmp, JSON.stringify({ boards: lbBoards }));
+    fs.renameSync(tmp, LB_FILE);
+  } catch (e) { /* disk full / read-only: keep serving from memory */ }
+}
+function lbCleanText(v, max) {
+  return String(v == null ? '' : v).replace(/[<>&"'`]/g, '').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, max);
+}
+function lbSort(entries, dir) {
+  return entries.slice().sort((a, b) => (dir === 'low' ? a.s - b.s : b.s - a.s) || (a.d - b.d)).slice(0, 10);
+}
+/* Returns { ok:true, improved } or { ok:false, error }. Exported for tests. */
+function lbRecord(input) {
+  if (!input || typeof input !== 'object') return { ok: false, error: 'bad body' };
+  const game = String(input.game || '');
+  if (!/^[a-z0-9][a-z0-9\-]{0,63}$/.test(game)) return { ok: false, error: 'bad game id' };
+  const dir = input.dir === 'low' ? 'low' : input.dir === 'high' ? 'high' : null;
+  if (!dir) return { ok: false, error: 'bad direction' };
+  const score = input.score;
+  if (typeof score !== 'number' || !isFinite(score) || Math.abs(score) > 1e9) return { ok: false, error: 'bad score' };
+  const name = lbCleanText(input.name, 24) || 'Player';
+  const gameName = lbCleanText(input.gameName, 80) || game;
+  const unit = lbCleanText(input.unit, 16);
+  const label = lbCleanText(input.label, 60);
+  let date = (typeof input.date === 'number' && isFinite(input.date)) ? Math.floor(input.date) : Date.now();
+  const now = Date.now();
+  if (date > now + 86400000 || date < now - 366 * 86400000) date = now;
+  let board = lbBoards[game];
+  if (!board) {
+    if (Object.keys(lbBoards).length >= LB_MAX_BOARDS) return { ok: false, error: 'too many boards' };
+    board = lbBoards[game] = { name: gameName, dir, unit, entries: [] };
+  }
+  if (board.dir !== dir) return { ok: false, error: 'direction mismatch' };
+  board.name = gameName; board.unit = unit;
+  const entry = { n: name, s: Math.round(score * 10) / 10, d: date, l: label };
+  const mine = board.entries.find(e => e.n === name);
+  const beats = mine ? (dir === 'low' ? entry.s < mine.s : entry.s > mine.s) : true;
+  if (beats) {
+    board.entries = lbSort(board.entries.filter(e => e.n !== name).concat([entry]), dir);
+    lbSave();
+  }
+  return { ok: true, improved: beats };
+}
+function lbJson(res, code, obj) {
+  const data = Buffer.from(JSON.stringify(obj), 'utf8');
+  res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': data.length, 'Cache-Control': 'no-cache' });
+  res.end(data);
+}
+function lbReadBody(req, res, fn) {
+  let size = 0; const chunks = [];
+  req.on('data', c => {
+    size += c.length;
+    if (size > LB_MAX_BODY) { lbJson(res, 413, { ok: false, error: 'body too large' }); req.destroy(); return; }
+    chunks.push(c);
+  });
+  req.on('end', () => {
+    let body = {};
+    try { body = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}'); } catch (e) {
+      lbJson(res, 400, { ok: false, error: 'bad json' }); return;
+    }
+    fn(body);
+  });
+  req.on('error', () => {});
+}
+/* Returns true if the request was a leaderboard API call. */
+function lbHandle(req, res, urlPath) {
+  if (urlPath === '/api/leaderboards' && req.method === 'GET') {
+    lbJson(res, 200, { ok: true, boards: lbBoards });
+    return true;
+  }
+  if (urlPath === '/api/leaderboard' && req.method === 'POST') {
+    lbReadBody(req, res, body => {
+      const r = lbRecord(body);
+      if (!r.ok) { lbJson(res, 400, r); return; }
+      lbJson(res, 200, { ok: true, improved: r.improved, boards: lbBoards });
+    });
+    return true;
+  }
+  if (urlPath === '/api/leaderboards/clear' && req.method === 'POST') {
+    lbReadBody(req, res, () => {
+      lbBoards = {};
+      lbSave();
+      lbJson(res, 200, { ok: true, boards: lbBoards });
+    });
+    return true;
+  }
+  return false;
+}
+module.exports = { lbRecord, lbSort, lbCleanText, getBoards: () => lbBoards };
+
 /* ---------------- HTTP static server + LAN_RELAY injection ---------------- */
 const server = http.createServer((req, res) => {
   try {
     let urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
+    if (lbHandle(req, res, urlPath)) return;
     if (urlPath === '/') urlPath = '/index.html';
     const file = path.normalize(path.join(ROOT, urlPath));
     if (!file.startsWith(ROOT)) { res.writeHead(403); res.end('Forbidden'); return; }
+    if (path.basename(file).startsWith('leaderboards.json')) { res.writeHead(404); res.end('Not found'); return; }
     fs.readFile(file, (err, data) => {
       if (err) { res.writeHead(404); res.end('Not found'); return; }
       const type = MIME[path.extname(file).toLowerCase()] || 'application/octet-stream';
@@ -223,6 +344,7 @@ server.listen(PORT, () => {
   console.log('');
   console.log('  Then in any online game choose:  🌐 Play Online  →  🏠 LAN (WiFi)');
   console.log('  One player creates a room, the other joins with the 5-letter code.');
+  console.log('  🏆 Leaderboards are shared automatically for everyone on this WiFi.');
   console.log('  No internet needed. Press Ctrl+C to stop the server.');
   console.log('');
 });
