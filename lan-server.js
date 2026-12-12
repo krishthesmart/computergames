@@ -344,7 +344,10 @@ server.listen(PORT, () => {
   console.log('');
   console.log('  Then in any online game choose:  🌐 Play Online  →  🏠 LAN (WiFi)');
   console.log('  One player creates a room, the other joins with the 5-letter code.');
-  console.log('  🏆 Leaderboards are shared automatically for everyone on this WiFi.');
+  console.log('  🏆 Leaderboards are shared automatically for everyone on this WiFi');
+  console.log('     (this version supports leaderboard sharing). Everyone must open');
+  console.log('     the 192.168 address above — NOT the krishthesmart.github.io link,');
+  console.log('     or their boards stay on their own device. Keep this window open.');
   console.log('  No internet needed. Press Ctrl+C to stop the server.');
   console.log('');
 });

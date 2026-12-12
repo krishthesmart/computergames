@@ -276,7 +276,8 @@
   .tile:hover,.tile:focus-visible{border-color:var(--accent); background:#2a3854; transform:translateY(-3px);}
   .tile .pic{display:block; aspect-ratio:4/3; line-height:0; background:#101826;}
   .tile .pic svg{width:100%; height:100%; display:block;}
-  .tile .tname{display:block; padding:8px 6px 10px; font-size:15px; font-weight:700; text-align:center; line-height:1.2;}
+  .tile .tname{display:block; padding:8px 6px 2px; font-size:15px; font-weight:700; text-align:center; line-height:1.2;}
+  .tile .tsub{display:block; padding:0 6px 10px; font-size:12px; opacity:.75; text-align:center;}
   /* --- All 1,250 games on the main page --- */
   .hub-cat{font-size:14px; font-weight:700; color:var(--text); margin:20px auto 10px; max-width:720px; text-align:left;}
   .hub-cat .hub-cat-n{color:var(--muted); font-weight:600;}
@@ -310,6 +311,7 @@
 .end-banner{margin:14px auto;max-width:520px;padding:16px 18px;border-radius:14px;text-align:center;background:#1c2447;border:2px solid #46538f;box-shadow:0 8px 30px rgba(0,0,0,.45)}
 .end-banner.win{border-color:#57d977;background:#14301f}
 .end-banner.lose{border-color:#e53e3e;background:#33161a}
+.end-banner.draw{border-color:#d69e2e;background:#33301a}
 .end-banner .eb-title{font-size:1.25rem;font-weight:800;margin-bottom:6px}
 .end-banner .eb-lines{color:#c6cfeb;margin-bottom:10px;white-space:pre-line}
 .btn-pause.paused{background:#d69e2e;color:#17181c}
@@ -473,7 +475,7 @@
     </div>
     <h2>Pick a game</h2>
     <p>Board games are you against the computer — pick one, then a difficulty. Games marked 2 Players are local multiplayer on this device, and many games also have a 🌐 Play Online mode for a friend on a different device. Arcade and puzzle games start right away.</p>
-    <div class="hub-search-wrap"><input id="hub-search" type="text" placeholder="🔍 Search games…" autocomplete="off"></div>
+    <div class="hub-search-wrap"><input id="hub-search" type="text" placeholder="🔍 Search games…" autocomplete="off"><div id="hub-search-none" style="display:none;text-align:center;color:var(--muted);padding:14px 0">No games match your search.</div></div>
     <div class="hub-section">
     <div class="hub-group">🎯 Vs Computer — Board Games</div>
     <div class="tiles">
@@ -598,10 +600,11 @@
       <input id="lb-name-input" type="text" maxlength="24" autocomplete="off" placeholder="Player">
       <button class="btn primary" id="lb-name-save">Save name</button>
     </div>
+    <p class="hint" id="lb-share-status">🏆 Global leaderboards: automatic — connecting…</p>
     <div id="lb-list"></div>
     <div id="lb-detail"></div>
     <div class="controls" style="margin-top:16px"><button class="btn" id="lb-clear">🗑 Clear all leaderboards</button></div>
-    <p class="hint">Scores are saved on this device. If you open this page through the LAN Server (see 💻 Software), everyone's leaderboards on the same WiFi are shared automatically.</p>
+    <p class="hint">Leaderboards are global and automatic: everyone who opens this site shares the same boards, no codes or setup. Names are display names — anyone online can post scores under any name. Scores are also saved on this device and merge in whenever you are online. Opened through the LAN Server (see 💻 Software), boards additionally share across your WiFi.</p>
   </section>
 
   <!-- ================= DIFFICULTY ================= -->
@@ -1234,7 +1237,8 @@
       <code style="display:block; background:#0d1226; padding:10px 14px; border-radius:8px; margin:8px 0;">node lan-server.js</code>
       3️⃣ The host computer prints an address like <b><code>192.168.1.5:8765</code></b> (with <code>http://</code> in front). Everyone on the <b>same WiFi</b> opens that address in their browser.<br>
       4️⃣ Open any online game → <b>🌐 Play Online</b> → choose <b>🏠 LAN (WiFi)</b> → one player creates a room, the other joins with the 5-letter code — exactly like internet play.</p>
-      <p><b>Notes:</b> the host computer has to stay on with the server running while you play. The LAN option only appears when the page was opened through the LAN server (on the public website it shows a hint instead). All 14 online games work over LAN. <b>Leaderboards:</b> when everyone opens the page through this LAN server, singleplayer leaderboards are shared across all devices on the WiFi automatically — no setup needed.</p>
+      <p><b>🏆 Shared leaderboards — read this:</b> leaderboards are shared <b>only</b> when everyone opens the page through the LAN server address from step 3 (like <code>http://192.168.1.5:8765</code>). If anyone opens the normal <code>krishthesmart.github.io</code> link instead, their boards stay on their own device — that link cannot talk to your WiFi server. The leaderboard heading always tells you which mode you are in: <b>(WiFi — shared)</b> or <b>(this device only)</b>. Use the <b>latest</b> <code>lan-server.js</code> from the repo (older copies have no leaderboard sharing), keep the host computer on with the server running, and scores appear on other devices within a minute.</p>
+      <p><b>Notes:</b> the host computer has to stay on with the server running while you play. The LAN option only appears when the page was opened through the LAN server (on the public website it shows a hint instead). All 14 online games work over LAN.</p>
     </div>
     <div class="controls">
       <button class="btn btn-main-menu">Main Menu</button>
@@ -1547,7 +1551,7 @@
     <h2>🂡 Blackjack</h2>
     <div class="status" id="bj-status">Bankroll: 200</div>
     <div class="controls">
-      <button class="btn primary" id="bj-restart">New Bankroll (200)</button>
+      <button class="btn primary" id="bj-restart">New Bankroll (180)</button>
       <button class="btn btn-main-menu">Main Menu</button>
     </div>
     <div class="bj-table">
@@ -1650,7 +1654,7 @@
     </div>
     <div class="ws-grid" id="ws-grid"></div>
     <div class="ws-words" id="ws-words"></div>
-    <p class="hint">How to play: 8 words hide in the grid — across, down, or diagonal (forwards only). Click the first letter of a word, then its last letter, to mark it found. Find all 8 as fast as you can.</p>
+    <p class="hint">How to play: 9 words hide in the grid — across, down, or diagonal, forwards or backwards. Click the first letter of a word, then its last letter, to mark it found. Find all 9 as fast as you can.</p>
   </section>
 
   <!-- ================= MINI GOLF ================= -->
@@ -2793,7 +2797,12 @@ const HANG_WORDS = [
   { w: 'PENGUIN', cat: 'Animals' }, { w: 'GIRAFFE', cat: 'Animals' }, { w: 'OCTOPUS', cat: 'Animals' }, { w: 'JAGUAR', cat: 'Animals' },
   { w: 'QUASAR', cat: 'Space' }, { w: 'PLANET', cat: 'Space' }, { w: 'ASTRONAUT', cat: 'Space' }, { w: 'GALAXY', cat: 'Space' },
   { w: 'SOCCER', cat: 'Sports' }, { w: 'TENNIS', cat: 'Sports' }, { w: 'SKATEBOARD', cat: 'Sports' }, { w: 'TROPHY', cat: 'Sports' },
-  { w: 'GUITAR', cat: 'Fun stuff' }, { w: 'RAINBOW', cat: 'Fun stuff' }, { w: 'VOLCANO', cat: 'Fun stuff' }, { w: 'TREASURE', cat: 'Fun stuff' }
+  { w: 'GUITAR', cat: 'Fun stuff' }, { w: 'RAINBOW', cat: 'Fun stuff' }, { w: 'VOLCANO', cat: 'Fun stuff' }, { w: 'TREASURE', cat: 'Fun stuff' },
+  { w: 'SUSHI', cat: 'Food' }, { w: 'MANGO', cat: 'Food' }, { w: 'WAFFLE', cat: 'Food' }, { w: 'CHEESE', cat: 'Food' },
+  { w: 'DOLPHIN', cat: 'Animals' }, { w: 'KANGAROO', cat: 'Animals' }, { w: 'HEDGEHOG', cat: 'Animals' }, { w: 'FLAMINGO', cat: 'Animals' },
+  { w: 'COMET', cat: 'Space' }, { w: 'ECLIPSE', cat: 'Space' }, { w: 'TELESCOPE', cat: 'Space' }, { w: 'ASTEROID', cat: 'Space' },
+  { w: 'BASEBALL', cat: 'Sports' }, { w: 'KARATE', cat: 'Sports' }, { w: 'ARCHERY', cat: 'Sports' }, { w: 'MARATHON', cat: 'Sports' },
+  { w: 'PUZZLE', cat: 'Fun stuff' }, { w: 'BALLOON', cat: 'Fun stuff' }, { w: 'CIRCUS', cat: 'Fun stuff' }, { w: 'PYJAMAS', cat: 'Fun stuff' }
 ];
 function hangCreate(word){
   const pick = word ? { w: word, cat: 'Test' } : HANG_WORDS[Math.floor(Math.random() * HANG_WORDS.length)];
@@ -4244,7 +4253,7 @@ const BestStore = {
    boards are local-only and labelled "(this device)". */
 const Leaderboard = {
   KEY: 'gb_leaderboards_v1',
-  _data: null, _shared: null, _sharedOk: false, _fetching: null,
+  _data: null, _shared: null, _sharedOk: false, _fetching: null, _lastSync: 0, _lastError: '', _sharedSource: null,
   _load(){
     if (!this._data){
       const v = GB_STORE.load(this.KEY, null);
@@ -4264,6 +4273,29 @@ const Leaderboard = {
   setName(n){ this._load().name = this.cleanName(n); this._data.nameSet = true; this._save(); return this._data.name; },
   hasName(){ return !!this._load().nameSet; },
   isLan(){ try { return typeof window !== 'undefined' && !!window.LAN_RELAY; } catch (e) { return false; } },
+  /* Why boards are shared or device-only — always shown, never silent. */
+  modeInfo(){
+    if (this.isLan() && this._sharedOk && this._sharedSource === 'lan')
+      return { shared: true, label: '(WiFi — shared)',
+        reason: 'Shared with everyone on this WiFi via the LAN Server' + (this._lastSync ? ' · last synced ' + new Date(this._lastSync).toLocaleTimeString() : '') + '.' };
+    if (window.NeonSync && NeonSync.configured() && NeonSync.state === 'connected')
+      return { shared: true, label: '(global — automatic)',
+        reason: 'Shared automatically with everyone who opens this site' +
+          (this._lastSync ? ' · last synced ' + new Date(this._lastSync).toLocaleTimeString() : '') + '.' };
+    if (this.isLan() && this._sharedOk)
+      return { shared: true, label: '(WiFi — shared)',
+        reason: 'Shared with everyone on this WiFi' + (this._lastSync ? ' · last synced ' + new Date(this._lastSync).toLocaleTimeString() : '') + '.' };
+    if (this.isLan())
+      return { shared: false, label: '(this device — sync failed)',
+        reason: '⚠️ This page came from the LAN Server, but leaderboard sync failed' +
+          (this._lastError ? ' (' + this._lastError + ')' : '') +
+          ' — showing this device only. Make sure lan-server.js is the latest version from the repo and still running, then reopen this page.' };
+    if (window.NeonSync && NeonSync.configured())
+      return { shared: false, label: '(global — sync unavailable)',
+        reason: 'Global sync unavailable right now — showing boards saved on this device. Your scores are saved and will sync automatically.' };
+    return { shared: false, label: '(this device only)',
+      reason: 'Global leaderboards are not switched on yet — boards are saved on this device. Opened through the LAN Server address (like http://192.168.1.5:8765) on the same WiFi, boards share across your WiFi.' };
+  },
   _sort(entries, dir){
     return entries.slice().sort((a, b) => (dir === 'low' ? a.s - b.s : b.s - a.s) || (a.d - b.d)).slice(0, 10);
   },
@@ -4293,6 +4325,7 @@ const Leaderboard = {
     /* Always tell the LAN server: it applies the same best-per-player
        rule, and this device may not hold the shared best yet. */
     this._post(id, gameName, entry, dir, unit);
+    try { if (window.NeonSync) NeonSync.onRecord(id, gameName, entry, dir, unit); } catch (e) {}
     return { entry: shown, rank, improved: beats };
   },
   _post(id, gameName, entry, dir, unit){
@@ -4302,8 +4335,8 @@ const Leaderboard = {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ game: id, gameName: gameName || id, name: entry.n, score: entry.s, dir, unit: unit || '', label: entry.l, date: entry.d })
       }).then(r => { if (!r.ok) throw new Error('bad'); return r.json(); })
-        .then(data => { if (data && data.boards){ this._shared = data.boards; this._sharedOk = true; this._refreshPanels(); } })
-        .catch(() => { this._sharedOk = false; });
+        .then(data => { if (data && data.boards){ this._shared = data.boards; this._sharedOk = true; this._sharedSource = 'lan'; this._lastSync = Date.now(); this._lastError = ''; this._refreshPanels(); } })
+        .catch(() => { this._sharedOk = false; this._lastError = 'could not reach /api/leaderboard'; this._refreshPanels(); });
     } catch (e) { this._sharedOk = false; }
   },
   fetchShared(){
@@ -4314,10 +4347,10 @@ const Leaderboard = {
         .then(r => { if (!r.ok) throw new Error('bad'); return r.json(); })
         .then(data => {
           this._fetching = null;
-          if (data && data.boards){ this._shared = data.boards; this._sharedOk = true; this._refreshPanels(); return true; }
-          this._sharedOk = false; return false;
+          if (data && data.boards){ this._shared = data.boards; this._sharedOk = true; this._sharedSource = 'lan'; this._lastSync = Date.now(); this._lastError = ''; this._refreshPanels(); return true; }
+          this._sharedOk = false; this._lastError = 'unexpected reply from /api/leaderboards'; this._refreshPanels(); return false;
         })
-        .catch(() => { this._fetching = null; this._sharedOk = false; return false; });
+        .catch(() => { this._fetching = null; this._sharedOk = false; this._lastError = 'could not reach /api/leaderboards'; this._refreshPanels(); return false; });
     } catch (e) { this._sharedOk = false; return Promise.resolve(false); }
     return this._fetching;
   },
@@ -4359,8 +4392,9 @@ const Leaderboard = {
   formatScore(score, unit){
     let v = (Math.round(score * 10) / 10).toString();
     if (unit === 's' && score >= 60){
-      const m = Math.floor(score / 60), sec = Math.round(score % 60);
-      v = m + ':' + String(sec).padStart(2, '0');
+      const total = Math.round(score);
+      const h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), sec = total % 60;
+      v = (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(sec).padStart(2, '0');
       return v;
     }
     return v + (unit ? ' ' + unit : '');
@@ -4374,7 +4408,8 @@ const Leaderboard = {
     const d = document.createElement('div');
     d.className = 'lb-panel'; d.dataset.lbId = id;
     const h = document.createElement('h4');
-    h.textContent = '🏆 Leaderboard' + (gameName ? ' — ' + gameName : '') + ' ' + (b.shared ? '(WiFi — shared)' : '(this device)');
+    const mode = this.modeInfo();
+    h.textContent = '🏆 Leaderboard' + (gameName ? ' — ' + gameName : '') + ' ' + mode.label;
     d.appendChild(h);
     if (!b.entries.length){
       const p = document.createElement('div'); p.className = 'lb-empty';
@@ -4397,6 +4432,9 @@ const Leaderboard = {
       });
       d.appendChild(ol);
     }
+    const modeNote = document.createElement('div'); modeNote.className = 'lb-note lb-mode';
+    modeNote.textContent = mode.reason;
+    d.appendChild(modeNote);
     if (opts.note){
       const np = document.createElement('div'); np.className = 'lb-note';
       np.textContent = opts.note; d.appendChild(np);
@@ -4440,10 +4478,10 @@ const Leaderboard = {
     const list = document.getElementById('lb-list');
     const note = document.getElementById('lb-scope-note');
     if (!list) return;
-    if (note) note.textContent = (this.isLan() && this._sharedOk)
-      ? '🏆 Leaderboard (WiFi — shared): top 10 for every singleplayer game, shared with everyone on this WiFi.'
-      : '🏆 Leaderboard (this device): top 10 for every singleplayer game, saved on this device.' +
-        (this.isLan() ? ' (Could not reach the LAN server just now — showing local scores.)' : ' Open this page through the LAN Server to share boards across your WiFi.');
+    if (note){
+      const mode = this.modeInfo();
+      note.textContent = '🏆 Leaderboard ' + mode.label + ': top 10 for every singleplayer game. ' + mode.reason;
+    }
     const boards = this.allBoards();
     list.innerHTML = '';
     if (!boards.length){
@@ -4471,6 +4509,237 @@ const Leaderboard = {
   }
 };
 window.Leaderboard = Leaderboard;
+
+/* ================= GLOBAL LEADERBOARDS (Neon Data API, automatic) =================
+   Fully automatic from the public link — no codes, no joining, no login.
+   Boards live in Neon Postgres (see neon-leaderboards.sql): the page
+   fetches an anonymous JWT from Neon Auth automatically (cached until
+   its exp claim, refreshed on 401 — still no login UI) and sends it
+   as a Bearer token; the anonymous role may only SELECT and INSERT
+   (append-only, constraints do the validation), so nobody can edit
+   or wipe boards. Names are display
+   names; anyone online can post under any name. When the API URL is
+   empty or unreachable the page falls back to local/LAN boards with an
+   honest label, and new scores queue locally until sync works. */
+const NEON_DATA_API_URL = 'https://ep-fragrant-sun-bdoliatn.apirest.c-8.us-east-2.aws.neon.tech/neondb/rest/v1'; /* Neon project 'computergames' Data API (anonymous, append-only) */
+const NEON_AUTH_URL = 'https://ep-fragrant-sun-bdoliatn.neonauth.c-8.us-east-2.aws.neon.tech/neondb/auth'; /* Neon Auth (Managed Better Auth), anonymous sign-in */
+const NeonSync = {
+  QUEUE_KEY: 'gb_lb_queue_v1',
+  TOKEN_KEY: 'gb_neon_token_v1',
+  state: 'off', /* off|connected|unavailable */
+  _flushing: false,
+  _token: '',
+  _tokenExp: 0, /* epoch seconds, from the JWT exp claim */
+  _tokenPromise: null,
+  configured(){ return typeof NEON_DATA_API_URL === 'string' && NEON_DATA_API_URL.length > 0 &&
+    typeof NEON_AUTH_URL === 'string' && NEON_AUTH_URL.length > 0; },
+  _jwtExp(jwt){
+    try {
+      const part = String(jwt || '').split('.')[1];
+      if (!part) return 0;
+      const b64 = part.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - part.length % 4) % 4);
+      const claims = JSON.parse(atob(b64));
+      return (claims && typeof claims.exp === 'number' && isFinite(claims.exp)) ? claims.exp : 0;
+    } catch (e) { return 0; }
+  },
+  _cachedToken(){
+    if (this._token && this._tokenExp > Date.now() / 1000 + 60) return this._token;
+    const saved = GB_STORE.load(this.TOKEN_KEY, null);
+    if (saved && typeof saved.token === 'string' && saved.token){
+      const exp = (typeof saved.exp === 'number' && saved.exp) ? saved.exp : this._jwtExp(saved.token);
+      if (exp > Date.now() / 1000 + 60){
+        this._token = saved.token; this._tokenExp = exp;
+        return this._token;
+      }
+    }
+    return '';
+  },
+  /* Anonymous JWT, fetched automatically — no login UI. Cached in
+     memory + localStorage until shortly before its exp claim. */
+  async _getToken(force){
+    if (!force){
+      const cached = this._cachedToken();
+      if (cached) return cached;
+      if (this._tokenPromise) return this._tokenPromise;
+    }
+    const p = (async () => {
+      const r = await fetch(NEON_AUTH_URL.replace(/\/$/, '') + '/token/anonymous', {
+        headers: { 'Accept': 'application/json' }
+      });
+      if (!r.ok) throw new Error('auth HTTP ' + r.status);
+      const j = await r.json();
+      const token = j && (j.token || j.access_token || j.jwt);
+      if (!token || typeof token !== 'string') throw new Error('auth: no token in response');
+      let exp = this._jwtExp(token);
+      if (!exp && j.expires_at){
+        const t = Date.parse(j.expires_at);
+        if (isFinite(t)) exp = Math.floor(t / 1000);
+      }
+      this._token = token;
+      this._tokenExp = exp;
+      GB_STORE.save(this.TOKEN_KEY, { token, exp });
+      return token;
+    })();
+    if (!force) this._tokenPromise = p;
+    try { return await p; }
+    finally { if (this._tokenPromise === p) this._tokenPromise = null; }
+  },
+  /* Data API fetch with the anonymous Bearer token; on 401 the cached
+     token is dropped, a fresh one fetched, and the request retried once. */
+  async _apiFetch(path, options){
+    const opts = options || {};
+    const run = async (force) => {
+      const token = await this._getToken(force);
+      const headers = Object.assign({}, opts.headers || {}, { 'Authorization': 'Bearer ' + token });
+      return fetch(NEON_DATA_API_URL.replace(/\/$/, '') + path, Object.assign({}, opts, { headers }));
+    };
+    let r = await run(false);
+    if (r.status === 401){
+      this._token = ''; this._tokenExp = 0;
+      GB_STORE.save(this.TOKEN_KEY, null);
+      r = await run(true);
+    }
+    return r;
+  },
+  _queue(){
+    const q = GB_STORE.load(this.QUEUE_KEY, []);
+    return Array.isArray(q) ? q.slice(0, 200) : [];
+  },
+  _saveQueue(q){ GB_STORE.save(this.QUEUE_KEY, q.slice(0, 200)); },
+  validateRows(rows){
+    const boards = {};
+    if (!Array.isArray(rows)) return boards;
+    let count = 0;
+    for (const r of rows.slice(0, 20000)){
+      if (!r || typeof r !== 'object') continue;
+      const game = String(r.game || '');
+      if (!/^[a-z0-9][a-z0-9\-]{0,63}$/.test(game)) continue;
+      const dir = r.dir === 'low' ? 'low' : r.dir === 'high' ? 'high' : null;
+      if (!dir) continue;
+      if (typeof r.score !== 'number' || !isFinite(r.score) || Math.abs(r.score) > 1e9) continue;
+      const name = Leaderboard.cleanName(r.name);
+      let d = Date.parse(r.created_at);
+      if (!isFinite(d)) d = Date.now();
+      const now = Date.now();
+      if (d > now + 86400000 || d < now - 366 * 86400000) d = now;
+      if (!boards[game]){
+        if (count >= 2000) continue;
+        boards[game] = { name: game, dir, unit: '', entries: [] };
+        count++;
+      }
+      if (boards[game].dir !== dir) continue;
+      boards[game].entries.push({ n: name, s: Math.round(r.score * 10) / 10, d, l: '' });
+    }
+    for (const id of Object.keys(boards))
+      boards[id].entries = Leaderboard._sort(boards[id].entries, boards[id].dir);
+    return boards;
+  },
+  mergeBoards(clean){
+    const data = Leaderboard._load();
+    let changed = false;
+    for (const id of Object.keys(clean)){
+      const inc = clean[id];
+      let board = data.boards[id];
+      if (!board){ board = data.boards[id] = { name: inc.name, dir: inc.dir, unit: inc.unit, entries: [] }; }
+      if (board.dir !== inc.dir) continue;
+      for (const e of inc.entries){
+        const mine = board.entries.find(x => x.n === e.n);
+        const beats = mine ? (inc.dir === 'low' ? e.s < mine.s : e.s > mine.s) : true;
+        if (beats){
+          board.entries = Leaderboard._sort(board.entries.filter(x => x.n !== e.n).concat([e]), inc.dir);
+          changed = true;
+        }
+      }
+    }
+    if (changed) Leaderboard._save();
+    if (!Leaderboard.isLan()){
+      Leaderboard._shared = JSON.parse(JSON.stringify(data.boards));
+      Leaderboard._sharedOk = true;
+      Leaderboard._sharedSource = 'global';
+    }
+    Leaderboard._lastSync = Date.now();
+    Leaderboard._lastError = '';
+    Leaderboard._refreshPanels();
+    this.renderStatus();
+    return changed;
+  },
+  async fetchGlobal(){
+    if (!this.configured() || typeof fetch === 'undefined'){ this.state = 'off'; this.renderStatus(); return false; }
+    try {
+      const r = await this._apiFetch('/leaderboard_best?select=game,name,score,dir,created_at', {
+        headers: { 'Accept': 'application/json' }
+      });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const rows = await r.json();
+      this.state = 'connected';
+      this.mergeBoards(this.validateRows(rows));
+      return true;
+    } catch (e) {
+      this.state = 'unavailable';
+      Leaderboard._lastError = 'global sync unavailable right now (' + ((e && e.message) || 'network') + ')';
+      this.renderStatus();
+      Leaderboard._refreshPanels();
+      return false;
+    }
+  },
+  onRecord(id, gameName, entry, dir, unit){
+    if (!this.configured()) return;
+    const q = this._queue();
+    q.push({ game: id, name: entry.n, score: entry.s, dir });
+    this._saveQueue(q);
+    this.flushQueue();
+  },
+  async flushQueue(){
+    if (!this.configured() || this._flushing || typeof fetch === 'undefined') return;
+    this._flushing = true;
+    try {
+      let q = this._queue();
+      while (q.length){
+        const item = q[0];
+        const r = await this._apiFetch('/leaderboard_entries', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+          body: JSON.stringify(item)
+        });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        q = q.slice(1);
+        this._saveQueue(q);
+      }
+      if (this.state !== 'connected') this.fetchGlobal();
+    } catch (e) {
+      this.state = 'unavailable';
+      Leaderboard._lastError = 'global sync unavailable right now — scores saved on this device and will sync';
+      this.renderStatus();
+    } finally {
+      this._flushing = false;
+    }
+  },
+  statusText(){
+    if (!this.configured())
+      return '🏆 Global leaderboards: not switched on yet — boards are saved on this device' +
+        (Leaderboard.isLan() ? ' and shared across your WiFi via the LAN Server.' : '.');
+    if (this.state === 'connected')
+      return '🏆 Global leaderboards: automatic — connected, everyone who opens this site shares these boards. Syncs within a minute.';
+    return '🏆 Global leaderboards: automatic — global sync unavailable right now, scores are saved on this device and will sync automatically.';
+  },
+  renderStatus(){
+    const el = document.getElementById('lb-share-status');
+    if (el) el.textContent = this.statusText();
+    const sec = document.getElementById('game-leaderboards');
+    if (sec && sec.classList.contains('active')) Leaderboard.renderSection();
+  },
+  init(){
+    this.renderStatus();
+    if (!this.configured()) return;
+    this.fetchGlobal().then(() => this.flushQueue());
+    setInterval(() => { if (!document.hidden){ this.fetchGlobal(); this.flushQueue(); } }, 60000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden){ this.fetchGlobal(); this.flushQueue(); }
+    });
+    window.addEventListener('online', () => { this.fetchGlobal(); this.flushQueue(); });
+  }
+};
+window.NeonSync = NeonSync;
 try {
   /* Ask the player's name ONCE when the website is opened. Non-modal
      banner on the hub: Save stores the name for every leaderboard
@@ -4514,6 +4783,7 @@ try {
   window.addEventListener('beforeunload', flushAll);
   document.addEventListener('visibilitychange', () => { if (document.hidden) flushAll(); });
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
+  try { NeonSync.init(); } catch (e) {}
   const clearBtn = document.getElementById('lb-clear');
   if (clearBtn) clearBtn.addEventListener('click', () => {
     if (clearBtn.dataset.armed === '1'){
@@ -4774,7 +5044,7 @@ const EndBanner = {
       const sec = document.getElementById(sectionId); if (!sec) return;
       this.hide(sectionId);
       const d = document.createElement('div');
-      d.className = 'end-banner ' + (opts.win ? 'win' : 'lose');
+      d.className = 'end-banner ' + (opts.draw ? 'draw' : opts.win ? 'win' : 'lose');
       d.dataset.section = sectionId;
       const t = document.createElement('div'); t.className = 'eb-title'; t.textContent = opts.title || '';
       d.appendChild(t);
@@ -4825,7 +5095,7 @@ window.EndBanner = EndBanner;
    Buttons are injected into each pausable section's .controls; P / Esc and
    window blur (auto-pause) drive the same controller. Online real-time
    games never register — pausing is disabled there so host/guest stay in sync. */
-const PAUSABLE_SECTIONS = ['game-snake', 'game-flappy', 'game-breakout', 'game-pong', 'game-space', 'game-doodle', 'game-stack', 'game-tanks', 'game-hockey', 'game-racing', 'game-tetris', 'game-asteroids', 'game-pacman', 'game-frogger', 'game-dino', 'game-cube', 'game-fruit', 'game-copter', 'game-mines', 'game-memory', 'game-sudoku', 'game-maze', 'game-whack', 'game-tron', 'game-snakeduel', 'game-bubble', 'game-td', 'game-pinball', 'game-coinquest'];
+const PAUSABLE_SECTIONS = ['game-snake', 'game-flappy', 'game-breakout', 'game-pong', 'game-space', 'game-doodle', 'game-stack', 'game-tanks', 'game-hockey', 'game-racing', 'game-tetris', 'game-asteroids', 'game-pacman', 'game-frogger', 'game-dino', 'game-cube', 'game-fruit', 'game-copter', 'game-mines', 'game-memory', 'game-sudoku', 'game-maze', 'game-whack', 'game-tron', 'game-snakeduel', 'game-bubble', 'game-td', 'game-pinball', 'game-coinquest', 'game-rail', 'game-kart', 'game-turbo', 'game-moto', 'game-voxel'];
 const PauseSys = {
   ctrl: null,
   register(section, ctrl){ this.ctrl = Object.assign({ section }, ctrl); this._sync(section); },
@@ -4870,6 +5140,18 @@ try {
     if (e.key === 'p' || e.key === 'P' || e.key === 'Escape'){ e.preventDefault(); PauseSys.toggle(); }
   });
   window.addEventListener('blur', () => { if (PauseSys.ctrl && !PauseSys.ctrl.isPaused()) PauseSys.toggle(); });
+  /* While paused, gameplay input inside the paused section is blocked
+     centrally (clicks/pointer/keys), so no game can be played — or
+     solved — with its timer frozen. Pause controls stay live. */
+  const pauseGate = e => {
+    if (!PauseSys.isPaused()) return;
+    const sec = document.getElementById(PauseSys.ctrl.section);
+    if (!sec || !sec.contains(e.target)) return;
+    if (e.target.closest && e.target.closest('.btn-pause, #mp_btn-pause, #m2_btn-pause, #bz_btn-pause')) return;
+    if (e.type === 'keydown' && (e.key === 'p' || e.key === 'P' || e.key === 'Escape')) return;
+    e.stopPropagation(); e.preventDefault();
+  };
+  ['click', 'pointerdown', 'touchstart', 'keydown'].forEach(t => document.addEventListener(t, pauseGate, true));
 } catch (e) {}
 /* Hold-to-press touch button helper: wires pointer events to a flag setter. */
 function holdBtn(el, onDown, onUp){
@@ -5025,14 +5307,14 @@ const TILE_ART = {
   'm2-nonogram': '<svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="80" height="60" fill="#14332e"/><rect x="24" y="12" width="36" height="36" fill="#0f2420"/><path d="M32 20h8v8h8v8h8v8h-16v-8h-8z" fill="#7ee787"/><g fill="#9fd8cb" font-size="7" font-weight="700"><text x="26" y="10">1 2</text><text x="14" y="28">3</text><text x="14" y="44">2</text></g></svg>',
   'm2-wordsearch': '<svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="80" height="60" fill="#3d2b10"/><g fill="#ffe9b0" font-size="11" font-weight="700" text-anchor="middle"><text x="18" y="20">F</text><text x="34" y="20">I</text><text x="50" y="20">S</text><text x="66" y="20">H</text><text x="18" y="36">B</text><text x="34" y="36">E</text><text x="50" y="36">A</text><text x="66" y="36">R</text><text x="18" y="52">W</text><text x="34" y="52">O</text><text x="50" y="52">L</text><text x="66" y="52">F</text></g><rect x="8" y="25" width="56" height="14" rx="7" fill="none" stroke="#57d977" stroke-width="2.4"/></svg>',
   'm2-flow': '<svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="80" height="60" fill="#2c1050"/><path d="M14 46 H38 V14" stroke="#ffe14d" stroke-width="5" fill="none"/><path d="M66 46 H50 V30 H66" stroke="#ff9f43" stroke-width="5" fill="none"/><circle cx="14" cy="46" r="5" fill="#ffe14d"/><circle cx="38" cy="14" r="5" fill="#ffe14d"/><circle cx="66" cy="46" r="5" fill="#ff9f43"/><circle cx="66" cy="30" r="5" fill="#ff9f43"/><circle cx="14" cy="14" r="5" fill="#4dd0d0"/><circle cx="26" cy="30" r="5" fill="#4dd0d0"/></svg>',
-  'm2-2048': '<svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="80" height="60" fill="#3a2e20"/><g font-weight="800" text-anchor="middle"><rect x="12" y="8" width="17" height="17" rx="3" fill="#eee4da"/><text x="20.5" y="21" font-size="10" fill="#776e65">2</text><rect x="33" y="8" width="17" height="17" rx="3" fill="#ede0c8"/><text x="41.5" y="21" font-size="10" fill="#776e65">4</text><rect x="12" y="29" width="17" height="17" rx="3" fill="#f2b179"/><text x="20.5" y="42" font-size="10" fill="#ffffff">8</text><rect x="33" y="29" width="17" height="17" rx="3" fill="#edc22e"/><text x="41.5" y="42" font-size="8" fill="#ffffff">64</text></g><text x="62" y="34" font-size="13" fill="#ffd94d" font-weight="800">→</text></svg>',
+  'm2-g2048': '<svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="80" height="60" fill="#3a2e20"/><g font-weight="800" text-anchor="middle"><rect x="12" y="8" width="17" height="17" rx="3" fill="#eee4da"/><text x="20.5" y="21" font-size="10" fill="#776e65">2</text><rect x="33" y="8" width="17" height="17" rx="3" fill="#ede0c8"/><text x="41.5" y="21" font-size="10" fill="#776e65">4</text><rect x="12" y="29" width="17" height="17" rx="3" fill="#f2b179"/><text x="20.5" y="42" font-size="10" fill="#ffffff">8</text><rect x="33" y="29" width="17" height="17" rx="3" fill="#edc22e"/><text x="41.5" y="42" font-size="8" fill="#ffffff">64</text></g><text x="62" y="34" font-size="13" fill="#ffd94d" font-weight="800">→</text></svg>',
   'm2-breakout': '<svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="80" height="60" fill="#101c38"/><g><rect x="10" y="8" width="14" height="7" fill="#ff5a5a"/><rect x="27" y="8" width="14" height="7" fill="#ffb84d"/><rect x="44" y="8" width="14" height="7" fill="#ffe14d"/><rect x="10" y="18" width="14" height="7" fill="#6fe06f"/><rect x="27" y="18" width="14" height="7" fill="#4dc3ff"/><rect x="44" y="18" width="14" height="7" fill="#c44dff"/></g><circle cx="38" cy="38" r="3.6" fill="#ffffff"/><rect x="28" y="50" width="24" height="5" rx="2" fill="#e8ecf4"/></svg>',
   'm2-flappy': '<svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="80" height="60" fill="#2a6a8f"/><rect x="8" y="0" width="13" height="17" fill="#57d977" stroke="#2f7a3d" stroke-width="2"/><rect x="8" y="40" width="13" height="20" fill="#57d977" stroke="#2f7a3d" stroke-width="2"/><rect x="60" y="0" width="13" height="26" fill="#57d977" stroke="#2f7a3d" stroke-width="2"/><rect x="60" y="48" width="13" height="12" fill="#57d977" stroke="#2f7a3d" stroke-width="2"/><circle cx="38" cy="30" r="8" fill="#ffb84d"/><circle cx="41" cy="27" r="2.2" fill="#17181c"/><polygon points="45,29 51,31 45,33" fill="#e8833a"/></svg>',
   'm2-sequence': '<svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="80" height="60" fill="#1a1440"/><g><rect x="14" y="8" width="15" height="15" rx="3" fill="#263069"/><rect x="33" y="8" width="15" height="15" rx="3" fill="#ff5a5a"/><rect x="52" y="8" width="15" height="15" rx="3" fill="#263069"/><rect x="14" y="27" width="15" height="15" rx="3" fill="#263069"/><rect x="33" y="27" width="15" height="15" rx="3" fill="#263069"/><rect x="52" y="27" width="15" height="15" rx="3" fill="#ffe14d"/><rect x="14" y="46" width="15" height="8" rx="3" fill="#4dc3ff"/><rect x="33" y="46" width="15" height="8" rx="3" fill="#263069"/><rect x="52" y="46" width="15" height="8" rx="3" fill="#263069"/></g><text x="40" y="20" font-size="9" fill="#ffffff" font-weight="800" text-anchor="middle">1</text><text x="59" y="39" font-size="9" fill="#141824" font-weight="800" text-anchor="middle">2</text></svg>',
   'm2-peg': '<svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="80" height="60" fill="#4a3226"/><g fill="#d8a860"><circle cx="40" cy="8" r="4"/><circle cx="40" cy="20" r="4"/><circle cx="28" cy="32" r="4"/><circle cx="40" cy="32" r="4"/><circle cx="52" cy="32" r="4"/><circle cx="40" cy="44" r="4"/></g><circle cx="28" cy="20" r="4" fill="#241708"/><circle cx="52" cy="44" r="4" fill="#241708"/><circle cx="28" cy="32" r="5.6" fill="none" stroke="#ffd94d" stroke-width="2"/></svg>',
   'm2-twist': '<svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="80" height="60" fill="#0f2c3d"/><g stroke="#4dd0d0" stroke-width="5" fill="none"><path d="M14 30 H34 V14"/><path d="M46 46 V30 H66"/><path d="M34 46 H46"/></g><g stroke="#2a5a70" stroke-width="5" fill="none"><path d="M14 14 V30"/><path d="M66 14 V30"/></g><circle cx="14" cy="30" r="5" fill="#57d977"/><rect x="61" y="25" width="10" height="10" fill="#ffd94d"/></svg>',
   'm2-flood': '<svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="80" height="60" fill="#20304d"/><g><rect x="14" y="10" width="13" height="13" fill="#ff5a5a"/><rect x="27" y="10" width="13" height="13" fill="#ff5a5a"/><rect x="40" y="10" width="13" height="13" fill="#4dc3ff"/><rect x="53" y="10" width="13" height="13" fill="#ffe14d"/><rect x="14" y="23" width="13" height="13" fill="#ff5a5a"/><rect x="27" y="23" width="13" height="13" fill="#4dc3ff"/><rect x="40" y="23" width="13" height="13" fill="#4dc3ff"/><rect x="53" y="23" width="13" height="13" fill="#ffe14d"/><rect x="14" y="36" width="13" height="13" fill="#6fe06f"/><rect x="27" y="36" width="13" height="13" fill="#4dc3ff"/><rect x="40" y="36" width="13" height="13" fill="#ffe14d"/><rect x="53" y="36" width="13" height="13" fill="#ffe14d"/></g></svg>',
-  'bz-snake': '<svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="80" height="60" fill="#0d2818"/><path d="M10 46 H34 V28 H52" stroke="#57d977" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="54" cy="28" r="5.5" fill="#57d977"/><circle cx="68" cy="12" r="6" fill="#ffd94d"/><text x="12" y="18" font-size="11" fill="#ffd94d" font-weight="800">60s</text></svg>',
+  'bz-snake': '<svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="80" height="60" fill="#0d2818"/><path d="M10 46 H34 V28 H52" stroke="#57d977" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="54" cy="28" r="5.5" fill="#57d977"/><circle cx="68" cy="12" r="6" fill="#ffd94d"/><text x="12" y="18" font-size="11" fill="#ffd94d" font-weight="800">90s</text></svg>',
   'bz-targets': '<svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="80" height="60" fill="#20304d"/><circle cx="40" cy="30" r="20" fill="#e8ecf4"/><circle cx="40" cy="30" r="14" fill="#ff5a5a"/><circle cx="40" cy="30" r="7" fill="#e8ecf4"/><circle cx="40" cy="30" r="3" fill="#ff5a5a"/><path d="M62 8 L46 24" stroke="#ffd94d" stroke-width="2.6"/><polygon points="62,8 56,9 61,14" fill="#ffd94d"/></svg>',
   'bz-stack': '<svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="80" height="60" fill="#1a2148"/><rect x="18" y="46" width="44" height="8" fill="#4dc3ff"/><rect x="22" y="37" width="36" height="8" fill="#6fe06f"/><rect x="26" y="28" width="28" height="8" fill="#ffe14d"/><rect x="30" y="19" width="20" height="8" fill="#ff9f43"/><rect x="24" y="6" width="28" height="8" fill="#ff5a5a" opacity=".75"/></svg>',
   'bz-memory': '<svg viewBox="0 0 80 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="80" height="60" fill="#33195c"/><rect x="14" y="10" width="16" height="16" rx="3" fill="#31408a"/><rect x="34" y="10" width="16" height="16" rx="3" fill="#f4f6fb"/><text x="42" y="23" font-size="12" text-anchor="middle">★</text><rect x="54" y="10" width="16" height="16" rx="3" fill="#31408a"/><rect x="14" y="30" width="16" height="16" rx="3" fill="#f4f6fb"/><text x="22" y="43" font-size="12" text-anchor="middle">♥</text><rect x="34" y="30" width="16" height="16" rx="3" fill="#31408a"/><rect x="54" y="30" width="16" height="16" rx="3" fill="#31408a"/></svg>',
@@ -5068,6 +5350,12 @@ function hubSearch(q){
     sec.querySelectorAll('.tile').forEach(t => { if (t.style.display !== 'none') any = true; });
     sec.style.display = any ? '' : 'none';
   });
+  const noneEl = $('hub-search-none');
+  if (noneEl){
+    let visible = 0;
+    document.querySelectorAll('#screen-home .tile').forEach(t => { if (t.style.display !== 'none') visible++; });
+    noneEl.style.display = (q && visible === 0) ? '' : 'none';
+  }
 }
 $('hub-search').addEventListener('input', e => hubSearch(e.target.value));
 
@@ -5150,7 +5438,9 @@ const ChessUI = {
     if (this.st.turn === 'b'){
       this.setStatus('Computer is thinking…');
       const diff = currentDiff;
+      const stAt = this.st;
       setTimeout(() => {
+        if (this.st !== stAt || this.over || this.st.turn !== 'b') return; /* stale: New Game pressed */
         const cm = chessBestMove(this.st, diff);
         if (cm) this.doMove(cm);
       }, 350);
@@ -5167,7 +5457,7 @@ const ChessUI = {
     this.over = true;
     if (drawReason){
       this.setStatus('Draw — ' + drawReason + '.');
-      EndBanner.show('game-chess', { title: $('chess-status').textContent, again: () => $('chess-new').click() });
+      EndBanner.show('game-chess', { title: $('chess-status').textContent, draw: true, again: () => $('chess-new').click() });
       this.render();
       return true;
     }
@@ -5175,7 +5465,7 @@ const ChessUI = {
       this.setStatus(this.online ? (this.st.turn === this.online.my ? 'Checkmate — your opponent wins.' : 'Checkmate — you win! 🎉') : (this.st.turn === 'w' ? 'Checkmate — the computer wins.' : 'Checkmate — you win! 🎉'));
       if (this.history.length) this.history[this.history.length - 1] += '#';
     } else this.setStatus('Stalemate — the game is a draw.');
-    { const msg = $('chess-status').textContent; const yw = msg.includes('you win'); EndBanner.show('game-chess', { title: msg, win: yw, lose: msg.includes('wins') && !yw, again: () => $('chess-new').click() }); }
+    { const msg = $('chess-status').textContent; const yw = msg.includes('you win'); const dr = msg.includes('draw'); EndBanner.show('game-chess', { title: msg, win: yw, draw: dr, lose: !yw && !dr, again: () => $('chess-new').click() }); }
     this.render();
     return true;
   },
@@ -5303,7 +5593,9 @@ const CheckersUI = {
     }
     this.setStatus('Computer is thinking…');
     const diff = currentDiff;
+    const stAt = this.st;
     setTimeout(() => {
+      if (this.st !== stAt || this.over || this.st.turn !== 'b') return; /* stale: New Game pressed */
       const m = checkersBestMove(this.st, diff);
       if (m){
         const fromName = chessSqName(m.from), toName = chessSqName(m.path[m.path.length - 1]);
@@ -5322,7 +5614,7 @@ const CheckersUI = {
     this.over = true;
     if (winner === 'draw'){
       this.setStatus('Draw — no capture or pawn move for 40 moves.');
-      EndBanner.show('game-checkers', { title: $('checkers-status').textContent, again: () => $('checkers-new').click() });
+      EndBanner.show('game-checkers', { title: $('checkers-status').textContent, draw: true, again: () => $('checkers-new').click() });
       this.render();
       return true;
     }
@@ -5407,7 +5699,7 @@ const TttUI = {
     else if (w === 'O'){ this.score.cpu++; this.setStatus(currentDiff === '2p' ? '○ Player 2 wins this round! 🎉' : 'Computer wins this round.'); }
     else { this.score.draw++; this.setStatus("It's a draw."); }
     { const humanWon = currentDiff === '2p' ? (w === 'X' || w === 'O') : w === 'X'; const humanLost = currentDiff !== '2p' && w === 'O';
-      EndBanner.show('game-ttt', { title: $('ttt-status').textContent, lines: `Rounds — You ${this.score.you} · Draws ${this.score.draw} · Computer ${this.score.cpu}`, win: humanWon, lose: humanLost, again: () => $('ttt-new').click() }); }
+      EndBanner.show('game-ttt', { title: $('ttt-status').textContent, lines: currentDiff === '2p' ? `Rounds — ✕ Player 1 ${this.score.you} · Draws ${this.score.draw} · ○ Player 2 ${this.score.cpu}` : `Rounds — You ${this.score.you} · Draws ${this.score.draw} · Computer ${this.score.cpu}`, win: humanWon, draw: w === 'draw', lose: humanLost, again: () => $('ttt-new').click() }); }
     return true;
   },
   applyState(s){
@@ -5835,7 +6127,7 @@ const StackUI = {
       const prevW = this.st.cur.w, prevScore = this.st.score;
       stackDrop(this.st);
       if (this.st.over){
-        if (!ended){ ended = true; SFX.boom(); const bst = BestStore.set('stack', prevScore); EndBanner.show('game-stack', { title: '💀 Missed!', lines: `Tower height: ${prevScore} · Best: ${bst}`, lose: true, again: () => StackUI.start() }); }
+        if (!ended){ ended = true; SFX.boom(); const bst = BestStore.set('stack', prevScore); this.best = bst; EndBanner.show('game-stack', { title: '💀 Missed!', lines: `Tower height: ${prevScore} · Best: ${bst}`, lose: true, again: () => StackUI.start() }); }
       } else if (this.st.score > prevScore){
         SFX.score();
         const i = this.st.blocks.length - 1, b = this.st.blocks[i];
@@ -6075,6 +6367,7 @@ const SimonUI = {
   clearTimers(){ this.timeouts.forEach(t => clearTimeout(t)); this.timeouts = []; },
   later(fn, ms){ this.timeouts.push(setTimeout(fn, ms)); },
   begin(){
+    this.clearTimers();
     this.st = simonCreate();
     this.nextRound();
   },
@@ -6101,9 +6394,9 @@ const SimonUI = {
     if (r === 'wrong'){
       const reached = this.st.seq.length;
       if (reached - 1 > this.best){ this.best = reached - 1; BestStore.set('simon', this.best); }
-      $('simon-status').textContent = `❌ Wrong pad! You reached round ${reached}. Best: ${this.best} rounds. Press Start to try again.`;
+      $('simon-status').textContent = `❌ Wrong pad! You reached round ${reached}. Best: ${this.best} round${this.best === 1 ? '' : 's'}. Press Start to try again.`;
       this.accepting = false;
-      EndBanner.show('game-simon', { title: '❌ Wrong pad!', lines: `You reached round ${reached} · Best: ${this.best} rounds`, lose: true, again: () => { SimonUI.start(); SimonUI.begin(); } });
+      EndBanner.show('game-simon', { title: '❌ Wrong pad!', lines: `You reached round ${reached} · Best: ${this.best} round${this.best === 1 ? '' : 's'}`, lose: true, again: () => { SimonUI.start(); SimonUI.begin(); } });
     } else if (r === 'round'){
       this.accepting = false;
       if (this.st.seq.length > this.best){ this.best = this.st.seq.length; BestStore.set('simon', this.best); }
@@ -6159,6 +6452,14 @@ const HangmanUI = {
       b.addEventListener('click', () => this.guess(L, b));
       kb.appendChild(b);
     });
+    const removers = [on(window, 'keydown', e => {
+      if (/^[a-zA-Z]$/.test(e.key)){
+        const L = e.key.toUpperCase();
+        const btn = [...kb.children].find(b => b.textContent === L);
+        if (btn && !btn.disabled) this.guess(L, btn);
+      }
+    })];
+    activeCleanup = loopCleanup(removers);
     this.render();
   },
   guess(L, btn){
@@ -6175,6 +6476,7 @@ const HangmanUI = {
     $('hangman-word').textContent = hangMask(s);
     $('hangman-cat').textContent = `Category: ${s.cat} · Wrong: ${s.wrong}/${s.max}`;
     $('hangman-status').textContent = s.won ? `🎉 You got it — ${s.word}!` : s.over ? `💀 Out of guesses! The word was ${s.word}.` : 'Guess the word!';
+    if (s.over) document.querySelectorAll('#hangman-kb button').forEach(b => { b.disabled = true; });
     if ((s.won || s.over) && !this._ended){ this._ended = true; EndBanner.show('game-hangman', { title: s.won ? '🎉 You got it!' : '💀 Out of guesses!', lines: `The word was ${s.word}.`, win: s.won, lose: !s.won, again: () => HangmanUI.start() }); }
   }
 };
@@ -6194,6 +6496,7 @@ function whackUpMs(progress){
 const WhackUI = {
   score: 0, best: 0, duration: 60, now: 0, timeLeft: 0, moles: new Map(), timers: [], running: false, spawnCd: 0,
   setDuration(sec){
+    if (this.running) return; /* duration applies to the next round, never mid-round */
     this.duration = sec;
     document.querySelectorAll('[data-whack-time]').forEach(b => b.classList.toggle('sel', Number(b.dataset.whackTime) === sec));
     if (!this.running) $('whack-status').textContent = `Press Start — you have ${sec} seconds!`;
@@ -6261,7 +6564,7 @@ const WhackUI = {
     for (let i = 0; i < 9; i++){
       const d = document.createElement('button');
       d.className = 'hole';
-      d.textContent = this.moles.has(i) ? '🦔' : '';
+      d.textContent = this.moles.has(i) ? '🐹' : '';
       d.addEventListener('click', () => this.whack(i));
       board.appendChild(d);
     }
@@ -6293,7 +6596,7 @@ const C4UI = {
     for (let c = 0; c < 7; c++){
       const b = document.createElement('button');
       b.textContent = '▼';
-      b.disabled = c4DropRow(this.st.b, c) < 0 || this.st.over;
+      b.disabled = c4DropRow(this.st.b, c) < 0 || this.st.over || this.busy;
       b.addEventListener('click', () => this.play(c));
       cols.appendChild(b);
     }
@@ -6319,6 +6622,7 @@ const C4UI = {
     this.render();
     this.setStatus('Computer is thinking…');
     setTimeout(() => {
+      if (this.st !== s) return; /* stale: New Game pressed */
       const cm = c4BestMove(s.b, currentDiff);
       if (cm >= 0) c4Drop(s, cm, 2);
       this.busy = false;
@@ -6334,7 +6638,7 @@ const C4UI = {
     if (w.winner === 1) this.setStatus(currentDiff === '2p' ? '🏆 🔴 Player 1 wins — 4 in a row!' : '🎉 You win — 4 in a row!');
     else if (w.winner === 2) this.setStatus(currentDiff === '2p' ? '🏆 🟡 Player 2 wins — 4 in a row!' : '💻 Computer wins — 4 in a row.');
     else this.setStatus("It's a draw — the board is full.");
-    { const msg = $('c4-status').textContent; EndBanner.show('game-c4', { title: msg, win: msg.includes('wins') && !msg.includes('Computer wins') || msg.includes('You win'), lose: msg.includes('Computer wins'), again: () => $('c4-new').click() }); }
+    { const msg = $('c4-status').textContent; const dr = msg.includes('draw'); EndBanner.show('game-c4', { title: msg, draw: dr, win: !dr && (msg.includes('You win') || (msg.includes('wins') && !msg.includes('Computer wins'))), lose: msg.includes('Computer wins'), again: () => $('c4-new').click() }); }
     this.render();
     return true;
   },
@@ -6358,7 +6662,8 @@ function trackKeys(){
   const keys = new Set();
   const removers = [
     on(window, 'keydown', e => { keys.add(e.code); if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault(); }),
-    on(window, 'keyup', e => { keys.delete(e.code); })
+    on(window, 'keyup', e => { keys.delete(e.code); }),
+    on(window, 'blur', () => keys.clear())
   ];
   return { keys, removers };
 }
@@ -6877,7 +7182,7 @@ const DotsUI = {
     $('dots-status').textContent = s.over
       ? (s.winner === 0 ? `🤝 It's a tie, ${s.scores[0]}–${s.scores[1]}!` : `🏆 Player ${s.winner} wins ${s.scores[0]}–${s.scores[1]}!`)
       : `${s.turn === 1 ? '🔵 Player 1' : '🔴 Player 2'} — draw a line. Boxes: 🔵 ${s.scores[0]} · 🔴 ${s.scores[1]}`;
-    if (s.over && !this._ended){ this._ended = true; EndBanner.show('game-dots', { title: $('dots-status').textContent, win: true, again: () => DotsUI.start() }); }
+    if (s.over && !this._ended){ this._ended = true; const tie = s.scores[0] === s.scores[1]; EndBanner.show('game-dots', { title: $('dots-status').textContent, win: !tie, draw: tie, again: () => DotsUI.start() }); }
   },
   claim(kind, r, c, remote){
     if (!this.st) return;
@@ -6906,6 +7211,7 @@ const BattleshipUI = {
     this.phase = 'place'; this.placer = 1; this.shooter = 1; this.horiz = true; this.placeIdx = 0; this.pending = null;
     this.lastMsg = 'Player 1: place your ships.';
     this._ended = false;
+    const rb = $('bs-rotate'); if (rb) rb.textContent = 'Rotate: Horizontal';
     this.render();
   },
   render(){
@@ -7048,7 +7354,7 @@ const ReversiUI = {
       const [n1, n2] = revCount(s.b);
       if (currentDiff === '2p') this.setStatus(n1 === n2 ? `🤝 Tie game, ${n1}–${n2}!` : `🏆 ${n1 > n2 ? '⚫ Black (Player 1)' : '⚪ White (Player 2)'} wins ${Math.max(n1, n2)}–${Math.min(n1, n2)}!`);
       else this.setStatus(n1 === n2 ? `🤝 Tie game, ${n1}–${n2}!` : n1 > n2 ? `🎉 You win ${n1}–${n2}!` : `💻 Computer wins ${n2}–${n1}.`);
-      { const msg = $('rev-status').textContent; EndBanner.show('game-reversi', { title: msg, win: !msg.includes('Computer wins'), lose: msg.includes('Computer wins'), again: () => openDifficulty('reversi') }); }
+      { const msg = $('rev-status').textContent; const tie = msg.includes('Tie'); EndBanner.show('game-reversi', { title: msg, draw: tie, win: !tie && !msg.includes('Computer wins'), lose: msg.includes('Computer wins'), again: () => $('rev-new').click() }); }
       this.render();
       return;
     }
@@ -7061,7 +7367,9 @@ const ReversiUI = {
       this.setStatus(passed ? 'You have no legal moves — you pass. Computer is thinking…' : 'Computer is thinking…');
       this.busy = true;
       this.render();
+      const stAt = this.st;
       setTimeout(() => {
+        if (this.st !== stAt || this.st.over) { this.busy = false; return; } /* stale: New Game pressed */
         const cm = revBestMove(this.st.b, 2, currentDiff);
         this.busy = false;
         if (cm >= 0){ const nb2 = revApply(this.st.b, 2, cm); if (nb2) this.st.b = nb2; }
@@ -7540,7 +7848,7 @@ const CubeUI = {
           ended = true;
           try {
             const pct = Math.min(100, Math.floor(this.st.dist / this.st.lvl.length * 100));
-            const res = Leaderboard.record('cube', 'Cube Runner', pct, 'high', '%', 'Level ' + (lvl + 1));
+            const res = Leaderboard.record('cube', 'Cube Runner', pct, 'high', '%', 'Level ' + (lvl + 1) + ' ·');
             Leaderboard.showInSection('game-cube', 'cube', 'Cube Runner', res ? res.entry : null,
               { note: res && !res.improved ? 'Your best is still ' + Leaderboard.formatScore(res.entry.s, '%') + ' — beat it to move up.' : '' });
           } catch (e) {}
@@ -7564,13 +7872,13 @@ const SudokuUI = {
   st: null, sel: -1, timer: null, secs: 0,
   start(fresh){
     stopActiveGames();
-    const sv = fresh ? null : SaveGame.get('sudoku');
+    let sv = fresh ? null : SaveGame.get('sudoku');
+    if (sv && sv.diff && sv.diff !== currentDiff) sv = null; /* chosen difficulty wins over a stale save */
     if (sv && sv.st && Array.isArray(sv.st.board)){
       this.st = { board: sv.st.board, given: sv.st.given, solution: sv.st.solution,
         wrong: new Set(sv.st.wrong || []), locked: new Set(sv.st.locked || []),
         mistakes: sv.st.mistakes || 0, over: false };
       this.secs = sv.secs || 0;
-      if (sv.diff) currentDiff = sv.diff;
     } else {
       const gen = sudokuGenerate(currentDiff, undefined);
       this.st = { board: gen.puzzle.slice(), given: gen.puzzle.map(v => v !== 0), solution: gen.solution, wrong: new Set(), locked: new Set(), mistakes: 0, over: false };
@@ -7617,9 +7925,10 @@ const SudokuUI = {
     const s = this.st, i = this.sel;
     if (s.over || i < 0 || s.given[i] || s.locked.has(i)) return;
     if (n === 0){ s.board[i] = 0; s.wrong.delete(i); this.render(); return; }
+    const prev = s.board[i];
     s.board[i] = n;
     if (n === s.solution[i]){ s.locked.add(i); s.wrong.delete(i); SFX.move(); }
-    else { s.wrong.add(i); s.mistakes++; SFX.capture(); }
+    else { s.wrong.add(i); if (prev !== n) s.mistakes++; SFX.capture(); }
     if (sudokuIsComplete(s.board, s.solution)){ s.over = true; if (!this._ended){ this._ended = true; const bst = BestStore.set('sudoku-' + currentDiff, this.secs, 'min'); EndBanner.show('game-sudoku', { title: '🏆 Solved!', lines: `Time: ${this.secs}s · Mistakes: ${s.mistakes} · Best: ${bst}s`, win: true, again: () => SudokuUI.start() }); } }
     this.render();
   },
@@ -8433,8 +8742,11 @@ function hubRenderCatTiles(entry){
     b.dataset.inst = inst;
     const solved = pack.isSolved(ci, inst, cat);
     if (solved) b.classList.add('solved');
-    b.innerHTML = '<span class="pic">' + (TILE_ART[pack.artPrefix + cat.id] || '') + '</span>' +
+    const tier = pack.per === 7 ? inst : 1 + Math.floor((inst - 1) / 10);
+    const tierName = pack.per === 7 ? 'Level ' + inst + '/7' : ['Beginner','Easy','Medium','Hard','Expert'][tier - 1];
+    b.innerHTML = '<span class="pic" style="filter:hue-rotate(' + ((inst * 47) % 360) + 'deg)">' + (TILE_ART[pack.artPrefix + cat.id] || '') + '</span>' +
       '<span class="tname">' + name + '</span>' +
+      '<span class="tsub">' + tierName + '</span>' +
       (solved ? '<span class="done-badge">✓ solved</span>' : '');
     frag.appendChild(b);
   }
@@ -9046,6 +9358,17 @@ function racerStep(s, inputs, dt){
     const dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy);
     if (d < 24 && d > 0.01){ const push = (24 - d) / 2, nx = dx / d, ny = dy / d; A.x -= nx * push; A.y -= ny * push; B.x += nx * push; B.y += ny * push; }
   }
+  // If every AI has finished but the human hasn't, give them 20s to
+  // finish, then end the race anyway (places by progress).
+  if (!s.over && s.cars.every(c => c.ai ? c.finished : true) && s.cars.some(c => c.ai) && !s.cars.some(c => c.finished && !c.ai)){
+    s.dnfT = (s.dnfT || 0) + dt;
+    if (s.dnfT >= 20){
+      s.over = true;
+      const ranked = s.cars.slice().sort((a, b) => (a.place || 99) - (b.place || 99) || b.prog - a.prog);
+      s.winner = s.cars.indexOf(ranked[0]);
+      return s;
+    }
+  }
   // the race ends as soon as any human driver finishes (places are final)
   if (!s.over && s.cars.some(c => c.finished && !c.ai)){
     s.over = true;
@@ -9421,7 +9744,7 @@ const VoxelUI = {
       gl.drawArrays(gl.TRIANGLES, 0, vertCount);
       // crosshair + status via the 2D overlay trick: draw on the same canvas is not possible; use status line
       const hit = voxelRaycast(this.world, eye[0], eye[1], eye[2], ...(() => { const d = voxelLookDir(p); return [d.x, d.y, d.z]; })(), 6);
-      $('voxel-status').textContent = `Block: ${VOX_NAMES[this.sel]} · Position ${p.x.toFixed(0)}, ${p.y.toFixed(0)}, ${p.z.toFixed(0)}${hit ? ' · Looking at ' + VOX_NAMES[this.world.get(hit.x, hit.y, hit.z)] : ''} · Click view to lock mouse`;
+      $('voxel-status').textContent = `Block: ${VOX_NAMES[this.sel]} · Position ${p.x.toFixed(0)}, ${p.y.toFixed(0)}, ${p.z.toFixed(0)}${hit ? ' · Looking at ' + VOX_NAMES[this.world.get(hit.x, hit.y, hit.z)] : ''} · ${document.pointerLockElement ? 'Mouse locked — Esc to release' : 'Click view to lock mouse'}`;
     };
     // mouse look: pointer lock with drag fallback
     let dragging = false;
@@ -9507,10 +9830,10 @@ $('voxel-restart').addEventListener('click', () => VoxelUI.start());
 $('voxel-finish').addEventListener('click', () => {
   const edits = VoxelUI.edits || 0;
   let res = null;
-  try { res = Leaderboard.record('voxel', 'Voxel Craft', edits, 'high', 'blocks edited', ''); } catch (e) {}
+  try { if (edits > 0) res = Leaderboard.record('voxel', 'Voxel Craft', edits, 'high', 'blocks edited', ''); } catch (e) {}
   VoxelUI.edits = 0;
   Leaderboard.showInSection('game-voxel', 'voxel', 'Voxel Craft', res ? res.entry : null,
-    { note: res && !res.improved ? 'Your best is still ' + Leaderboard.formatScore(res.entry.s, 'blocks edited') + ' — beat it to move up.' : '' });
+    { note: edits === 0 ? 'Break or place some blocks first — nothing recorded yet.' : (res && !res.improved ? 'Your best is still ' + Leaderboard.formatScore(res.entry.s, 'blocks edited') + ' — beat it to move up.' : '') });
 });
 
 /* ================= ONLINE MULTIPLAYER (WebRTC via PeerJS) =================
@@ -11659,7 +11982,7 @@ const PinballUI = {
         ctx.fillStyle = '#e8ecf4';
         ctx.beginPath(); ctx.arc(336, 516, 9, 0, 7); ctx.fill();
       }
-      $('pin-status').textContent = st.over ? 'Game over — Score: ' + st.score : 'Score: ' + st.score + ' · Balls left: ' + st.balls + (st.plunging ? ' · Hold Launch (or press on the table) to charge, release to shoot!' : '') + ' · Best: ' + BestStore.get('pinball', 0);
+      $('pin-status').textContent = st.over ? 'Game over — Score: ' + st.score : 'Score: ' + st.score + ' · Balls: ' + st.balls + ' (incl. current)' + (st.plunging ? ' · Hold Launch (or press on the table) to charge, release to shoot!' : '') + ' · Best: ' + BestStore.get('pinball', 0);
     };
     let paused = false, ended = false;
     PauseSys.register('game-pinball', { isPaused: () => paused, setPaused: v => { paused = v; } });
@@ -11753,9 +12076,11 @@ const PoolUI = {
         : 'Shots: ' + st.shots + ' · Balls left: ' + left + ' · Best (fewest shots): ' + (BestStore.get('pool', 0) || '—');
     };
     const stepper = makeStepper(1000 / 60);
-    let ended = false;
+    let ended = false, paused = false;
+    PauseSys.register('game-coinquest', { isPaused: () => paused, setPaused: v => { paused = v; stepper.reset(performance.now()); } });
     const loop = ts => {
       if (!running) return;
+      if (paused){ draw(); drawPausedOverlay(ctx, 480, 312); this.raf = requestAnimationFrame(loop); return; }
       const n = stepper.steps(ts);
       for (let i = 0; i < n; i++){
         const potted = poolTick(this.st, 1 / 60);
@@ -11894,7 +12219,7 @@ const BjUI = {
   st: null,
   start(fresh){
     stopActiveGames();
-    if (fresh){ this.st = bjCreate(); SaveGame.clear('blackjack'); SaveGame.note('game-blackjack', false); }
+    if (fresh){ this.st = bjCreate(); this._lbHands = 0; SaveGame.clear('blackjack'); SaveGame.note('game-blackjack', false); }
     else if (!this.st){
       const sv = SaveGame.get('blackjack');
       if (sv && sv.st && typeof sv.st.bankroll === 'number'){
@@ -11921,7 +12246,7 @@ const BjUI = {
       (st.dealer.length ? ' <span class="bj-val">' + (reveal ? dv.total + (dv.soft ? ' soft' : '') : '?') + '</span>' : '');
     $('bj-player').innerHTML = st.player.map(c => '<span class="bj-card">' + this.cardStr(c, false) + '</span>').join(' ') +
       (st.player.length ? ' <span class="bj-val">' + pv.total + (pv.soft ? ' soft' : '') + '</span>' : '');
-    $('bj-status').textContent = 'Bankroll: ' + st.bankroll + ' · ' + st.msg + (st.bet ? ' · Bet: ' + st.bet : '') + ' · Best bankroll: ' + BestStore.get('blackjack', 0);
+    $('bj-status').textContent = 'Bankroll: ' + st.bankroll + ' · ' + st.msg + (st.bet ? ' · Bet: ' + st.bet : '') + ' · Best bankroll: ' + Math.max(BestStore.get('blackjack', 0), st.bankroll);
     $('bj-hit').disabled = st.phase !== 'player';
     $('bj-stand').disabled = st.phase !== 'player';
     $('bj-double').disabled = !(st.phase === 'player' && st.player.length === 2 && st.bankroll >= st.bet);
@@ -12055,7 +12380,7 @@ const MastermindUI = {
     $('mm-submit').disabled = this.guess.includes(null) || st.over;
     $('mm-status').textContent = st.over
       ? (st.won ? '🏆 Cracked in ' + st.guesses.length + ' guesses!' : '💀 Out of guesses — the code was hidden. Start a new game to see it tried again!')
-      : 'Guess ' + (st.guesses.length + 1) + ' of ' + MM_MAX + ' · ● = right colour + place · ○-colour dots = right colour, wrong place';
+      : 'Guess ' + (st.guesses.length + 1) + ' of ' + MM_MAX + ' · ● = right colour, right place · ○ = right colour, wrong place';
   },
   submit(){
     const st = this.st;
@@ -12306,7 +12631,7 @@ const WsUI = {
     if (st.over){
       const secs = Math.floor((Date.now() - this.startedAt) / 1000);
       BestStore.set('wordsearch', secs, 'min');
-      EndBanner.show('game-wordsearch', { title: '🏆 All 8 words found!', lines: 'Time: ' + b4Elapsed(this.startedAt), win: true, again: () => WsUI.start() });
+      EndBanner.show('game-wordsearch', { title: '🏆 All 9 words found!', lines: 'Time: ' + b4Elapsed(this.startedAt), win: true, again: () => WsUI.start() });
     }
   }
 };
@@ -12383,7 +12708,7 @@ const GolfUI = {
       }
       ctx.fillStyle = '#fff';
       ctx.beginPath(); ctx.arc(b.x, b.y, 7, 0, 7); ctx.fill();
-      const parSoFar = GOLF_HOLES.slice(0, this.holeIdx).reduce((a, x) => a + x.par, 0) + H.par;
+      const parSoFar = GOLF_HOLES.slice(0, this.holeIdx).reduce((a, x) => a + x.par, 0) + (h.holed ? H.par : 0);
       const rel = this.total + h.strokes - parSoFar;
       $('golf-status').textContent = 'Hole ' + (this.holeIdx + 1) + '/9 (par ' + H.par + ') · Strokes: ' + h.strokes +
         ' · Round: ' + (this.total + h.strokes) + ' vs par ' + parSoFar +
@@ -12501,7 +12826,7 @@ const CoinUI = {
       ctx.fillStyle = '#4dc3ff'; ctx.fillRect(st.px, st.py, 16, 20);
       ctx.fillStyle = '#fff'; ctx.fillRect(st.px + 9, st.py + 4, 4, 4);
       ctx.restore();
-      $('cq-status').textContent = 'Level ' + (st.level + 1) + '/3 · Score: ' + st.score + ' · Coins: ' + st.coinsGot.size + '/' + P.totalCoins + ' · Lives: ' + '❤️'.repeat(Math.max(0, st.lives)) + ' · Best: ' + BestStore.get('coinquest', 0);
+      $('cq-status').textContent = 'Level ' + (st.level + 1) + '/3 · Score: ' + st.score + ' · Coins: ' + st.coinsGot.size + '/' + P.totalCoins + ' · Lives: ' + (st.lives > 0 ? '❤️'.repeat(st.lives) : '0') + ' · Best: ' + BestStore.get('coinquest', 0);
     };
     const stepper = makeStepper(1000 / 60);
     let ended = false;
@@ -12964,7 +13289,7 @@ const M2 = (() => {
 
   // ---------- 2. Lights Out ----------
   function genLightsOut(rng, inst){
-    const presses = 7 + (inst % 7); // 7..13
+    const presses = 5 + Math.floor((inst - 1) / 5); // 5..14, harder as # rises
     return loGen(5, presses, rng);
   }
   function startLightsOut(area, rng, inst){
@@ -13014,23 +13339,25 @@ const M2 = (() => {
     for (let attempt = 0; attempt < 200; attempt++){
       let pic = Array.from({ length: 8 }, () => new Array(8).fill(0));
       // random blobs: a few filled rectangles
-      const blobs = 3 + Math.floor(rng() * 3);
+      const blobs = 4 + Math.floor((inst - 1) / 10) + Math.floor(rng() * 3);
       for (let k = 0; k < blobs; k++){
-        const w = 2 + Math.floor(rng() * 4), h = 2 + Math.floor(rng() * 4);
+        const w = 2 + Math.floor(rng() * 3), h = 2 + Math.floor(rng() * 3);
         const x = Math.floor(rng() * (8 - w + 1)), y = Math.floor(rng() * (8 - h + 1));
         for (let r = y; r < y + h; r++) for (let c = x; c < x + w; c++) pic[r][c] = 1;
       }
-      // mirror horizontally for structure
-      for (let r = 0; r < 8; r++) for (let c = 0; c < 4; c++) pic[r][7 - c] = pic[r][c];
+      // mirror horizontally for structure on early (easier) pictures only;
+      // mirroring every picture made later instances collide/duplicated
+      if (inst <= 15) for (let r = 0; r < 8; r++) for (let c = 0; c < 4; c++) pic[r][7 - c] = pic[r][c];
       const filled = pic.flat().reduce((a, b) => a + b, 0);
-      if (filled < 18 || filled > 50) continue;
-      // no fully empty row/col (keeps clues interesting)
-      let okPic = true;
+      if (filled < 12 || filled > 34) continue;
+      // at most one empty row/col (strictly none made generation fail
+      // often and fall back to one identical picture = duplicates)
+      let emptyRows = 0, emptyCols = 0;
       for (let i = 0; i < 8; i++){
-        if (pic[i].every(v => !v)) okPic = false;
-        if (pic.every(row => !row[i])) okPic = false;
+        if (pic[i].every(v => !v)) emptyRows++;
+        if (pic.every(row => !row[i])) emptyCols++;
       }
-      if (!okPic) continue;
+      if (emptyRows > 1 || emptyCols > 1) continue;
       const rows = pic.map(nonoCluesFor);
       const cols = [];
       for (let c = 0; c < 8; c++) cols.push(nonoCluesFor(pic.map(r => r[c])));
@@ -13109,10 +13436,10 @@ const M2 = (() => {
 
   // ---------- 4. Word Search ----------
   function genWordSearch(rng, inst){
-    const n = 9;
+    const n = 8 + Math.floor((inst - 1) / 13); // 8x8 .. 11x11
     const pool = WS_WORDS.filter(w => w.length <= 8);
     for (let attempt = 0; attempt < 80; attempt++){
-      const words = shuffle(rng, pool.slice()).slice(0, 7);
+      const words = shuffle(rng, pool.slice()).slice(0, 5 + Math.floor((inst - 1) / 10)); // 5..9 words
       const grid = Array.from({ length: n }, () => new Array(n).fill(''));
       const placed = [];
       const dirs = [[0, 1], [1, 0], [1, 1], [-1, 1], [0, -1], [1, -1]];
@@ -13308,7 +13635,7 @@ const M2 = (() => {
     return { board: out, gained, moved };
   }
   function gen2048(rng, inst){
-    const tier = (inst - 1) % 3;
+    const tier = inst <= 17 ? 0 : inst <= 34 ? 1 : 2; // target rises with #
     const target = [64, 128, 256][tier];
     const limit = [81, 153, 270][tier];
     const W2048 = [15, 14, 13, 12, 8, 9, 10, 11, 7, 6, 5, 4, 0, 1, 2, 3];
@@ -13434,7 +13761,7 @@ const M2 = (() => {
 
   // ---------- 7. Breakout Levels ----------
   function genBreakout(rng, inst){
-    const rows = 4 + (inst % 3), cols = 8;
+    const rows = 4 + Math.floor((inst - 1) / 13), cols = 8; // 4..7 rows
     const bricks = [];
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++){
       if (rng() < 0.86) bricks.push({ c, r, hp: rng() < 0.24 ? 2 : 1 });
@@ -13547,7 +13874,7 @@ const M2 = (() => {
 
   // ---------- 8. Flappy Gates ----------
   function genFlappy(rng, inst){
-    const gates = 8 + (inst % 6);
+    const gates = 8 + Math.floor((inst - 1) / 4); // 8..20 gates
     const gaps = [];
     let y = 220;
     for (let i = 0; i < gates; i++){
@@ -13625,7 +13952,7 @@ const M2 = (() => {
 
   // ---------- 9. Sequence Memory ----------
   function genSequence(rng, inst){
-    const len = 6 + (inst % 5);
+    const len = 5 + Math.floor((inst - 1) / 7); // 5..12
     const seq = [];
     for (let i = 0; i < len; i++) seq.push(Math.floor(rng() * 16));
     return { seq, len };
@@ -13698,7 +14025,7 @@ const M2 = (() => {
   }
   function genPeg(rng, inst){
     const pegs = new Set([24]); // centre only (solved state)
-    const K = 10 + (inst % 5);
+    const K = 8 + Math.floor((inst - 1) / 6); // 8..16 pegs to clear
     const genMoves = [];
     for (let m = 0; m < K; m++){
       const options = [];
@@ -13815,7 +14142,7 @@ const M2 = (() => {
     return false;
   }
   function genTwist(rng, inst){
-    const n = 5;
+    const n = 4 + Math.floor((inst - 1) / 13); // 4x4 .. 7x7
     // random simple path from (2,0) to (2,4) via DFS
     const visited = new Set([2 * n + 0]);
     const path = [2 * n + 0];
@@ -13898,7 +14225,7 @@ const M2 = (() => {
     status('Rotate the pipes to connect the green inlet (left) to the gold outlet (right).');
     const wrap = document.createElement('div');
     wrap.className = 'cellgrid';
-    wrap.style.gridTemplateColumns = 'repeat(5, 52px)';
+    wrap.style.gridTemplateColumns = 'repeat(' + data.n + ', ' + (data.n > 5 ? 42 : 52) + 'px)';
     area.appendChild(wrap);
     function draw(){
       wrap.innerHTML = '';
@@ -13969,7 +14296,7 @@ const M2 = (() => {
     return moves;
   }
   function genFlood(rng, inst){
-    const n = 9;
+    const n = 7 + Math.floor((inst - 1) / 13); // 7x7 .. 10x10
     const colors = inst > 35 ? 5 : 4;
     for (let attempt = 0; attempt < 120; attempt++){
       const board = [];
@@ -14040,16 +14367,16 @@ const M2 = (() => {
   const CATEGORIES = [
     { id: 'calcudoku', name: 'Calcudoku', blurb: 'Latin grids with cage arithmetic — 50 games' },
     { id: 'lightsout', name: 'Lights Out', blurb: 'Toggle the grid dark — 50 games' },
-    { id: 'nonogram', name: 'Nonogram', blurb: '8×8 generated picross — 50 games' },
-    { id: 'wordsearch', name: 'Word Search', blurb: 'Find 7 hidden words — 50 games' },
+    { id: 'nonogram', name: 'Nonogram', blurb: '8×8 picross, denser pictures as # rises — 50 games' },
+    { id: 'wordsearch', name: 'Word Search', blurb: 'Grids grow 8×8→11×11, 5→9 words — 50 games' },
     { id: 'flow', name: 'Flow Connect', blurb: 'Pipe every pair, fill the grid — 50 games' },
     { id: 'g2048', name: '2048 Challenge', blurb: 'Reach the target tile within the move limit — 50 games' },
     { id: 'breakout', name: 'Breakout Levels', blurb: 'Seeded brick layouts — clear them all — 50 games' },
     { id: 'flappy', name: 'Flappy Gates', blurb: 'Seeded gate runs — survive them all — 50 games' },
     { id: 'sequence', name: 'Sequence Memory', blurb: 'Watch and repeat spatial sequences — 50 games' },
     { id: 'peg', name: 'Peg Solitaire', blurb: 'Reverse-built boards, always solvable — 50 games' },
-    { id: 'twist', name: 'Tile Twist', blurb: 'Rotate pipes from inlet to outlet — 50 games' },
-    { id: 'flood', name: 'Colour Flood', blurb: 'Flood the grid within the move limit — 50 games' }
+    { id: 'twist', name: 'Tile Twist', blurb: 'Rotate pipes inlet→outlet, grids grow 4×4→7×7 — 50 games' },
+    { id: 'flood', name: 'Colour Flood', blurb: 'Flood within the move limit, grids grow 7×7→10×10 — 50 games' }
   ];
   const starters = {
     calcudoku: startCalcudoku, lightsout: startLightsOut, nonogram: startNonogram,
@@ -14231,7 +14558,7 @@ const BZ = (() => {
         status('💥 Snake crashed! ' + detail + ' — Restart to retry.');
       } else if (st.score / 10 >= target){
         done = true; timer.stop();
-        status('Target smashed — ' + detail + ' with ' + Math.ceil(timer.left()) + 's to spare!');
+        status('Target smashed — ' + detail + ' with ' + Math.floor(timer.left()) + 's to spare!');
         complete(Math.ceil(timer.left()));
       }
     });
@@ -14267,7 +14594,7 @@ const BZ = (() => {
         SFX.score();
         if (hits >= target){
           done = true; timer.stop();
-          status('Target smashed — ' + detail + ' with ' + Math.ceil(timer.left()) + 's to spare!');
+          status('Target smashed — ' + detail + ' with ' + Math.floor(timer.left()) + 's to spare!');
           complete(Math.ceil(timer.left()));
           if (current) current.remove();
           return;
@@ -14323,7 +14650,7 @@ const BZ = (() => {
       draw();
       if (height >= target){
         done = true; timer.stop();
-        status('Tower complete — ' + detail + ' with ' + Math.ceil(timer.left()) + 's to spare!');
+        status('Tower complete — ' + detail + ' with ' + Math.floor(timer.left()) + 's to spare!');
         complete(Math.ceil(timer.left()));
       }
     }
@@ -14369,7 +14696,7 @@ const BZ = (() => {
         }
         if (st.over){
           done = true; timer.stop();
-          status('All pairs matched with ' + Math.ceil(timer.left()) + 's to spare!');
+          status('All pairs matched with ' + Math.floor(timer.left()) + 's to spare!');
           complete(Math.ceil(timer.left()));
         }
       });
@@ -14412,7 +14739,7 @@ const BZ = (() => {
       draw();
       if (pos.x === m.exit.x && pos.y === m.exit.y){
         done = true; timer.stop();
-        status('Escaped with ' + Math.ceil(timer.left()) + 's to spare!');
+        status('Escaped with ' + Math.floor(timer.left()) + 's to spare!');
         complete(Math.ceil(timer.left()));
       }
     }
@@ -14485,7 +14812,7 @@ const BZ = (() => {
         if (correct >= target){
           done = true; timer.stop();
           draw();
-          status(target + ' correct cells with ' + Math.ceil(timer.left()) + 's to spare!');
+          status(target + ' correct cells with ' + Math.floor(timer.left()) + 's to spare!');
           complete(Math.ceil(timer.left()));
           return;
         }
@@ -14498,7 +14825,7 @@ const BZ = (() => {
 
   // ---------- 7. Blitz Words (90s) ----------
   function startWords(area, rng, inst){
-    const target = 4 + (inst % 3) + (inst > 4 ? 1 : 0); // 4..7 words
+    const target = 2 + inst; // 3..9 words, harder as # rises
     const pool = shuffle(rng, WS_WORDS.filter(w => w.length <= 7).slice());
     let wordIdx = 0, solvedCount = 0, done = false;
     let detail = 'Words: 0/' + target;
@@ -14554,7 +14881,7 @@ const BZ = (() => {
         SFX.score();
         if (solvedCount >= target){
           done = true; timer.stop();
-          status('Target smashed — ' + detail + ' with ' + Math.ceil(timer.left()) + 's to spare!');
+          status('Target smashed — ' + detail + ' with ' + Math.floor(timer.left()) + 's to spare!');
           complete(Math.ceil(timer.left()));
           return;
         }
@@ -14574,7 +14901,7 @@ const BZ = (() => {
 
   // ---------- 8. Blitz Simon (120s) ----------
   function startSimon(area, rng, inst){
-    const target = 7 + (inst % 3); // sequence length 7..9
+    const target = 5 + inst; // sequence length 6..12
     const st = withRng(rng, () => { const s = simonCreate(); return s; });
     let accepting = false, done = false;
     let detail = 'Reach a sequence of ' + target;
@@ -14633,7 +14960,7 @@ const BZ = (() => {
         accepting = false;
         if (st.seq.length >= target){
           done = true; timer.stop();
-          status('Sequence of ' + target + ' nailed with ' + Math.ceil(timer.left()) + 's to spare!');
+          status('Sequence of ' + target + ' nailed with ' + Math.floor(timer.left()) + 's to spare!');
           complete(Math.ceil(timer.left()));
           return;
         }
@@ -14684,7 +15011,7 @@ const BZ = (() => {
         } else if (st.won){
           done = true; timer.stop();
           SFX.score();
-          status('Board cleared with ' + Math.ceil(timer.left()) + 's to spare!');
+          status('Board cleared with ' + Math.floor(timer.left()) + 's to spare!');
           complete(Math.ceil(timer.left()));
         }
       });
@@ -14751,7 +15078,7 @@ const BZ = (() => {
             draw();
             if (p15IsSolved(st.b)){
               done = true; timer.stop();
-              status('Solved in ' + st.moves + ' moves with ' + Math.ceil(timer.left()) + 's to spare!');
+              status('Solved in ' + st.moves + ' moves with ' + Math.floor(timer.left()) + 's to spare!');
               complete(Math.ceil(timer.left()));
             }
           }
@@ -14765,7 +15092,7 @@ const BZ = (() => {
 
   // ---------- 11. Blitz Flood (120s) ----------
   function startFlood(area, rng, inst){
-    const data = window.MP2.gen.flood(rng, inst + 100);
+    const data = window.MP2.gen.flood(rng, inst * 7); // Blitz sizes grow with level
     const board = data.board.slice();
     const floodApply = window.MP2._internals.floodApply;
     let moves = 0, done = false;
@@ -14808,7 +15135,7 @@ const BZ = (() => {
       if (board.every(v => v === board[0])){
         done = true; timer.stop();
         if (moves <= data.limit){
-          status('Flooded in ' + moves + ' moves with ' + Math.ceil(timer.left()) + 's to spare!');
+          status('Flooded in ' + moves + ' moves with ' + Math.floor(timer.left()) + 's to spare!');
           complete(Math.ceil(timer.left()));
         } else status('Flooded in ' + moves + ' — over the ' + data.limit + '-move limit. Restart to retry.');
       } else if (moves > data.limit){
@@ -14823,7 +15150,7 @@ const BZ = (() => {
   // ---------- 12. Blitz Twist (90s) ----------
   const BZ_TW_GLYPH = { '0': '╹', '1': '╺', '2': '╻', '3': '╸', '02': '┃', '13': '━', '01': '┗', '12': '┏', '23': '┓', '03': '┛', '012': '┣', '123': '┳', '023': '┫', '013': '┻', '0123': '╋' };
   function startTwist(area, rng, inst){
-    const data = window.MP2.gen.twist(rng, inst + 100);
+    const data = window.MP2.gen.twist(rng, inst * 7); // Blitz sizes grow with level
     const tiles = data.tiles.map(t => ({ ...t }));
     const twSolved = window.MP2._internals.twSolved;
     const twPorts = window.MP2._internals.twPorts;
@@ -14834,7 +15161,7 @@ const BZ = (() => {
     });
     const wrap = document.createElement('div');
     wrap.className = 'cellgrid';
-    wrap.style.gridTemplateColumns = 'repeat(5, 52px)';
+    wrap.style.gridTemplateColumns = 'repeat(' + data.n + ', ' + (data.n > 5 ? 42 : 52) + 'px)';
     area.appendChild(wrap);
     function draw(){
       wrap.innerHTML = '';
@@ -14852,7 +15179,7 @@ const BZ = (() => {
           draw();
           if (twSolved(tiles, data.n)){
             done = true; timer.stop();
-            status('Connected with ' + Math.ceil(timer.left()) + 's to spare!');
+            status('Connected with ' + Math.floor(timer.left()) + 's to spare!');
             complete(Math.ceil(timer.left()));
           }
         });
@@ -15086,8 +15413,8 @@ function flyerStep(s, dt, input){
   const ay = (input.up?1:0) - (input.down?1:0);
   s.vx = clamp(s.vx + ax*26*dt, -13, 13); s.vy = clamp(s.vy + ay*26*dt, -11, 11);
   if(!ax) s.vx *= Math.pow(0.12, dt); if(!ay) s.vy *= Math.pow(0.12, dt);
-  if(input.mx !== undefined && input.mx !== null){ s.vx = clamp(input.mx*16, -14, 14); }
-  if(input.my !== undefined && input.my !== null){ s.vy = clamp(-input.my*13, -12, 12); }
+  if(!ax && input.mx !== undefined && input.mx !== null){ s.vx = clamp(input.mx*16, -14, 14); }
+  if(!ay && input.my !== undefined && input.my !== null){ s.vy = clamp(-input.my*13, -12, 12); }
   s.x = clamp(s.x + s.vx*dt, -10.5, 10.5); s.y = clamp(s.y + s.vy*dt, -6.5, 6.5);
   const speed = 33;
   for(const r of s.rings){ r.z -= speed*dt;
@@ -15180,8 +15507,8 @@ function jumperStep(s, dt, input){
   if(input.right) s.vx += ACC*dt;
   if(input.up)    s.vz -= ACC*dt;
   if(input.down)  s.vz += ACC*dt;
-  if(input.mx !== undefined && input.mx !== null) s.vx = input.mx*8;
-  if(input.my !== undefined && input.my !== null) s.vz = input.my*8;
+  if(!input.left && !input.right && input.mx !== undefined && input.mx !== null) s.vx = input.mx*8;
+  if(!input.up && !input.down && input.my !== undefined && input.my !== null) s.vz = input.my*8;
   s.vx *= Math.pow(0.25, dt); s.vz *= Math.pow(0.25, dt);
   s.vy -= 24*dt;
   const prevY = s.y;
@@ -15300,11 +15627,11 @@ function bowlThrow(s, aim, power, spin){
       const d = Math.sqrt(dist2(cx,cz,PIN_POS[i][0],PIN_POS[i][1]));
       if(d <= radius) fallen.add(i); }
   }
-  strike(x, 0.1, 0.28 + power*0.10);                    // ball hits the deck
+  strike(x, 0.1, 0.24 + power*0.08);                    // ball hits the deck
   // chain reaction: fallen pins splash neighbours (two passes)
   for(let pass=0; pass<2; pass++){
     const snapshot=[...fallen];
-    for(const i of snapshot) strike(PIN_POS[i][0], PIN_POS[i][1], 0.33);
+    for(const i of snapshot) strike(PIN_POS[i][0], PIN_POS[i][1], 0.30);
   }
   let knocked = 0;
   for(const i of fallen){ if(s.pins[i]){ s.pins[i]=false; knocked++; } }
@@ -15395,7 +15722,7 @@ const C = { cyan:[0.2,0.9,1], red:[1,0.25,0.25], green:[0.3,1,0.45], yellow:[1,0
 
 // ===================== INPUT =====================
 const held = {}, edge = {};
-let mouseNX = 0, mouseNY = 0, mouseDown = false;
+let mouseNX = 0, mouseNY = 0, mouseDown = false, mouseMovedAt = -1e9;
 const GAME_KEYS = ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' ','a','d','w','s','A','D','W','S','Enter','q','e','Q','E'];
 document.addEventListener('keydown', e=>{
   if(!active) return;
@@ -15406,6 +15733,7 @@ document.addEventListener('keydown', e=>{
 });
 document.addEventListener('keyup', e=>{ held[e.key]=false; });
 canvas.addEventListener('mousemove', e=>{
+  mouseMovedAt = performance.now();
   const r = canvas.getBoundingClientRect();
   const nx = ((e.clientX-r.left)/r.width)*2-1, ny = ((e.clientY-r.top)/r.height)*2-1;
   if(active && active.id==='shooter'){ active.state.yaw = clamp(active.state.yaw + (nx-mouseNX)*2.4, -1.1, 1.1);
@@ -15414,10 +15742,10 @@ canvas.addEventListener('mousemove', e=>{
 });
 canvas.addEventListener('mousedown', ()=>{ mouseDown=true; if(active && active.id==='shooter') shooterShoot(active.state); });
 document.addEventListener('mouseup', ()=>{ mouseDown=false; });
-canvas.addEventListener('touchstart', e=>{ e.preventDefault(); const t=e.touches[0]; const r=canvas.getBoundingClientRect();
+canvas.addEventListener('touchstart', e=>{ e.preventDefault(); mouseMovedAt = performance.now(); const t=e.touches[0]; const r=canvas.getBoundingClientRect();
   mouseNX = ((t.clientX-r.left)/r.width)*2-1; mouseNY = ((t.clientY-r.top)/r.height)*2-1;
   if(active && active.id==='shooter') shooterShoot(active.state); }, {passive:false});
-canvas.addEventListener('touchmove', e=>{ const t=e.touches[0]; const r=canvas.getBoundingClientRect();
+canvas.addEventListener('touchmove', e=>{ mouseMovedAt = performance.now(); const t=e.touches[0]; const r=canvas.getBoundingClientRect();
   mouseNX = ((t.clientX-r.left)/r.width)*2-1; mouseNY = ((t.clientY-r.top)/r.height)*2-1; }, {passive:true});
 
 function baseInput(){
@@ -15425,7 +15753,7 @@ function baseInput(){
     up:!!(held['ArrowUp']||held['w']||held['W']), down:!!(held['ArrowDown']||held['s']||held['S']),
     accel:!!(held['ArrowUp']||held['w']||held['W']), brake:!!(held['ArrowDown']||held['s']||held['S']),
     strafeL:!!(held['a']||held['A']), strafeR:!!(held['d']||held['D']),
-    jump:!!(edge[' ']||edge['ArrowUp']), mx:mouseNX, my:mouseNY };
+    jump:!!(edge[' ']||edge['ArrowUp']), mx:(performance.now() - mouseMovedAt < 2500 ? mouseNX : null), my:(performance.now() - mouseMovedAt < 2500 ? mouseNY : null) };
 }
 function runnerInput(){ const i = { left:!!(edge['ArrowLeft']||edge['a']||edge['A']),
     right:!!(edge['ArrowRight']||edge['d']||edge['D']), jump:!!(edge[' ']||edge['ArrowUp']||edge['w']||edge['W']) };
@@ -15571,7 +15899,7 @@ const GAMES = [
  { id:'shooter', name:'Target Shooter 3D', desc:'60 seconds on the range. Pop as many targets as you can.',
    help:'Mouse: aim · Click: shoot · +100 per hit. Watch your accuracy!',
    make:()=>shooterNew(seedNow()), input:()=>({}), step:shooterStep, render:renderShooter, crosshair:true,
-   status:s=>`Score: ${s.score} · Hits: ${s.hits}/${s.shots} (${s.shots?Math.round(s.hits/s.shots*100):100}%) · Time: ${Math.ceil(s.timeLeft)}s${s.over?' · ⏰ Time up! Press Restart':''}`,
+   status:s=>`Score: ${s.score} · Hits: ${s.hits}/${s.shots} (${s.shots?Math.round(s.hits/s.shots*100):0}%) · Time: ${Math.ceil(s.timeLeft)}s${s.over?' · ⏰ Time up! Press Restart':''}`,
    touch:[['Shoot','SHOOT']] },
  { id:'pong', name:'3D Pong', desc:'Pong in a 3D tunnel vs the computer. First to 7 wins.',
    help:'Arrow keys / WASD or mouse: move your paddle (near side) · First to 7.',
@@ -15691,7 +16019,7 @@ function loop(ts){
   if (overNow && !wasOver3d){
     wasOver3d = true;
     try {
-      const won3d = !!s.won || (active.id === 'pong' && s.winner === 'You');
+      const won3d = !!s.won || (active.id === 'pong' && s.winner === 'You') || (active.id === 'bowling' && s.total >= 60);
       if (window.SFX){ if (won3d) window.SFX.win(); else if (s.won === undefined || !s.won) window.SFX.lose(); }
       if (window.EndBanner){
         const LB3D = {
@@ -16082,7 +16410,7 @@ function mkBtn(label,fn,cls){const b=document.createElement('button');b.textCont
 function help(area,text){const p=document.createElement('div');p.className='help';p.textContent=text;area.appendChild(p);return p;}
 function dpad(area,onDir){
   const d=document.createElement('div');d.className='dpad';
-  const mk=(label,dir,style)=>{const b=mkBtn(label,()=>onDir(dir));b.style.cssText=style;d.appendChild(b);};
+  const mk=(label,dir,style)=>{const b=mkBtn(label,()=>onDir(dir[0],dir[1]));b.style.cssText=style;d.appendChild(b);};
   mk('▲',[-1,0],'grid-column:2');
   mk('◀',[0,-1],'grid-column:1');mk('▶',[0,1],'grid-column:3');
   mk('▼',[1,0],'grid-column:2');
